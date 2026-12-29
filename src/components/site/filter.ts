@@ -13,7 +13,7 @@ function initFilter() {
   /* the cards glide to their new places where the browser can do that */
   const apply = (tag: string, push = true) => {
     if (!push || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return update(tag, push);
-    const rows = lists.flatMap((list) => [...list.querySelectorAll<HTMLElement>("li[data-tags]")]);
+    const rows = lists.flatMap((list) => [...list.querySelectorAll<HTMLElement>("li[data-tags] > a")]);
     rows.forEach((row, i) => (row.style.viewTransitionName = `row-${i}`));
     document.startViewTransition(() => update(tag, push)).finished.finally(() => rows.forEach((row) => (row.style.viewTransitionName = "")));
   };
