@@ -11,11 +11,9 @@ export async function GET({ props }: APIContext<{ post: Post }>) {
   const { post } = props;
   return png(
     await renderCard({
-      label: "component / writing",
       title: post.data.title,
       deck: post.data.deck,
-      meta: `${formatDate(post.data.date)} · ${readingTime(post.body)} min read`,
-      tags: post.data.tags,
+      meta: `${formatDate(post.data.date)}, ${readingTime(post.body)} min read`,
     }),
   );
 }

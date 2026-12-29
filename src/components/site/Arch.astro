@@ -1,0 +1,55 @@
+---
+/* An architecture diagram as containers on shipping lanes. The boxes are real
+   buttons on a CSS grid; the lanes are an SVG stretched over the same grid.
+   In a narrow space the grid turns, so it reads top to bottom. */
+import type { Arch, Box } from "@/lib/projects";
+
+interface Props {
+  arch: Arch;
+  name: string;
+}
+const { arch, name } = Astro.props;
+const cols = Math.max(...arch.boxes.map((b) => b.at[0])) + 1;
+const rows = Math.max(...arch.boxes.map((b) => b.at[1])) + 1;
+const box = (id: string): Box => {
+  const found = arch.boxes.find((b) => b.id === id);
+  if (!found) throw new Error(`${name}: no box called ${id}`);
+  return found;
+};
+
+/* a cell is 100 wide and 120 high in the drawing's units */
+const W = 100, H = 120, HALF_H = 38;
+const lane = (from: Box, to: Box, turned: boolean) => {
+  const place = (b: Box) => (turned ? [b.at[1], b.at[0]] : b.at).map((n, i) => (n + 0.5) * (i ? H : W));
+  const [ax, ay] = place(from), [bx, by] = place(to);
+  const half = turned ? 46 : 40;
+  const across = turned ? ay === by : ax !== bx;
+  if (across) {
+    const s = Math.sign(bx - ax), x1 = ax + s * half, x2 = bx - s * half, mid = (x1 + x2) / 2;
+    return `M${x1} ${ay}C${mid} ${ay} ${mid} ${by} ${x2} ${by}`;
+  }
+  const s = Math.sign(by - ay), y1 = ay + s * HALF_H, y2 = by - s * HALF_H, mid = (y1 + y2) / 2;
+  return `M${ax} ${y1}C${ax} ${mid} ${bx} ${mid} ${bx} ${y2}`;
+};
+const lanes = arch.links.map(([a, b]) => [box(a), box(b)] as const);
+const first = arch.boxes[0];
+---
+
+<div class="arch" data-arch>
+  <div class="arch-sea" style={`--cols:${cols};--rows:${rows}`}>
+    {[false, true].map((turned) => (
+      <svg class={turned ? "lanes tall" : "lanes wide"} viewBox={turned ? `0 0 ${rows * W} ${cols * H}` : `0 0 ${cols * W} ${rows * H}`} preserveAspectRatio="none" aria-hidden="true">
+        {lanes.map(([a, b]) => <path d={lane(a, b, turned)} data-lane={`${a.id} ${b.id}`} />)}
+      </svg>
+    ))}
+    {arch.boxes.map((b, i) => (
+      <button type="button" class={`box ${b.color}`} style={`--c:${b.at[0] + 1};--r:${b.at[1] + 1}`} data-box={b.id} data-name={b.name} data-text={b.text} aria-pressed={i === 0 ? "true" : "false"}>
+        <b>{b.name}</b><span>{b.sub}</span>
+      </button>
+    ))}
+  </div>
+  <div class="arch-note">
+    <div aria-live="polite"><h3 data-arch-name>{first.name}</h3><p data-arch-text>{first.text}</p></div>
+    <button type="button" class="go main" data-arch-next>Next step</button>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+---
+import type { Project } from "@/lib/projects";
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<li class="card">
+  <a href={`/projects/${p.slug}/`}>
+    <span class="card-map"><img src={p.picture.src} width={p.picture.width} height={p.picture.height} alt="" loading="lazy" decoding="async" /></span>
+    <h3>{p.name}</h3>
+    <p>{p.summary}</p>
+    <p class="tools">{p.tools.join(", ")}</p>
+  </a>
+</li>

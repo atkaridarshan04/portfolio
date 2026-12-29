@@ -1,0 +1,74 @@
+---
+/* Real incidents from the field notes, as something to solve. Every number
+   here is in the linked note. Tabs, clues and guesses are native controls;
+   the CSS shows the answer once a guess is made. */
+const INCIDENTS = [
+  {
+    tab: "Killed pod", alert: "OOMKilled, exit code 137", scene: "On every deploy, the new pod dies. The old one runs the same code and is fine.",
+    clues: [
+      ["Check memory", "Flat, and well under its limit. No out-of-memory event was counted."],
+      ["Check the node", "Container images fill 86% of their disk space. Kubelet starts cleaning up at 85%."],
+      ["Read the kubelet log", "Killing container with a grace period, gracePeriod=30"],
+    ],
+    guesses: ["A memory leak", "A full disk", "A failing health check"], right: 1,
+    truth: "It was the disk. Kubelet evicted the pod to free space, and the status blamed memory. The giveaway is the grace period: the kernel never waits 30 seconds.",
+    did: "The node got a bigger disk. Slimmer images and an earlier alert are the rest of the fix.",
+    note: "kubernetes-said-oomkilled-it-wasnt",
+  },
+  {
+    tab: "Stuck pod", alert: "0/3 nodes are available", scene: "A node was replaced automatically. Now one of three Vault pods stays Pending.",
+    clues: [
+      ["Check the nodes", "All three are healthy. One is in zone A, two are in zone B. Before, it was the other way round."],
+      ["Check the pod's rules", "Two Vault pods may never share a node."],
+      ["Check its volume", "It was created in zone A, and it can only attach there."],
+    ],
+    guesses: ["Not enough CPU", "A corrupt volume", "No node fits both rules"], right: 2,
+    truth: "Two sensible rules left zero valid nodes. The only node in zone A already ran a Vault pod, and the volume can't leave that zone.",
+    did: "The way out is one node group per zone plus a spare node. Whether that was worth its cost was still open when I wrote it up.",
+    note: "when-multi-az-node-groups-meet-statefulsets",
+  },
+  {
+    tab: "Strange bill", alert: "CloudWatch: $126 this month", scene: "One cluster, and a metrics list that looks completely normal.",
+    clues: [
+      ["Open the bill", "About 90% is a single line: observations ingested, roughly $112."],
+      ["Count the metrics", "About 42 for the month. Around $12."],
+      ["Count the data points", "534 million in one month."],
+    ],
+    guesses: ["One reading, billed many times", "Too many alarms", "Somebody left debug logs on"], right: 0,
+    truth: "Each reading was written for up to four levels: pod, namespace, service and cluster. Every write is billed, every minute.",
+    did: "Metrics moved to Prometheus and Grafana, and logs stayed in CloudWatch. The $112 line is gone.",
+    note: "one-value-four-billed-observations",
+  },
+];
+---
+
+<div class="oncall">
+  <div class="pager">
+    {INCIDENTS.map((x, i) => <label><input type="radio" name="incident" checked={i === 0} /><span>{x.tab}</span></label>)}
+  </div>
+  <div class="incidents">
+    {INCIDENTS.map((x, i) => (
+      <article class="incident">
+        <div>
+          <h3>{x.alert}</h3>
+          <p class="scene">{x.scene}</p>
+          <div class="clues">
+            {x.clues.map(([ask, found]) => <details><summary>{ask}</summary><p>{found}</p></details>)}
+          </div>
+        </div>
+        <div>
+          <fieldset>
+            <legend>What broke?</legend>
+            {x.guesses.map((g, n) => <label class={n === x.right ? "right" : "wrong"}><input type="radio" name={`guess-${i}`} /><span>{g}</span></label>)}
+          </fieldset>
+          <div class="answer">
+            <p class="verdict"><span class="yes">You got it.</span><span class="no">Not this time.</span></p>
+            <p>{x.truth}</p>
+            <p><strong>What came of it:</strong> {x.did}</p>
+            <p class="links"><a href={`/writing/${x.note}/`}>Read the whole incident</a></p>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
