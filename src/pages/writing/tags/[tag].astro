@@ -39,8 +39,8 @@ const { tag, posts } = Astro.props;
           <span class="text-muted-foreground">{posts.length} note{posts.length === 1 ? "" : "s"}.</span>
         </h1>
 
-        <ul class="mt-14 border-t border-hairline">
-          {posts.map((post, i) => <PostRow post={post} index={i} />)}
+        <ul class="post-list mt-14 border-t border-hairline">
+          {posts.map((post) => <PostRow post={post} />)}
         </ul>
       </div>
     </section>

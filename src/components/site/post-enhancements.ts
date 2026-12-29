@@ -66,7 +66,7 @@ function initLightbox(root: ParentNode) {
   });
 }
 
-function initTableOfContents(root: ParentNode) {
+function initTableOfContents(root: ParentNode, signal: AbortSignal) {
   const links = [...root.querySelectorAll<HTMLAnchorElement>(".toc a[href^='#']")];
   if (!links.length) return;
   const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
@@ -97,12 +97,12 @@ function initTableOfContents(root: ParentNode) {
     ticking = true;
     requestAnimationFrame(update);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  window.addEventListener("scroll", onScroll, { passive: true, signal });
+  window.addEventListener("resize", onScroll, { signal });
   update();
 }
 
-function initProgress(root: ParentNode) {
+function initProgress(root: ParentNode, signal: AbortSignal) {
   const fill = root.querySelector<HTMLElement>(".rail-fill");
   const article = root.querySelector<HTMLElement>("article[data-progress]");
   if (!fill || !article) return;
@@ -113,15 +113,18 @@ function initProgress(root: ParentNode) {
     fill.style.transform = `scaleY(${done})`;
   };
   update();
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
+  window.addEventListener("scroll", update, { passive: true, signal });
+  window.addEventListener("resize", update, { signal });
 }
 
 function init() {
+  /* window outlives a client-side navigation, so its listeners must not */
+  const page = new AbortController();
+  document.addEventListener("astro:before-swap", () => page.abort(), { once: true });
   initCopyButtons(document);
   initLightbox(document);
-  initTableOfContents(document);
-  initProgress(document);
+  initTableOfContents(document, page.signal);
+  initProgress(document, page.signal);
 }
 
 document.addEventListener("astro:page-load", init);
