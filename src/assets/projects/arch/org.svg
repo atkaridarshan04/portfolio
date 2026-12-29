@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 770" role="img" aria-labelledby="t d">
+  <title id="t">How a change reaches production</title>
+  <desc id="d">Two lines run through CI, Amazon ECR and Kargo. A merge to main ends in dev. A version tag goes to staging, waits for a pull request to be merged, and ends in prod.</desc>
+  <style>
+    /* The light and dark files differ only in the next line */
+    :root{--bg:#f1f4fb;--edge:#d5dcec;--ink:#141b2d;--mut:#525f78;--dev:#5c9000;--stg:#ab3496;--prod:#0886a6;--stop:#ffffff}
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:var(--ink)}
+    .b{font-size:18px;font-weight:600} .s{font-size:14.5px;fill:var(--mut)}
+    .line{fill:none;stroke-width:8}
+    .dev{stroke:var(--dev)} .stg{stroke:var(--stg)} .prod{stroke:var(--prod)}
+    .stop{fill:var(--stop);stroke-width:5} rect.stop{stroke:var(--ink);stroke-width:4}
+    .ring{fill:none;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+    .gate{stroke:var(--ink);stroke-width:6;stroke-linecap:round;transform-origin:210px 565px}
+    .post{fill:var(--ink)}
+    .car{opacity:0} .car rect{fill:var(--ink);stroke-width:4} .car path{fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    @media (prefers-reduced-motion:no-preference){
+      .car,.car path,.ring,.gate{animation:16s linear infinite}
+      .car{offset-rotate:0deg}
+      .car.dev{offset-path:path('M70 40V480');animation-name:build}
+      .car.stg{offset-path:path('M250 40V76A24 24 0 0 1 226 100H108A24 24 0 0 0 84 124V366A24 24 0 0 0 108 390H206A24 24 0 0 1 230 414V650');animation-name:release}
+      .car.dev path{animation-name:sign-build} .car.stg path{animation-name:sign-release}
+      .r-dev{animation-name:at-dev} .r-stg{animation-name:at-staging} .r-prod{animation-name:at-prod}
+      .gate{animation-name:open}
+    }
+    @keyframes build{0%{offset-distance:0%;opacity:0}2%,3%{offset-distance:0%;opacity:1}11%,19%{offset-distance:31.8%}24%,27%{offset-distance:50%}32%,35%{offset-distance:68.2%}42%,51%{offset-distance:100%;opacity:1}54%,100%{offset-distance:100%;opacity:0}}
+    @keyframes release{0%,29%{offset-distance:0%;opacity:0}31%,32%{offset-distance:0%;opacity:1}42%,49%{offset-distance:32.4%}53%,55%{offset-distance:41.5%}59%,61%{offset-distance:50.6%}70%,75%{offset-distance:80.7%}78%,87%{offset-distance:88.4%}91%,97%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+    @keyframes sign-build{0%,16%{opacity:0}18%,100%{opacity:1}}
+    @keyframes sign-release{0%,46%{opacity:0}48%,100%{opacity:1}}
+    @keyframes at-dev{0%,42%{opacity:0;transform:scale(1)}42.1%{opacity:1}49%,100%{opacity:0;transform:scale(2.6)}}
+    @keyframes at-staging{0%,70%{opacity:0;transform:scale(1)}70.1%{opacity:1}77%,100%{opacity:0;transform:scale(2.6)}}
+    @keyframes at-prod{0%,91%{opacity:0;transform:scale(1)}91.1%{opacity:1}98%,100%{opacity:0;transform:scale(2.6)}}
+    @keyframes open{0%,84%{transform:rotate(0)}87%,94%{transform:rotate(-70deg)}97%,100%{transform:rotate(0)}}
+  </style>
+  <rect width="420" height="770" rx="16" fill="var(--bg)"/>
+  <path class="line dev" d="M70 40V480"/>
+  <path class="line prod" d="M230 565V650"/>
+  <path class="line stg" d="M250 40V76A24 24 0 0 1 226 100H108A24 24 0 0 0 84 124V366A24 24 0 0 0 108 390H206A24 24 0 0 1 230 414V565"/>
+  <circle class="stop dev" cx="70" cy="40" r="11"/><text class="b" x="92" y="46">Merge to main</text>
+  <circle class="stop stg" cx="250" cy="40" r="11"/><text class="b" x="272" y="46">Tag vX.Y.Z</text>
+  <rect class="stop" x="58" y="168" width="38" height="24" rx="12"/>
+  <text class="b" x="116" y="179">CI</text><text class="s" x="116" y="198">builds, scans, adds an SBOM, signs</text>
+  <rect class="stop" x="58" y="248" width="38" height="24" rx="12"/>
+  <text class="b" x="116" y="259">Amazon ECR</text><text class="s" x="116" y="278">stores the signed image</text>
+  <rect class="stop" x="58" y="328" width="38" height="24" rx="12"/>
+  <text class="b" x="116" y="339">Kargo</text><text class="s" x="116" y="358">moves versions onward</text>
+  <circle class="ring dev r-dev" cx="70" cy="480" r="13"/><circle class="stop dev" cx="70" cy="480" r="13"/>
+  <text class="b" x="94" y="479">dev</text><text class="s" x="94" y="498">every merge</text>
+  <circle class="ring stg r-stg" cx="230" cy="480" r="13"/><circle class="stop stg" cx="230" cy="480" r="13"/>
+  <text class="b" x="256" y="479">staging</text><text class="s" x="256" y="498">releases only</text>
+  <circle class="post" cx="210" cy="565" r="6"/><path class="gate" d="M210 565H250"/>
+  <text class="b" x="268" y="564">Pull request</text><text class="s" x="268" y="583">merging approves</text>
+  <circle class="ring prod r-prod" cx="230" cy="650" r="13"/><circle class="stop prod" cx="230" cy="650" r="13"/>
+  <text class="b" x="256" y="649">prod</text><text class="s" x="256" y="668">what staging ran</text>
+  <path d="M24 700H396" stroke="var(--edge)" stroke-width="2"/>
+  <text class="s" x="24" y="727">Argo CD deploys dev, staging and prod to EKS.</text>
+  <text class="s" x="24" y="749">Kyverno refuses service images CI did not sign.</text>
+  <g class="car dev"><rect x="-11" y="-11" width="22" height="22" rx="6"/><path d="M-5 0L-1.5 4L5 -4"/></g>
+  <g class="car stg"><rect x="-11" y="-11" width="22" height="22" rx="6"/><path d="M-5 0L-1.5 4L5 -4"/></g>
+</svg>
