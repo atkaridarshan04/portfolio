@@ -5,24 +5,21 @@ on:
     branches:
       - main
 
+  pull_request:
+
   workflow_dispatch:
 
 permissions:
   contents: read
-  deployments: write
 
 concurrency:
-  group: portfolio-production
+  group: portfolio-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    name: Build & Deploy
+  check:
+    name: Check & Build
     runs-on: ubuntu-latest
-
-    environment:
-      name: Production
-      url: https://atkaridarshan.online
 
     steps:
       - name: Checkout Repository
@@ -40,6 +37,12 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Type Check
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
       - name: Build Application
         run: npm run build
 
@@ -50,6 +53,31 @@ jobs:
           path: dist
           retention-days: 30
           if-no-files-found: error
+
+  deploy:
+    name: Deploy
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      deployments: write
+
+    environment:
+      name: Production
+      url: https://atkaridarshan.online
+
+    steps:
+      # wrangler reads the branch and commit from the checkout
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: portfolio-dist
+          path: dist
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
