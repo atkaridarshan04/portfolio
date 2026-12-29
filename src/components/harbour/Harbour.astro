@@ -44,14 +44,14 @@ const isles = [{ id: "about", name: "About me" }, ...AREAS, { id: "notes", name:
             <h2 tabindex="-1">{area.name}</h2>
             <p>{area.text}</p>
             <h3>Projects</h3>
-            {PROJECTS.filter((p) => p.areas.includes(area.id)).map((p) => <a class="entry" href={`/projects/${p.slug}/`}>{p.name}</a>)}
+            {PROJECTS.filter((p) => p.areas.includes(area.id)).map((p) => { const picture = p.cover ?? p.picture; return <a class="entry pictured" href={`/projects/${p.slug}/`}><img src={picture.src} width={picture.width} height={picture.height} alt="" loading="lazy" decoding="async" /><span>{p.name}</span></a>; })}
             <h3>Notes</h3>
             {area.notes.map((n) => <a class="entry" href={`/writing/${n}/`}>{title(n)}</a>)}
           </>}
           {i.id === "notes" && <>
             <h2 tabindex="-1">Field notes</h2>
             <p>Things that broke, and what really happened.</p>
-            {posts.slice(0, 4).map((p) => <a class="entry" href={`/writing/${p.id}/`}>{p.data.title}</a>)}
+            {posts.slice(0, 4).map((p) => <a class="entry" href={`/writing/${p.id}/`}>{p.data.title}{p.data.deck && <small>{p.data.deck}</small>}</a>)}
             <p class="buttons"><a class="go main" href="/writing/">All {posts.length} notes</a></p>
           </>}
           {i.id === "certs" && <>

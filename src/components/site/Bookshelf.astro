@@ -1,0 +1,23 @@
+---
+/* Notes as books, the way they lie on their island. */
+import { readingTime, type Post } from "@/lib/posts";
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const colors = ["blue", "red", "green", "yellow", "ink"];
+---
+
+<ul class="shelf">
+  {posts.slice(0, 7).map((p, i) => (
+    <li>
+      <a class={`book ${colors[i % colors.length]}`} href={`/writing/${p.id}/`}>
+        <h3>{p.data.title}</h3>
+        {p.data.deck && <p>{p.data.deck}</p>}
+        <span>{readingTime(p.body)} min</span>
+      </a>
+    </li>
+  ))}
+  <li><a class="book all" href="/writing/"><h3>All {posts.length} notes</h3></a></li>
+</ul>

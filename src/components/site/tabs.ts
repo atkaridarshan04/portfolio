@@ -11,6 +11,12 @@ document.addEventListener("astro:page-load", () => {
         if (panel) panel.hidden = !on;
       }
     };
+    /* a link can open a tab directly, such as /projects/x/#x-flow */
+    const linked = tabs.find((t) => t.getAttribute("aria-controls") === location.hash.slice(1));
+    if (linked) {
+      pick(linked);
+      root.scrollIntoView({ behavior: "instant" });
+    }
     tabs.forEach((tab, i) => {
       tab.addEventListener("click", () => pick(tab));
       tab.addEventListener("keydown", (e) => {
