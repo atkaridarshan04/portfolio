@@ -46,10 +46,10 @@ Mechanism before advice. First person, direct, specific. No "in this post I will
   > A real memory-cgroup OOM kill is instant. This one had thirty seconds.
   ```
 
-- **Figures**: an image on its own line; the alt text is the caption. Images live under `public/writing/<slug>/`.
+- **Figures**: an image on its own line; the alt text is the caption. Images live beside the post in `src/content/posts/<slug>/`; the build converts them to WebP and sets their size.
 
   ```markdown
-  ![Kargo's promotion pipeline, dev waiting on health before staging opens](/writing/synced-isnt-healthy/kargo-ui-promotion-pipeline-overview.png)
+  ![Kargo's promotion pipeline, dev waiting on health before staging opens](./synced-isnt-healthy/kargo-ui-promotion-pipeline-overview.png)
   ```
 
 - **Links**: full GitHub URLs for the repository; `/writing/<slug>/` for another note.

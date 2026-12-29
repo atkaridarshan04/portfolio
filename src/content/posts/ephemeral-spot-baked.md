@@ -20,7 +20,7 @@ GitHub-hosted runners are easy to start with. They're also quietly expensive onc
 
 The obvious answer is self-hosted runners. The less obvious part is that "self-hosted" done naively just trades one problem for another — now you have a long-running EC2 instance sitting idle between jobs, whatever it installed for job #1 still present for job #47, and an always-on cost that doesn't go away when nothing's building. I built a Terraform and Packer blueprint that avoids both failure modes. This is the mechanism behind it, and the three configuration decisions that make it work.
 
-![The three decisions — ephemeral over persistent, Spot over on-demand, baked AMI over bootstrap script — and the five-component pipeline from a push to a self-terminating runner](/writing/ephemeral-spot-baked/self-hosted-github-runners-aws-overview.png)
+![The three decisions — ephemeral over persistent, Spot over on-demand, baked AMI over bootstrap script — and the five-component pipeline from a push to a self-terminating runner](./ephemeral-spot-baked/self-hosted-github-runners-aws-overview.png)
 
 ## What the default options get wrong
 

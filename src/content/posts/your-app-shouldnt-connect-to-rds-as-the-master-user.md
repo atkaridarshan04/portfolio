@@ -17,7 +17,7 @@ files:
 
 Most apps on EKS connect to RDS with either the master credential or a single shared password that's been copy-pasted into every service's config and never rotated. Both mean the same thing in practice — a leaked secret is full database access, no scope, no blast radius boundary. The pattern that actually holds up has a few moving parts, and the interesting ones are not the obvious choices. I built a reference implementation to pin them down; this is a walk through the decisions in it.
 
-![The credential chain on EKS: RDS master used once by a bootstrap Job, migrator and app roles in Secrets Manager, ESO and Reloader delivering the app credential to the Deployment](/writing/your-app-shouldnt-connect-to-rds-as-the-master-user/rds-credential-pattern-eks-architecture.png)
+![The credential chain on EKS: RDS master used once by a bootstrap Job, migrator and app roles in Secrets Manager, ESO and Reloader delivering the app credential to the Deployment](./your-app-shouldnt-connect-to-rds-as-the-master-user/rds-credential-pattern-eks-architecture.png)
 
 ## The master user is the person who provisioned the database
 

@@ -21,7 +21,7 @@ The problem with that gap is that it's invisible. The model is "in production" i
 
 The Argo Workflows pipeline in the blueprint closes that gap in four steps that run one after another, each feeding the next, and ends with a Git commit. This is about the pipeline itself: the steps, how their outputs are wired, what one run looks like, and where I chose to stop automating.
 
-![Four Argo steps, train, promote, resolve and update Git, with the serving layer picking up from the committed manifest. The drawing's "fully automated" subtitle and its example URI are from the original note; the apply at the end is manual, and the real URI shape is in the resolve section below](/writing/from-training-to-serving-in-one-pipeline-run/mlops-argo-workflows-train-to-serving-pipeline.png)
+![Four Argo steps, train, promote, resolve and update Git, with the serving layer picking up from the committed manifest. The drawing's "fully automated" subtitle and its example URI are from the original note; the apply at the end is manual, and the real URI shape is in the resolve section below](./from-training-to-serving-in-one-pipeline-run/mlops-argo-workflows-train-to-serving-pipeline.png)
 
 ## One run, but not one decision
 

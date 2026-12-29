@@ -206,7 +206,7 @@ The run with a real diff is the interesting one. dev starts immediately, `git-op
 
 Prod never starts on its own. It has to be triggered from the Kargo dashboard (Freight, then Promote), and it goes through the same open-PR, wait, merge, verify sequence. The end state is all three Stages on the same Freight:
 
-![Kargo project view after the full run: the Warehouse feeding dev, staging and prod in a chain, all three Stages Ready and Healthy on the 3.0.0 Freight.](/writing/synced-isnt-healthy/kargo-ui-promotion-pipeline-overview.png)
+![Kargo project view after the full run: the Warehouse feeding dev, staging and prod in a chain, all three Stages Ready and Healthy on the 3.0.0 Freight.](./synced-isnt-healthy/kargo-ui-promotion-pipeline-overview.png)
 
 > [!warning] The git credential is the thing that fails first
 > `git-push` goes over HTTPS, and anonymous HTTPS can't authenticate a push. Without a Secret in the Project's namespace labelled `kargo.akuity.io/cred-type: git` whose `repoURL` matches the repo, the Stage fails at `promote::step-4` with `could not read Username for 'https://github.com'`. Create that before the Stages, not after.

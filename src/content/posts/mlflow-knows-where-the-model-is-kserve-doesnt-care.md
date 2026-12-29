@@ -20,7 +20,7 @@ MLflow's model registry is genuinely useful. You register a model, assign an ali
 
 The problem is that KServe can't use that reference.
 
-![MLflow registry alias resolved to an S3 path and handed to a KServe InferenceService](/writing/mlflow-knows-where-the-model-is-kserve-doesnt-care/mlflow-registry-to-kserve-resolution.png)
+![MLflow registry alias resolved to an S3 path and handed to a KServe InferenceService](./mlflow-knows-where-the-model-is-kserve-doesnt-care/mlflow-registry-to-kserve-resolution.png)
 
 ## A pointer is not a path
 

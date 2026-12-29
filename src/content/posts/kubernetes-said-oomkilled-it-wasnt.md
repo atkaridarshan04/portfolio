@@ -11,7 +11,7 @@ Kubernetes told us a pod was OOMKilled. It wasn't.
 
 OOMKilled isn't a vague error, it's a specific claim: the container exceeded its memory limit and got killed for it. So the natural first move is to check memory — usage graphs, limits, anything unusual. We did. Everything was clean. No spike, no OOM counter increment, nothing.
 
-![The whole incident in one picture: the pod said OOMKilled, memory was flat, the node's root disk was climbing toward kubelet's 85% image GC threshold, and kubelet's eviction manager did the killing.](/writing/kubernetes-said-oomkilled-it-wasnt/kubernetes-oomkilled-disk-pressure.png)
+![The whole incident in one picture: the pod said OOMKilled, memory was flat, the node's root disk was climbing toward kubelet's 85% image GC threshold, and kubelet's eviction manager did the killing.](./kubernetes-said-oomkilled-it-wasnt/kubernetes-oomkilled-disk-pressure.png)
 
 ## What we saw, and what memory said
 

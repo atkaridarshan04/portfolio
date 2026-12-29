@@ -185,7 +185,7 @@ verify-ghcr-image-signatures:
     .attestors[0].entries[0].keyless: no signatures found'
 ```
 
-![The unsigned 3.0.0 tag is denied at admission: Kyverno reports no signatures found for the keyless attestor](/writing/trust-the-pipeline-not-the-tag/unsigned-test-failure.png)
+![The unsigned 3.0.0 tag is denied at admission: Kyverno reports no signatures found for the keyless attestor](./trust-the-pipeline-not-the-tag/unsigned-test-failure.png)
 
 The denial names a webhook called `mutate.kyverno.svc-fail` rather than a validating one, and that isn't a mislabel. Kyverno runs `verifyImages` inside its mutating webhook first, because the rule may rewrite the image reference to its digest (`mutateDigest` is on by default), so the decision is made before validation ever runs.
 

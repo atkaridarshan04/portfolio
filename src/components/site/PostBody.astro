@@ -32,12 +32,16 @@ html = html.replace(/<(h[23]) id="([^"]+)">([\s\S]*?)<\/\1>/g, (_, tag: string, 
 );
 
 /* figures: an image alone in a paragraph, alt as the caption, zoomable */
-html = html.replace(/<p><img src="([^"]+)" alt="([^"]*)"[^>]*><\/p>/g, (_, src: string, alt: string) =>
-  `<figure class="figure">` +
-  `<a href="${src}" class="figure-zoom" data-lightbox aria-label="Enlarge figure"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></a>` +
-  (alt ? `<figcaption>${alt}</figcaption>` : "") +
-  `</figure>`,
-);
+html = html.replace(/<p>(<img [^>]*>)<\/p>/g, (_, img: string) => {
+  const src = img.match(/ src="([^"]*)"/)?.[1] ?? "";
+  const alt = img.match(/ alt="([^"]*)"/)?.[1] ?? "";
+  return (
+    `<figure class="figure">` +
+    `<a href="${src}" class="figure-zoom" data-lightbox aria-label="Enlarge figure">${img}</a>` +
+    (alt ? `<figcaption>${alt}</figcaption>` : "") +
+    `</figure>`
+  );
+});
 
 /* callouts: a quote whose first line is [!kind] Title */
 html = html.replace(/<blockquote>\s*<p>\[!(\w+)\][ \t]*([^\n<]*)\n?([\s\S]*?)<\/blockquote>/g, (_, kind: string, title: string, rest: string) => {

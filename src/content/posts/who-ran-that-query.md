@@ -179,7 +179,7 @@ That credential reaches `app_dev` and nothing else. Pointing it at `app_qa` come
 
 The same flow works in the UI: Secrets, `database/`, Roles, the role, Generate credentials. It needs slightly more policy than the CLI, because rendering the roles list and the role's detail page are separate reads, which is why the policy above carries `list` on the roles path and `read` on the role itself. The trade-off is that `list` exposes every role name under the mount, including ones the holder can't use.
 
-![Vault UI generating a dynamic PostgreSQL credential during the demo run: a `developer` role with a one-hour lease, the same mechanism as `dev-rw` with its longer lease](/writing/who-ran-that-query/vault-dynamic-db-credentials-ui.png)
+![Vault UI generating a dynamic PostgreSQL credential during the demo run: a `developer` role with a one-hour lease, the same mechanism as `dev-rw` with its longer lease](./who-ran-that-query/vault-dynamic-db-credentials-ui.png)
 
 ### Two logs, one join key
 

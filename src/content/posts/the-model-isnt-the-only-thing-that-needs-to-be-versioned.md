@@ -125,7 +125,7 @@ Three arguments do the work.
 
 The packaging doc states what a single model version now represents: the exact fitted preprocessing, the exact feature engineering logic, the exact trained parameters and the exact code dependencies. There is no "which encoder goes with model version 7" question because they were never separate.
 
-![MLflow PyFunc inference pipeline bundle: fitted imputer, fitted encoder, trained model and the src/ code packaged as one registered artifact](/writing/the-model-isnt-the-only-thing-that-needs-to-be-versioned/mlflow-pyfunc-inference-pipeline-bundle.png)
+![MLflow PyFunc inference pipeline bundle: fitted imputer, fitted encoder, trained model and the src/ code packaged as one registered artifact](./the-model-isnt-the-only-thing-that-needs-to-be-versioned/mlflow-pyfunc-inference-pipeline-bundle.png)
 
 ## What it looks like running
 
