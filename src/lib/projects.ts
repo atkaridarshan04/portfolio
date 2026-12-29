@@ -6,6 +6,11 @@ import aws from "@/assets/projects/arch/aws.webp";
 import org from "@/assets/projects/arch/org.svg";
 import world from "@/assets/platform/platform-world.webp";
 import devsecops from "@/assets/projects/arch/devsecops.webp";
+import ship from "@/assets/scenes/ship.svg";
+import observatory from "@/assets/scenes/observatory.svg";
+import clouds from "@/assets/scenes/clouds.svg";
+import city from "@/assets/scenes/city.svg";
+import castle from "@/assets/scenes/castle.svg";
 
 const GH = "https://github.com/atkaridarshan04";
 
@@ -14,8 +19,9 @@ const GH = "https://github.com/atkaridarshan04";
 export type Box = { id: string; at: [col: number, row: number]; name: string; sub: string; color: "red" | "blue" | "green" | "yellow" | "ink"; text: string };
 export type Arch = { boxes: Box[]; links: [from: string, to: string][] };
 /* `picture` is the diagram from the repository, `about` says what it shows; `flow` is the clickable version.
-   `cover` stands in for a picture that is too tall for the home page. */
-export type Project = { slug: string; name: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; cover?: ImageMetadata; darkPicture?: true; color: Box["color"]; about: string[]; flow?: Arch };
+   `cover` stands in for a picture that is too tall for the home page. `scene` is the drawing behind the project there;
+   `daylight` marks a sky bright enough to need dark text. */
+export type Project = { slug: string; name: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; cover?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: string[]; flow?: Arch };
 
 /* The main projects only. A tool is listed only where the repository uses it. The flows follow the
    architecture section of each repository. */
@@ -28,7 +34,7 @@ export const PROJECTS: Project[] = [
     summary: "A full-stack app taken from Docker to Kubernetes, with GitOps delivery, canary releases and one place for metrics and logs.",
     tools: ["Kubernetes", "ArgoCD", "Kargo", "Helm", "Argo Rollouts", "Prometheus", "Grafana", "Istio", "Kyverno", "Kustomize", "Terraform", "Jenkins", "Vault"],
     picture: cloudnative,
-    color: "red",
+    scene: ship,
     about: ["A push to GitHub starts a Jenkins job. It checks the dependencies with OWASP, the code with SonarQube and the files with Trivy, then builds the Docker image and pushes it.", "A second Jenkins job writes the new image version to Git. Argo CD sees the change and deploys it to Kubernetes. Prometheus and Grafana watch the result, and an email goes out."],
     flow: {
       boxes: [
@@ -53,7 +59,7 @@ export const PROJECTS: Project[] = [
     summary: "Training to serving on Kubernetes: versioned data, a model registry, pipelines, and serving with KServe.",
     tools: ["Kubernetes", "MLflow", "DVC", "KServe", "Argo Workflows", "FastAPI"],
     picture: mlops,
-    color: "green",
+    scene: observatory,
     about: ["DVC keeps every version of the data in S3. A Kubernetes job trains the model, and MLflow records each run.", "The model's version goes to the registry and its files go to S3. From there it is used for batch predictions, or served live by KServe."],
     flow: {
       boxes: [
@@ -76,7 +82,7 @@ export const PROJECTS: Project[] = [
     tools: ["AWS", "Terraform", "Kubernetes", "Lambda", "Bedrock", "GitHub Actions"],
     picture: aws,
     darkPicture: true,
-    color: "blue",
+    scene: clouds,
     about: ["One repository, grouped by what each build teaches: networking, compute, containers, serverless, data and AI.", "Security, monitoring and automated delivery run through all of it. Each build has its own diagram in the next tab."],
   },
   {
@@ -89,7 +95,7 @@ export const PROJECTS: Project[] = [
     picture: org,
     cover: world,
     darkPicture: true,
-    color: "ink",
+    scene: city,
     about: ["Two lines run through the same steps. Every merge to main is built, scanned and signed, and lands in dev by itself.", "A version tag is a release. It goes to staging first, waits for a pull request to be merged, and then prod gets exactly what staging ran. The cluster refuses service images that CI did not sign."],
     flow: {
       boxes: [
@@ -115,7 +121,8 @@ export const PROJECTS: Project[] = [
     summary: "A pipeline where leaked secrets, code quality and container vulnerabilities each stop the release.",
     tools: ["GitHub Actions", "Trivy", "Gitleaks", "SonarCloud", "Kubernetes"],
     picture: devsecops,
-    color: "yellow",
+    scene: castle,
+    daylight: true,
     about: ["Every change passes the same gates in order: a search for leaked secrets, a scan of dependencies, unit tests, and a code quality gate.", "Only then is the image built, scanned once more and pushed to GitHub's registry. The new version is written to Git, and Argo CD deploys it to Kubernetes."],
     flow: {
       boxes: [

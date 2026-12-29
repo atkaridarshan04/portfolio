@@ -3,7 +3,7 @@ import Base from "@/layouts/Base.astro";
 import SiteFooter from "@/components/site/SiteFooter.astro";
 import Harbour from "@/components/harbour/Harbour.astro";
 import Bookshelf from "@/components/site/Bookshelf.astro";
-import ProjectContainer from "@/components/site/ProjectContainer.astro";
+import ProjectPlace from "@/components/site/ProjectPlace.astro";
 import Certificates from "@/components/site/Certificates.astro";
 import { EMAIL, LINKS } from "@/lib/me";
 import { ALSO, PROJECTS } from "@/lib/projects";
@@ -36,7 +36,7 @@ const person = {
     <section id="projects" class="wrap">
       <h2 class="big">What I've built</h2>
       <p class="lead">Five projects, each with its architecture and a walk through how it works.</p>
-      <ul class="containers">{PROJECTS.map((p) => <ProjectContainer project={p} />)}</ul>
+      <ul class="places">{PROJECTS.map((p) => <ProjectPlace project={p} />)}</ul>
       <p class="also">I have also worked with {ALSO.slice(0, -1).join(", ")} and {ALSO.at(-1)}.</p>
     </section>
 

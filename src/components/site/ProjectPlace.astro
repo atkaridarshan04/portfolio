@@ -1,5 +1,5 @@
 ---
-/* One project as a shipping container: what it is on one side, its picture,
+/* One project in its own little place: what it is on one side, its picture,
    large enough to read, on the other. */
 import type { Project } from "@/lib/projects";
 
@@ -10,7 +10,8 @@ const { project: p } = Astro.props;
 const picture = p.cover ?? p.picture;
 ---
 
-<li class={`container-row ${p.color}`}>
+<li class:list={["place", { daylight: p.daylight }]}>
+  <img class="scene" src={p.scene.src} width={p.scene.width} height={p.scene.height} alt="" loading="lazy" decoding="async" />
   <div>
     <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
     <p>{p.summary}</p>
