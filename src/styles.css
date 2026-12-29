@@ -283,10 +283,9 @@
       rgba(245, 166, 35, 0.75),
       transparent 72%
     );
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
+    /* one shorthand: a separate mask-composite gets reset by it in the built CSS,
+       and the ring then fills the whole card */
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   }
   &:hover::before, &:hover::after { opacity: 1; }
 }
