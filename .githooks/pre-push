@@ -1,0 +1,3 @@
+#!/bin/sh
+# internal names must not leave this machine: the repository is public
+exec npm run --silent check:posts

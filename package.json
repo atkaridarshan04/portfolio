@@ -8,6 +8,8 @@
     "build": "node scripts/check-posts.mjs && astro build",
     "preview": "astro preview",
     "lint": "eslint .",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "prepare": "git config core.hooksPath .githooks || true",
     "format": "prettier --write .",
     "sync:posts": "node scripts/sync-posts.mjs",
     "check:posts": "node scripts/check-posts.mjs"

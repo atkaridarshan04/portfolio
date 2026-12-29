@@ -9,7 +9,7 @@
  * overrides the generated summary, `Repo:` names the source repository.
  *
  * For each candidate it rewrites Obsidian syntax into plain Markdown: image
- * embeds are copied under public/writing/<slug>/, wikilinks become text or a
+ * embeds are copied under src/content/posts/<slug>/, wikilinks become text or a
  * link when they point at another published note, callouts become quotes and
  * trailing hashtag lines become tags. A note that mentions an internal name is
  * skipped and reported: the repository is public, so a draft is not enough.
@@ -20,13 +20,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { INTERNAL } from "./internal-names.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = path.join(ROOT, "src/content/posts");
-const IMG_DIR = path.join(ROOT, "public/writing");
 const SOURCE_DIR = "Tech/LinkedIn Posts";
-/* names that must not appear on the public site */
-const INTERNAL = [/\bmvue\w*/i, /\bcalfus\b/i];
 const SKIP_DIRS = new Set([".obsidian", ".git", ".trash", ".agents", ".claude", "node_modules"]);
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"]);
 /* hashtags that read better spelled out */
@@ -102,7 +100,7 @@ function parseFrontmatter(text) {
     const raw = kv[2].trim();
     if (raw === "") data[key] = "";
     else if (raw.startsWith("[") && raw.endsWith("]")) data[key] = raw.slice(1, -1).split(",").map((s) => unquote(s.trim())).filter(Boolean);
-    else if (raw === "true" || raw === "false") data[key] = raw === "true";
+    else if (/^(true|false)$/i.test(raw)) data[key] = raw.toLowerCase() === "true";
     else data[key] = unquote(raw);
   }
   return { data, body };
@@ -137,20 +135,32 @@ function splitName(name) {
 }
 
 const bySlug = new Map();
+/* the notes a link may point at: published ones only */
 const byNoteName = new Map();
+let skipped = 0;
 for (const c of candidates) {
   c.name = path.basename(c.file, ".md");
   Object.assign(c, splitName(c.name));
   if (typeof c.data.Title === "string" && c.data.Title) c.title = c.data.Title;
   c.slug = typeof c.data.Slug === "string" && c.data.Slug ? slugify(c.data.Slug) : slugify(c.title);
+  c.body = c.body.replace(/\r\n/g, "\n").replace(/%%[\s\S]*?%%/g, "");
+  /* everything that ends up in the post, its frontmatter included */
+  const { Title, Slug, Description, Repo, LinkedInUrl, Tags } = c.data;
+  if (INTERNAL.test(JSON.stringify([c.rel, Title, Slug, Description, Repo, LinkedInUrl, Tags])) || INTERNAL.test(c.body)) {
+    console.warn(`! ${c.rel}: mentions an internal name; skipped`);
+    skipped += 1;
+    continue;
+  }
   if (bySlug.has(c.slug)) {
     console.warn(`! slug clash: ${c.rel} and ${bySlug.get(c.slug).rel} both map to ${c.slug}; skipping the second`);
     continue;
   }
   bySlug.set(c.slug, c);
-  byNoteName.set(c.name, c.slug);
+  if (c.data.Draft !== true) byNoteName.set(c.name, c.slug);
 }
 /* ── body rewriting ─────────────────────────────────────────── */
+/* fenced blocks (an unclosed one runs to the end) and inline code */
+const CODE = /^([ \t>]*)(`{3,}|~{3,})[^\n]*\n(?:[\s\S]*?^[ \t>]*\2[`~]*[ \t]*$|[\s\S]*)|`[^`\n]+`/gm;
 const HASHTAG_LINE = /^(?:\s*#[A-Za-z0-9_]+)+\s*$/;
 
 function convert(c) {
@@ -163,8 +173,9 @@ function convert(c) {
   asList(c.data.Tags).forEach((t) => addTag(String(t)));
 
   const images = [];
-  let body = c.body.replace(/\r\n/g, "\n");
-  body = body.replace(/%%[\s\S]*?%%/g, "");
+  /* code is set aside while the prose is rewritten, and put back untouched */
+  const code = [];
+  let body = c.body.replace(CODE, (m) => `\0${code.push(m) - 1}\0`);
   const lines = body.split("\n").filter((line) => {
     if (HASHTAG_LINE.test(line)) {
       line.match(/#[A-Za-z0-9_]+/g).forEach((h) => addTag(h.slice(1)));
@@ -177,7 +188,7 @@ function convert(c) {
   /* a leading H1 repeats the title; the page sets it from frontmatter */
   body = body.replace(/^\s*#\s+[^\n]*\n+/, "");
 
-  /* ![[image.png|alt]] -> ![alt](/writing/slug/image.png) */
+  /* ![[image.png|alt]] -> ![alt](./slug/image.png), relative to the post */
   body = body.replace(/!\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g, (_, target, alt) => {
     const name = path.basename(target.trim());
     const src = attachments.get(name);
@@ -188,7 +199,7 @@ function convert(c) {
     if (ambiguous.has(name)) console.warn(`! ${c.rel}: several attachments are named ${name}; using ${path.relative(VAULT, src)}`);
     images.push({ name, src });
     const label = (alt ?? "").trim() || path.basename(name, path.extname(name)).replace(/[-_]+/g, " ");
-    return `![${label}](/writing/${c.slug}/${encodeURIComponent(name)})`;
+    return `![${label}](./${c.slug}/${encodeURIComponent(name)})`;
   });
 
   /* [[Note|label]] -> label, or a link when Note is also published */
@@ -202,6 +213,7 @@ function convert(c) {
   body = body.replace(/^> \[!(\w+)\][+-]?\s*(.*)$/gm, (_, kind, title) => `> **${title.trim() || kind[0].toUpperCase() + kind.slice(1)}**`);
 
   body = body.replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  body = body.replace(/\0(\d+)\0/g, (_, n) => code[n]);
 
   const firstParagraph = body.split(/\n\s*\n/).find((p) => p.trim() && !p.trim().startsWith("!") && !p.trim().startsWith("#")) ?? "";
   const description =
@@ -213,11 +225,6 @@ function convert(c) {
     (typeof c.data.Repo === "string" && c.data.Repo) ||
     body.match(/https?:\/\/github\.com\/atkaridarshan04\/[^\s)\]>]+/)?.[0];
 
-  const internal = INTERNAL.find((re) => re.test(c.name) || re.test(body));
-  if (internal) {
-    console.warn(`! ${c.rel}: mentions "${(internal.exec(c.name) ?? internal.exec(body))[0]}"; skipped`);
-    return null;
-  }
   const draft = c.data.Draft === true;
 
   return {
@@ -294,15 +301,9 @@ function copyIfChanged(src, dest) {
   return "copied";
 }
 
-const counts = { created: 0, updated: 0, unchanged: 0, kept: 0, drafts: 0, skipped: 0, images: 0 };
+const counts = { created: 0, updated: 0, unchanged: 0, kept: 0, drafts: 0, skipped, images: 0 };
 for (const c of bySlug.values()) {
-  const converted = convert(c);
-  if (!converted) {
-    bySlug.delete(c.slug);
-    counts.skipped += 1;
-    continue;
-  }
-  const { frontmatter, body, images } = converted;
+  const { frontmatter, body, images } = convert(c);
   const content = `${yaml(frontmatter)}\n\n${body}`;
   const status = writeIfChanged(path.join(OUT_DIR, `${c.slug}.md`), content);
   counts[status] += 1;
@@ -311,10 +312,10 @@ for (const c of bySlug.values()) {
     continue;
   }
   if (frontmatter.draft) counts.drafts += 1;
-  /* a draft's images stay in the vault: public/ ships with the site, draft or not */
+  /* a draft's images stay in the vault: the repository is public, draft or not */
   for (const img of images) {
     if (frontmatter.draft) continue;
-    if (copyIfChanged(img.src, path.join(IMG_DIR, c.slug, img.name)) === "copied") counts.images += 1;
+    if (copyIfChanged(img.src, path.join(OUT_DIR, c.slug, img.name)) === "copied") counts.images += 1;
   }
   console.log(`${status.padEnd(9)} ${frontmatter.draft ? "[draft] " : ""}${c.slug}`);
 }
@@ -329,7 +330,7 @@ if (fs.existsSync(OUT_DIR)) {
       if (args.includes("--prune")) {
         if (!dryRun) {
           fs.rmSync(path.join(OUT_DIR, f));
-          fs.rmSync(path.join(IMG_DIR, slug), { recursive: true, force: true });
+          fs.rmSync(path.join(OUT_DIR, slug), { recursive: true, force: true });
         }
         console.log(`removed   ${slug}`);
       } else console.warn(`! ${slug} was synced from ${data.source}, which is no longer published (pass --prune to remove it)`);
