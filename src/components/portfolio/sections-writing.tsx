@@ -25,7 +25,7 @@ export function Writing({ posts, total }: { posts: WritingPost[]; total: number 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <SectionLabel slug="writing" state="published" />
-          <Reveal as="h2" className="mt-7 font-display display-section text-balance">
+          <Reveal className="mt-7 font-display display-section text-balance">
             Field notes.<br />
             <span className="text-muted-foreground">Incidents, decisions, fixes.</span>
           </Reveal>

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Ext, Reveal, SectionLabel, WordReveal, useSpotlight } from "./primitives";
 import projAws from "@/assets/project-aws.png?url";
@@ -63,42 +63,26 @@ const PROJECTS = [
   },
 ];
 
-/* ── Lightbox — solid, not frosted; closes on Escape ─────────── */
-function Lightbox({ src, alt, onClose }) {
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+type Project = (typeof PROJECTS)[number];
+
+/* ── Lightbox — the same native dialog the notes use, so the browser
+   handles focus and Escape ─────────────────────────────────────── */
+function Lightbox({ project, onClose }: { project: Project; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => ref.current?.showModal(), []);
+  const alt = `${project.title} architecture`;
   return (
-    <motion.div
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: 0.18 }}
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-background/97 p-4"
-      onClick={onClose}
-      role="dialog" aria-modal="true" aria-label={alt}
-    >
-      <motion.div
-        initial={{ scale: 0.97 }} animate={{ scale: 1 }} exit={{ scale: 0.97 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="relative max-h-[90vh] max-w-[92vw]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <img src={src} alt={alt} className="max-h-[90vh] max-w-[92vw] rounded-md object-contain hairline" />
-      </motion.div>
-      <button onClick={onClose} aria-label="Close"
-        className="absolute right-5 top-5 inline-flex items-center gap-2 label-mono text-muted-foreground transition-state hover:text-foreground">
-        close <span aria-hidden className="text-base leading-none">×</span>
-      </button>
-    </motion.div>
+    <dialog ref={ref} className="lightbox" aria-label={alt} onClose={onClose}
+      onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+      <form method="dialog" className="lightbox-frame">
+        <img src={project.image} alt={alt} />
+        <button type="submit" className="lightbox-close label-mono">close <span aria-hidden>×</span></button>
+      </form>
+    </dialog>
   );
 }
 
-function ProjectCard({ p, i, onOpen }) {
+function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (p: Project) => void }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const spot = useSpotlight();
@@ -179,19 +163,15 @@ function ProjectCard({ p, i, onOpen }) {
 }
 
 export function Projects() {
-  const [lightbox, setLightbox] = useState(null);
+  const [lightbox, setLightbox] = useState<Project | null>(null);
   return (<section id="projects" className="section-pad relative overflow-hidden">
-    <AnimatePresence>
-      {lightbox && (
-        <Lightbox key="lightbox" src={lightbox.image} alt={`${lightbox.title} architecture`} onClose={() => setLightbox(null)} />
-      )}
-    </AnimatePresence>
+    {lightbox && <Lightbox project={lightbox} onClose={() => setLightbox(null)} />}
 
     <div className="mx-auto max-w-6xl px-6">
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div>
           <SectionLabel slug="projects" />
-          <Reveal as="h2" className="mt-7 font-display display-section text-balance">
+          <Reveal className="mt-7 font-display display-section text-balance">
             Four systems.<br />
             <span className="text-muted-foreground">Built to be operated.</span>
           </Reveal>

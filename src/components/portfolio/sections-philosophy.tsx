@@ -1,6 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { Reveal, SectionLabel, WordReveal, useSpotlight } from "./primitives";
+import { Reveal, SectionLabel, WordReveal, useReveal, useSpotlight } from "./primitives";
 
 /* ── Service Level Objectives ─────────────────────────────────
    Gauges, not a bullet list: each commitment carries a target and a
@@ -15,14 +14,12 @@ const OBJECTIVES = [
   { k: "Operational", target: "recovery time", value: "<30min", fill: 0.8, t: "Runbooks, on-call hygiene, post-mortems." },
 ];
 
-function Objective({ o, i }) {
-  const reduce = useReducedMotion();
+function Objective({ o, i }: { o: (typeof OBJECTIVES)[number]; i: number }) {
   const spot = useSpotlight();
   const [on, setOn] = useState(false);
   return (
-    <motion.div
+    <div
       {...spot}
-      variants={{}}
       onMouseEnter={() => setOn(true)}
       onMouseLeave={() => setOn(false)}
       className={`spotlight group relative overflow-hidden rounded-xl panel p-5 transition-state sm:p-6 ${on ? "-translate-y-0.5 bg-surface-elevated" : "bg-surface/60"}`}
@@ -45,19 +42,18 @@ function Objective({ o, i }) {
           <span className="font-mono text-[13px] text-primary">{o.value}</span>
         </div>
         <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-hairline">
-          <motion.div
-            className="h-full origin-left rounded-full bg-gradient-to-r from-primary/50 to-primary"
-            variants={reduce ? {} : { hidden: { scaleX: 0 }, shown: { scaleX: o.fill } }}
-            style={{ transformOrigin: "left" }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          <div
+            className="gauge h-full origin-left rounded-full bg-gradient-to-r from-primary/50 to-primary"
+            style={{ width: `${o.fill * 100}%`, animationDelay: `${i * 70}ms` }}
           />
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export function Philosophy() {
+  const gauges = useReveal<HTMLDivElement>();
   return (<section id="slo" className="section-pad relative overflow-hidden">
     {/* section texture: horizontal rack rails */}
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{
@@ -71,7 +67,7 @@ export function Philosophy() {
       <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <SectionLabel slug="slo" />
-          <Reveal as="h2" className="mt-7 font-display display-section text-balance">
+          <Reveal className="mt-7 font-display display-section text-balance">
             Six commitments.<br />
             <span className="text-primary">Measured, not promised.</span>
           </Reveal>
@@ -81,15 +77,12 @@ export function Philosophy() {
         </p>
       </div>
 
-      <motion.div
-        initial="hidden"
-        whileInView="shown"
-        viewport={{ once: true, margin: "-12% 0px -12% 0px" }}
-        variants={{ shown: { transition: { staggerChildren: 0.07 } } }}
+      <div
+        ref={gauges}
         className="mt-14 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
       >
         {OBJECTIVES.map((o, i) => <Objective key={o.k} o={o} i={i} />)}
-      </motion.div>
+      </div>
     </div>
   </section>);
 }

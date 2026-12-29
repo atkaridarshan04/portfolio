@@ -59,7 +59,7 @@ const REPOS = [
   ["MLOps Platform Blueprint", "https://github.com/atkaridarshan04/mlops-platform-blueprint"],
 ];
 
-function Layer({ layer, i }) {
+function Layer({ layer, i }: { layer: (typeof LAYERS)[number]; i: number }) {
   const [on, setOn] = useState(false);
   return (
     <div
@@ -104,7 +104,7 @@ export function Stack() {
       <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <SectionLabel slug="stack" />
-          <Reveal as="h2" className="mt-7 font-display display-section text-balance">
+          <Reveal className="mt-7 font-display display-section text-balance">
             The whole stack.<br />
             <span className="text-muted-foreground">Bottom to top.</span>
           </Reveal>

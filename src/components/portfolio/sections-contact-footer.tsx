@@ -33,7 +33,7 @@ export function Contact() {
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <SectionLabel slug="contact" state="monitored" />
-          <Reveal as="h2" className="mt-7 font-display display-section text-balance">
+          <Reveal className="mt-7 font-display display-section text-balance">
             Let&apos;s build something<br />
             <span className="text-primary">production-grade.</span>
           </Reveal>

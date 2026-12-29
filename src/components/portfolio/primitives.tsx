@@ -10,7 +10,7 @@
  *   3. State changes (hover, focus) are mechanical - ~140ms, no easing drama.
  */
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 /* ── Section registry — shared by the nav and the rail ───────── */
 export const SECTIONS = [
@@ -23,26 +23,43 @@ export const SECTIONS = [
   { id: "contact", label: "Contact" },
 ];
 
-/* ── Reveal — a clip wipe, the page's one entrance gesture ─────
+/* ── useReveal — arms an entrance for anything still below the fold ─
+   The served HTML is the finished state for everyone. Only once this runs,
+   and only when motion is welcome, is the element held back until it scrolls
+   into view. The animations are in styles.css.                       */
+export function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.dataset.reveal = "wait";
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      el.dataset.reveal = "run";
+      io.disconnect();
+    }, { rootMargin: "-10% 0px" });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      delete el.dataset.reveal;
+    };
+  }, []);
+  return ref;
+}
+
+/* ── Reveal — a clip wipe for section titles ───────────────────
    No fade-up. The headline is uncovered left-to-right, like a plotter
    drawing it, then nothing else on the page moves on arrival.        */
-export function Reveal({ children, as = "div", delay = 0, trigger = "view", className = "" }) {
-  const reduce = useReducedMotion();
-  const Tag = motion[as] ?? motion.div;
-  if (reduce) return <Tag className={className}>{children}</Tag>;
-  const hidden = { clipPath: "inset(0 100% 0 0)" };
-  const shown = { clipPath: "inset(0 0% 0 0)" };
-  const timing = { duration: 0.95, delay, ease: [0.16, 1, 0.3, 1] };
-  return trigger === "mount"
-    ? <Tag className={className} initial={hidden} animate={shown} transition={timing}>{children}</Tag>
-    : <Tag className={className} initial={hidden} whileInView={shown} viewport={{ once: true, margin: "-10% 0px -10% 0px" }} transition={timing}>{children}</Tag>;
+export function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <h2 ref={useReveal<HTMLHeadingElement>()} className={`reveal-wipe ${className}`}>{children}</h2>;
 }
 
 /* ── useActiveSection — drives both nav and rail ─────────────── */
 export function useActiveSection() {
   const [active, setActive] = useState(SECTIONS[0].id);
   useEffect(() => {
-    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean);
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter((el) => el !== null);
     const io = new IntersectionObserver((entries) => {
       const visible = entries.filter((e) => e.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -65,7 +82,7 @@ export function usePointerParallax() {
   const y = useSpring(py, { stiffness: 60, damping: 20, mass: 0.6 });
   useEffect(() => {
     if (reduce) return;
-    const onMove = (e) => {
+    const onMove = (e: PointerEvent) => {
       px.set((e.clientX / window.innerWidth) * 2 - 1);
       py.set((e.clientY / window.innerHeight) * 2 - 1);
     };
@@ -124,7 +141,7 @@ export function StatusDot({ healthy = true }) {
 }
 
 /* ── SectionLabel — a status-page "component" row ────────────── */
-export function SectionLabel({ slug, state = "operational" }) {
+export function SectionLabel({ slug, state = "operational" }: { slug: string; state?: string }) {
   return (<div className="flex items-center gap-3">
     <span className="inline-flex items-center gap-1.5 label-mono text-status-good">
       <StatusDot />
@@ -201,7 +218,7 @@ export function SectionConnector() {
    mousemove, which matters when six cards are listening at once. */
 export function useSpotlight() {
   return {
-    onMouseMove: (e) => {
+    onMouseMove: (e: MouseEvent<HTMLElement>) => {
       const r = e.currentTarget.getBoundingClientRect();
       e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
       e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
@@ -214,23 +231,16 @@ export function useSpotlight() {
    fade-up: there is no opacity ramp and no vertical drift on the
    block itself, so it reads as type being set, not as a card
    floating in.                                                   */
-export function WordReveal({ text, className = "", delay = 0, stagger = 0.045 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <span className={className}>{text}</span>;
+export function WordReveal({ text }: { text: string }) {
+  const words = text.split(" ");
   return (
-    <span className={className}>
-      {text.split(" ").map((word, i) => (
+    <span ref={useReveal<HTMLSpanElement>()} className="reveal-words">
+      {words.map((word, i) => (
         <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "110%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true, margin: "-12% 0px -12% 0px" }}
-            transition={{ duration: 0.75, delay: delay + i * stagger, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <span className="word inline-block" style={{ animationDelay: `${i * 45}ms` }}>
             {word}
-            {i < text.split(" ").length - 1 ? " " : ""}
-          </motion.span>
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </span>
         </span>
       ))}
     </span>
@@ -240,18 +250,18 @@ export function WordReveal({ text, className = "", delay = 0, stagger = 0.045 })
 /* ── Magnetic ─────────────────────────────────────────────────
    The element leans toward the cursor while it is nearby. Used on
    one control only - the primary call to action.                 */
-export function Magnetic({ children, strength = 0.35, className = "" }) {
+export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
   const reduce = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const x = useSpring(mx, { stiffness: 220, damping: 18, mass: 0.4 });
   const y = useSpring(my, { stiffness: 220, damping: 18, mass: 0.4 });
-  if (reduce) return <span className={className}>{children}</span>;
   return (
     <motion.span
       style={{ x, y }}
-      className={`inline-block ${className}`}
+      className="inline-block"
       onMouseMove={(e) => {
+        if (reduce) return;
         const r = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - (r.left + r.width / 2)) * strength);
         my.set((e.clientY - (r.top + r.height / 2)) * strength);

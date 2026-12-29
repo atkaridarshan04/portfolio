@@ -30,7 +30,7 @@ export function Certifications() {
       <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <SectionLabel slug="certifications" state="audited" />
-          <Reveal as="h2" className="mt-7 font-display display-section text-balance">
+          <Reveal className="mt-7 font-display display-section text-balance">
             Verified by the<br />
             <span className="text-muted-foreground">vendors I build on.</span>
           </Reveal>
@@ -49,7 +49,7 @@ export function Certifications() {
 
 /* Each row lights where the pointer is, so the list reads as hardware
    rather than as a stack of links. */
-function CertRow({ c, i }) {
+function CertRow({ c, i }: { c: (typeof CERTS)[number]; i: number }) {
   const spot = useSpotlight();
   return (
     <li className="border-b border-hairline">

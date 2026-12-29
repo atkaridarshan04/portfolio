@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import InfraHero from "./demos/InfraHero";
 import { Ext, Magnetic, SECTIONS, StatusDot, useActiveSection } from "./primitives";
 
@@ -27,11 +27,11 @@ const T = {
   cta: 820,
   typist: 1000,
 };
-const ms = (n) => `${n}ms`;
+const ms = (n: number) => `${n}ms`;
 
 /* Rise - the supporting move. Small and quick: 12px and 550ms, so it
    reads as the page settling rather than as everything floating up. */
-function Rise({ children, delay = 0, className = "", as: Tag = "div" }) {
+function Rise({ children, delay = 0, className = "", as: Tag = "div" }: { children: ReactNode; delay?: number; className?: string; as?: "div" | "p" }) {
   return (
     <Tag className={`arrive-rise ${className}`} style={{ animationDelay: ms(delay) }}>
       {children}
@@ -42,7 +42,7 @@ function Rise({ children, delay = 0, className = "", as: Tag = "div" }) {
 /* LetterReveal - the name, set one letter at a time out of a clipped
    line. The condensed face is uppercase, so a tight mask is safe; the
    padding/margin pair keeps the cap-height from being shaved off. */
-function LetterReveal({ text, delay = 0, stagger = 28, className = "" }) {
+function LetterReveal({ text, delay = 0, stagger = 28, className = "" }: { text: string; delay?: number; stagger?: number; className?: string }) {
   return (
     <span
       aria-hidden="true"
@@ -67,7 +67,7 @@ function LetterReveal({ text, delay = 0, stagger = 28, className = "" }) {
    milliseconds apart reads the way a line is written, and because the
    unit is the word it wraps naturally instead of needing the line breaks
    known in advance.                                                    */
-function Writing({ text, delay = 0, stagger = 14, className = "" }) {
+function Writing({ text, delay = 0, stagger = 14, className = "" }: { text: string; delay?: number; stagger?: number; className?: string }) {
   const words = text.split(" ");
   return (
     <span className={className}>
@@ -83,6 +83,7 @@ function Writing({ text, delay = 0, stagger = 14, className = "" }) {
 
 /* ── Typewriter role cycling ─────────────────────────────────── */
 function RoleCycler() {
+  const reduce = useReducedMotion();
   const roles = ["Cloud Engineer", "DevOps Engineer", "SRE", "MLOps Engineer"];
   const [roleIdx, setRoleIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
@@ -96,6 +97,10 @@ function RoleCycler() {
   }, []);
   useEffect(() => {
     if (!armed) return;
+    if (reduce) {
+      setDisplayed(roles[0]);
+      return;
+    }
     const target = roles[roleIdx];
     if (!deleting && displayed.length < target.length) {
       const t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 60);
@@ -114,7 +119,7 @@ function RoleCycler() {
       setRoleIdx((p) => (p + 1) % roles.length);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayed, deleting, roleIdx, armed]);
+  }, [displayed, deleting, roleIdx, armed, reduce]);
   return (<span className="font-mono text-sm text-primary">
     {displayed}
     <span className="ml-0.5 inline-block h-4 w-px bg-primary align-middle caret-blink" />
