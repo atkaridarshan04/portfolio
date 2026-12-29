@@ -131,4 +131,4 @@ export async function renderCard(card: Card): Promise<Buffer> {
 }
 
 export const png = (data: Buffer) =>
-  new Response(new Uint8Array(data), { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" } });
+  new Response(new Uint8Array(data), { headers: { "Content-Type": "image/png" } });

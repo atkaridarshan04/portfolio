@@ -1,4 +1,10 @@
 @import "tailwindcss" source(none);
+@import "@fontsource/big-shoulders-display/latin-500";
+@import "@fontsource/ibm-plex-mono/latin-400";
+@import "@fontsource/ibm-plex-mono/latin-500";
+@import "@fontsource/ibm-plex-sans/latin-400";
+@import "@fontsource/ibm-plex-sans/latin-500";
+@import "@fontsource/ibm-plex-sans/latin-600";
 @source "../src";
 
 @theme inline {
@@ -6,47 +12,18 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-hairline: var(--hairline);
   --color-status-good: var(--status-good);
-  --color-status-audit: var(--status-audit);
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Big Shoulders Display", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
@@ -62,41 +39,16 @@
   --surface: #12161b;
   --surface-elevated: #171c22;
   --hairline: rgba(231, 233, 228, 0.09);
-  --card: #12161b;
-  --card-foreground: #e7e9e4;
-  --popover: #12161b;
-  --popover-foreground: #e7e9e4;
   /* indicator-amber primary (rack LED / hazard signage) */
   --primary: #f5a623;
   --primary-foreground: #1a1000;
-  --secondary: #1b2027;
-  --secondary-foreground: #e7e9e4;
-  --muted: #171c22;
   --muted-foreground: #8b9198;
   /* cold-cyan secondary accent (monitor glow) */
   --accent: #4fd1d9;
-  --accent-foreground: #04191a;
   --destructive: #e5484d;
-  --destructive-foreground: #fff4f1;
   --border: rgba(231, 233, 228, 0.09);
-  --input: rgba(231, 233, 228, 0.12);
-  --ring: rgba(245, 166, 35, 0.45);
   /* operational-green: reserved strictly for "healthy/resolved" status signals */
   --status-good: #3fbf7f;
-  --status-audit: #4fd1d9;
-  --chart-1: #f5a623;
-  --chart-2: #4fd1d9;
-  --chart-3: #3fbf7f;
-  --chart-4: #c97c11;
-  --chart-5: #8b9198;
-  --sidebar: #0e1216;
-  --sidebar-foreground: #e7e9e4;
-  --sidebar-primary: #f5a623;
-  --sidebar-primary-foreground: #1a1000;
-  --sidebar-accent: #1b2027;
-  --sidebar-accent-foreground: #e7e9e4;
-  --sidebar-border: rgba(231, 233, 228, 0.09);
-  --sidebar-ring: rgba(245, 166, 35, 0.45);
   --shadow-card: 0 1px 0 0 rgba(231, 233, 228, 0.04) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.7);
 
   /* motion: one expressive curve for reveals, one mechanical curve for state */
@@ -169,12 +121,6 @@
   letter-spacing: 0.008em;
 }
 
-@utility display-sub {
-  font-size: clamp(1.35rem, 2.6vw, 2rem);
-  font-weight: 500;
-  line-height: 1;
-}
-
 /* Everything below a section title is set in the text face, normal case.
    The condensed display face is for the name and the section titles only -
    used on every heading it reads uncanny. */
@@ -244,7 +190,7 @@
 /* ═══════════════════════════════════════════════════════════════
    Motion kit — hand-rolled versions of the patterns the open-source
    animation libraries (Magic UI, Aceternity, motion-primitives) ship:
-   spotlight, border beam, shine. Written here so they inherit
+   spotlight, shine. Written here so they inherit
    the amber/graphite palette instead of dragging in a second design
    system with its own colours and radii.
    ═══════════════════════════════════════════════════════════════ */
@@ -289,11 +235,6 @@
   }
   &:hover::before, &:hover::after { opacity: 1; }
 }
-
-/* ── Border beam ──────────────────────────────────────────────
-   A single travelling highlight around a card's edge. @property
-   makes the conic angle animatable; without it the browser can
-   only step between keyframes.                                  */
 
 /* ── Shine ────────────────────────────────────────────────────
    A highlight that sweeps across text once in a while. Used on the
