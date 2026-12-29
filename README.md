@@ -6,7 +6,7 @@
 
 ## Stack
 
-Astro renders the site to static HTML. The home page is the React portfolio (`src/components/portfolio`), server-rendered and hydrated as one island; the field notes under `/writing` are Markdown pages built from a content collection. Tailwind v4 carries the look, defined in `src/styles.css`. Every push to `main` builds and deploys to Cloudflare Pages.
+Astro renders the site to static HTML. The home page opens on a small 3D harbour (`src/components/harbour/`, three.js, loaded after the page) and continues as a normal page, so everything can be read without it. `/desktop/` shows the same content as a desktop with windows and a terminal (`src/components/desktop/`). Projects are data in `src/lib/projects.ts`: each has the architecture picture from its repository (`src/assets/projects/arch/`) and a clickable flow drawn by `src/components/site/Arch.astro`, shown as two tabs on `/projects/<slug>/`. Light and dark follow the visitor's system until they use the toggle; links and certificates are in `src/lib/me.ts`. The field notes under `/writing` are Markdown pages built from a content collection. The look is defined in `src/styles.css`. Every push to `main` builds and deploys to Cloudflare Pages.
 
 ```bash
 npm install
