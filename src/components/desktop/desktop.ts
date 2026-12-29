@@ -1,5 +1,5 @@
-/* The desktop: windows that open, move and stack, a terminal, and a monitor
-   that breaks on request. On a phone one window shows at a time. */
+/* The desktop: windows that open, move and stack, and a terminal.
+   On a phone one window shows at a time. */
 document.addEventListener("astro:page-load", () => {
   const desk = document.querySelector<HTMLElement>("[data-desk]");
   if (!desk) return;
@@ -57,31 +57,6 @@ document.addEventListener("astro:page-load", () => {
     if (slug) project(slug);
   });
 
-  /* ── monitor ── */
-  const monitor = $("#monitor");
-  const state = $("#monitor strong");
-  const line = $<SVGPathElement>("#monitor path");
-  const values = Array.from({ length: 48 }, () => 24 + Math.random() * 12);
-  let bad = 0;
-  const tick = () => {
-    values.push((bad ? 74 : 24) + Math.random() * 12);
-    values.shift();
-    line.setAttribute("d", `M${values.map((v, i) => `${(i * 340) / 47} ${92 - v}`).join("L")}`);
-    if (bad && !--bad) {
-      monitor.classList.remove("bad");
-      state.textContent = "Recovered by itself";
-      say("monitor: rolled back, all good", "ok");
-    }
-  };
-  const crash = () => {
-    bad = 14;
-    monitor.classList.add("bad");
-    state.textContent = "Errors are climbing";
-  };
-  $("[data-break]").addEventListener("click", crash);
-  tick();
-  timers.push(window.setInterval(tick, 350));
-
   /* ── terminal ── */
   const out = $("#terminal pre");
   const say = (text: string, kind = "") => {
@@ -95,15 +70,14 @@ document.addEventListener("astro:page-load", () => {
   const slugs = JSON.parse(desk.dataset.projects ?? "[]") as string[];
   const apps = windows.map((w) => w.id);
   const commands: Record<string, () => void> = {
-    help: () => say(`apps:     ${apps.join("  ")}\nprojects: ls, then open <name>\nfun:      deploy  break\nother:    resume  harbour  clear`),
+    help: () => say(`apps:     ${apps.join("  ")}\nprojects: ls, then open <name>\nfun:      deploy  oncall\nother:    resume  harbour  clear`),
     ls: () => say(slugs.join("\n")),
     clear: () => out.replaceChildren(),
     resume: () => (say("opening the résumé"), window.open(desk.dataset.resume, "_blank", "noopener")),
     harbour: () => location.assign("/"),
-    break: () => (say("breaking the demo..."), open("monitor"), crash()),
     deploy: () => ["building the image", "scanning it", "signing it", "one pod first", "live in production"].forEach((step, i) => timers.push(window.setTimeout(() => say(i < 4 ? `  ${step}` : `✓ ${step}`, i < 4 ? "" : "ok"), i * 550))),
   };
-  say("Welcome. Try deploy, break or ls.");
+  say("Welcome. Try deploy, oncall or ls.");
   $("#terminal form").addEventListener("submit", (e) => {
     e.preventDefault();
     const typed = input.value.trim().toLowerCase();
