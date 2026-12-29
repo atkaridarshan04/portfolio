@@ -1,5 +1,5 @@
-/* The desktop: windows that open, move and stack, and a terminal.
-   On a phone one window shows at a time. */
+/* The desktop: windows that open, move and stack, and a terminal,
+   with a second screen of tabs below. On a phone one window shows at a time. */
 document.addEventListener("astro:page-load", () => {
   const desk = document.querySelector<HTMLElement>("[data-desk]");
   if (!desk) return;
@@ -14,8 +14,16 @@ document.addEventListener("astro:page-load", () => {
   const front = (win: HTMLElement) => (win.style.zIndex = String(++top));
   const input = $<HTMLInputElement>("#cmd");
   const open = (id: string) => {
-    if (small()) windows.forEach((w) => (w.hidden = w.id !== id));
+    /* an app is a window up here, or a tab on the screen below */
+    const tab = desk.querySelector<HTMLElement>(`#${id}-tab`);
+    if (tab) {
+      tab.click();
+      $("#more").scrollIntoView();
+      return;
+    }
+    scrollTo({ top: 0 });
     const win = $(`#${id}`);
+    if (small()) windows.forEach((w) => (w.hidden = w !== win));
     win.hidden = false;
     front(win);
     if (id === "terminal") input.focus({ preventScroll: true });
@@ -36,7 +44,7 @@ document.addEventListener("astro:page-load", () => {
     bar.addEventListener("pointermove", (e) => {
       if (!grip) return;
       win.style.left = `${Math.max(-200, Math.min(innerWidth - 120, e.clientX - grip[0]))}px`;
-      win.style.top = `${Math.max(36, Math.min(innerHeight - 60, e.clientY - grip[1]))}px`;
+      win.style.top = `${Math.max(36, Math.min(innerHeight - 60, e.clientY - grip[1] + scrollY))}px`;
     });
     for (const end of ["pointerup", "pointercancel"]) bar.addEventListener(end, () => (grip = null));
   }
@@ -68,7 +76,7 @@ document.addEventListener("astro:page-load", () => {
     box.scrollTop = box.scrollHeight;
   };
   const slugs = JSON.parse(desk.dataset.projects ?? "[]") as string[];
-  const apps = windows.map((w) => w.id);
+  const apps = [...desk.querySelectorAll<HTMLElement>(".dock [data-open]")].map((b) => b.dataset.open ?? "");
   const commands: Record<string, () => void> = {
     help: () => say(`apps:     ${apps.join("  ")}\nprojects: ls, then open <name>\nfun:      deploy  oncall\nother:    resume  harbour  clear`),
     ls: () => say(slugs.join("\n")),

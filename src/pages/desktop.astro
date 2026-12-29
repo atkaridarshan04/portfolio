@@ -5,6 +5,8 @@ import ProjectTabs from "@/components/site/ProjectTabs.astro";
 import Lightbox from "@/components/site/Lightbox.astro";
 import ThemeToggle from "@/components/site/ThemeToggle.astro";
 import OnCall from "@/components/site/OnCall.astro";
+import Bookshelf from "@/components/site/Bookshelf.astro";
+import Wall from "@/components/site/Wall.astro";
 import Certificates from "@/components/site/Certificates.astro";
 import { EMAIL, LINKS } from "@/lib/me";
 import { PROJECTS } from "@/lib/projects";
@@ -22,14 +24,17 @@ const apps = [
   { id: "contact", name: "Contact", color: "#5b3fa8", icon: '<path d="M3 5h18v14H3Zm0 1 9 7 9-7"/>' },
 ];
 const start = ["about", "projects", "terminal"];
+/* these are tabs on the second screen, below the windows */
+const below = ["notes", "certs", "oncall", "contact"].map((id) => apps.find((a) => a.id === id)!);
 ---
 
 <Base title="My desktop | Darshan Atkari" description="Darshan Atkari's portfolio as a desktop: projects with their architecture, a terminal, a puzzle, notes and certificates." path="/desktop/">
-  <main class="desk" data-desk data-projects={JSON.stringify(PROJECTS.map((p) => p.slug))} data-resume={LINKS.resume}>
-    <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#f8b98d" d="M0 0h1600v1000H0z"></path><path d="M0 300Q400 250 800 300T1600 290V0H0Z" fill="#ec8583"></path><circle cx="1130" cy="430" r="120" fill="#fff0c9"></circle><path d="M0 560 190 400 330 510 540 300 760 540 930 420 1130 590 1330 390 1600 580V1000H0Z" fill="#c4637f"></path><path d="M540 300 760 540 640 505 575 545 490 440Z" fill="#dc7f88"></path><path d="M0 700 240 560 470 690 720 570 1010 720 1290 570 1600 720V1000H0Z" fill="#8a4478"></path><path d="M0 820Q300 700 640 800T1230 780T1600 800V1000H0Z" fill="#573063"></path><path d="M0 910Q420 820 860 900T1600 880V1000H0Z" fill="#34204a"></path><path d="m120 930 40-130 40 130ZM210 950l30-100 30 100ZM1390 930l45-150 45 150ZM1310 950l32-105 32 105ZM1500 950l32-110 32 110Z" fill="#23163a"></path></svg>
+  <main data-desk data-projects={JSON.stringify(PROJECTS.map((p) => p.slug))} data-resume={LINKS.resume}>
+    <div class="desk">
+    <Wall />
     <div class="bar"><a href="/"><b>Back to the harbour</b></a><a class="extra" href={LINKS.resume}>Résumé</a><a class="extra" href={LINKS.github}>GitHub</a><a class="extra" href={LINKS.linkedin}>LinkedIn</a><time></time><ThemeToggle /></div>
 
-    {apps.map((app) => (
+    {apps.filter((a) => !below.includes(a)).map((app) => (
       <section class="win" id={app.id} aria-label={app.name} hidden={!start.includes(app.id)}>
         <div class="win-top"><button type="button" class="win-close" data-close aria-label={`Close ${app.name}`}></button>{app.name}</div>
         <div class="win-in">
@@ -56,17 +61,26 @@ const start = ["about", "projects", "terminal"];
             </div>
           </>}
           {app.id === "terminal" && <><pre></pre><form><label for="cmd">you $</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help" /></form></>}
-          {app.id === "oncall" && <OnCall />}
-          {app.id === "notes" && posts.map((p) => <a class="entry" href={`/writing/${p.id}/`}>{p.data.title}{p.data.deck && <small>{p.data.deck}</small>}</a>)}
-          {app.id === "certs" && <Certificates />}
-          {app.id === "contact" && <>
-            <h2>Say hello</h2>
-            <p class="email"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-            <p class="buttons"><button type="button" class="go main" data-copy={EMAIL}>Copy address</button><a class="go" href={LINKS.linkedin}>LinkedIn</a><a class="go" href={LINKS.github}>GitHub</a></p>
-          </>}
         </div>
       </section>
     ))}
+    <a class="go below" href="#more">Notes and more</a>
+    </div>
+
+    <section class="room" id="more" aria-label="Notes, certificates, a puzzle and contact" data-tabs>
+      <Wall lake />
+      <div class="tabs" role="tablist" aria-label="Notes and more">
+        {below.map((a, i) => <button type="button" role="tab" id={`${a.id}-tab`} aria-controls={a.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{a.name}</button>)}
+      </div>
+      <div role="tabpanel" id="notes" aria-labelledby="notes-tab"><Bookshelf posts={posts} mode="every" /></div>
+      <div role="tabpanel" id="certs" aria-labelledby="certs-tab" hidden><Certificates /></div>
+      <div role="tabpanel" id="oncall" aria-labelledby="oncall-tab" hidden><OnCall /></div>
+      <div role="tabpanel" id="contact" aria-labelledby="contact-tab" hidden>
+        <h2 class="big">Say hello</h2>
+        <p class="email"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p class="buttons"><button type="button" class="go main" data-copy={EMAIL}>Copy address</button><a class="go" href={LINKS.linkedin}>LinkedIn</a><a class="go" href={LINKS.github}>GitHub</a><a class="go" href={LINKS.resume}>Résumé</a></p>
+      </div>
+    </section>
     <nav class="dock" aria-label="Apps">
       {apps.map((a) => <button type="button" data-open={a.id} aria-label={a.name} style={`background:${a.color}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={a.icon} /><span>{a.name}</span></button>)}
     </nav>
