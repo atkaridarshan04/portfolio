@@ -16,7 +16,7 @@ const { project: p } = Astro.props;
     <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
     {p.aka && <p class="aka">{p.aka}</p>}
     <p>{p.summary}</p>
-    <p class="tools">{p.tools.join(", ")}</p>
+    <p class="tools">{p.tools.slice(0, 6).join(", ")}</p>
     <p class="buttons">
       <a class="go" href={`/projects/${p.slug}/`} aria-label={`View project: ${p.name}`}>View project</a>
       <a class="go quiet" href={p.url} aria-label={`Code of ${p.name}`}>Code</a>

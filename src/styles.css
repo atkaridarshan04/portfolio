@@ -207,9 +207,10 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
   & .go { background: #ffffff; color: var(--ink); } & .go.quiet { background: rgb(0 0 0 / 0.38); color: #ffffff; } & :focus-visible { outline-color: currentColor; }
   &.daylight { background: #f3b34f; color: var(--ink); } &.daylight .go.quiet { background: var(--ink); }
 }
-.door { display: grid; place-items: center; overflow: hidden; padding: 1rem; border-radius: 16px; background: #ffffff; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.5); & img { width: 100%; height: auto; max-height: 25rem; object-fit: contain; transition: transform 400ms var(--ease-reveal); } &:hover img { transform: scale(1.025); } &.dark { padding: 0; background: #020a14; } }
+.door { display: grid; place-items: center; overflow: hidden; align-self: start; padding: 0.8rem; border-radius: 16px; background: #ffffff; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.5); & img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; transition: transform 400ms var(--ease-reveal); } &:hover img { transform: scale(1.025); } &.dark { background: #020a14; } }
 [data-theme="dark"] .door.two-tone { background: #0f2229; }
-@media (min-width: 60rem) { .place { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.6rem; align-items: center; padding-bottom: clamp(8rem, 12vw, 10.5rem); } }
+/* same shape for every card: the diagram sets the height, the buttons end level with it, and the drawing has room to be whole */
+@media (min-width: 60rem) { .place { grid-template-columns: 21.5rem minmax(0, 1fr); gap: 2.2rem; padding: 2.2rem 2.2rem 10.5rem; & > div { display: flex; flex-direction: column; } & h3 { font-size: 2.15rem; } & .buttons { margin-top: auto; padding-top: 1rem; } } }
 .pictured { display: flex; align-items: center; gap: 0.9rem; & img { flex: none; width: 5.6rem; height: 3.6rem; border-radius: 6px; background: #ffffff; object-fit: cover; } }
 
 /* the diagrams are drawn on white, so their frame is white in both modes */
