@@ -139,7 +139,7 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 @keyframes rise { from { transform: translateY(40px); } }
 .shut { position: absolute; top: 1.1rem; right: 1.1rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: var(--background); font-size: 1.4rem; line-height: 1; &:hover { background: var(--pill); color: var(--pill-text); } }
 .me { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; & img { width: 5.4rem; height: 5.4rem; border-radius: 50%; object-fit: cover; object-position: 50% 46%; } & h2 { padding-right: 2rem; } }
-.down { position: absolute; z-index: 2; left: 50%; bottom: 1.4rem; translate: -50%; }
+.down { position: absolute; z-index: 2; inset: auto 0 1.4rem; display: flex; justify-content: center; gap: 0.55rem; pointer-events: none; & .go { pointer-events: auto; } }
 .in .down { visibility: hidden; }
 @media (max-width: 44rem) { .harbour-title { top: 4.3rem; right: 1.1rem; & p { margin-top: 0.4rem; } } .tag { padding: 0.4rem 0.65rem; font-size: 0.85rem; } .isles > article { max-height: 62%; padding: 1.3rem; } }
 
