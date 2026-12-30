@@ -1,0 +1,19 @@
+---
+/* A box in 3D, sized in em. Notes are only ever seen from the front right, so
+   just those faces are drawn; a glass box needs the far ones too. */
+interface Props {
+  class?: string;
+  size: [w: number, h: number, d: number];
+  y: number;
+  x?: number;
+  z?: number;
+  color: string;
+  glass?: boolean;
+}
+const { class: name, size: [w, h, d], x = 0, y, z = 0, color, glass } = Astro.props;
+---
+
+<span class:list={["cuboid", name, { glass }]} style={`--w:${w}em;--h:${h}em;--d:${d}em;--x:${x}em;--y:${y}em;--z:${z}em;--c:${color}`}>
+  {glass && <><i class="far"></i><i class="left"></i></>}
+  <i class="right"><slot name="right" /></i><i class="front"><slot name="front" /></i><i class="top"><slot name="top" /></i>
+</span>

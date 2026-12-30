@@ -2,7 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import SiteHeader from "@/components/site/SiteHeader.astro";
 import SiteFooter from "@/components/site/SiteFooter.astro";
-import Bookshelf from "@/components/site/Bookshelf.astro";
+import NoteGrid from "@/components/site/NoteGrid.astro";
 import LibraryTop from "@/components/site/LibraryTop.astro";
 import { countTags, getPublishedPosts, tagSlug } from "@/lib/posts";
 
@@ -30,7 +30,7 @@ const { tag, posts } = Astro.props;
       <h1 class="post-title">{tag}</h1>
       <p>{posts.length} note{posts.length === 1 ? "" : "s"} on this. <a href="/writing/">All field notes</a></p>
     </LibraryTop>
-    <div class="hut"><div class="wrap"><Bookshelf posts={posts} mode="library" /></div></div>
+    <div class="hut"><div class="wrap"><NoteGrid posts={posts} /></div></div>
   </main>
   <SiteFooter />
 </Base>

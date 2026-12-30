@@ -6,6 +6,7 @@ date: 2026-10-26
 updated: 2026-11-14
 tags: ["AWS", "EKS", "Postgres", "Terraform", "DevOps", "Security"]
 shelf: security
+symbol: key
 repo: "https://github.com/atkaridarshan04/eks-rds-credential-patterns"
 files:
   - "terraform/modules/db-credentials/main.tf"

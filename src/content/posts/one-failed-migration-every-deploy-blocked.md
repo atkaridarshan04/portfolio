@@ -5,6 +5,7 @@ description: "With one Argo CD Application per environment, a single bad migrati
 date: 2026-12-28
 tags: ["ArgoCD", "GitOps", "Kubernetes", "DevOps", "Platform Engineering"]
 shelf: delivery
+symbol: failed
 series: migrations
 part: 2
 ---

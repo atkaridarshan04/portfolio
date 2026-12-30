@@ -6,6 +6,7 @@ date: 2026-09-30
 updated: 2026-11-15
 tags: ["AWS", "CloudWatch", "FinOps", "Observability", "DevOps"]
 shelf: production
+symbol: coin
 ---
 
 If you're running EKS with CloudWatch Container Insights, one line on the bill is worth checking closely: Observations Ingested.

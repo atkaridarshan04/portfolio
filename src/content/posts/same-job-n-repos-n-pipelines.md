@@ -6,6 +6,7 @@ date: 2026-09-30
 updated: 2026-12-30
 tags: ["GitHub Actions", "CI/CD", "DevOps", "Platform Engineering"]
 shelf: delivery
+symbol: copies
 repo: "https://github.com/atkaridarshan04/shared-ci-actions"
 files:
   - ".github/workflows/dev-pipeline.yml"

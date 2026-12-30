@@ -6,6 +6,7 @@ date: 2026-09-30
 updated: 2026-11-15
 tags: ["Kubernetes", "EKS", "DevOps", "SRE"]
 shelf: production
+symbol: disk
 ---
 
 Kubernetes told us a pod was OOMKilled. It wasn't.

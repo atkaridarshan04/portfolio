@@ -1,9 +1,11 @@
 ---
 title: "Merge for Dev, Tag for Staging, Approve for Prod"
+deck: "Promoting Releases with Kargo and Argo CD"
 description: "Three actions are all a developer needs to release. How two image streams, one Kargo task and one pull request make sure a build from main can never reach prod."
 date: 2026-12-28
 tags: ["Platform Engineering", "GitOps", "ArgoCD", "Kargo", "DevOps"]
 shelf: platform
+symbol: release
 series: platform-engineering
 part: 3
 repo: "https://github.com/atkaridarshan-org/platform-gitops-template"

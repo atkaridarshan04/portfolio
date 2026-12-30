@@ -6,6 +6,7 @@ date: 2026-09-30
 updated: 2026-11-15
 tags: ["Kubernetes", "EKS", "AWS", "SRE", "DevOps"]
 shelf: production
+symbol: split
 ---
 
 A multi-AZ node group looks like pure upside: spread compute across every Availability Zone the VPC has and a single zone going down barely touches you. Put a StatefulSet on it, and the same setup can start working against you.

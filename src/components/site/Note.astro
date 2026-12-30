@@ -1,0 +1,45 @@
+---
+/* One note as a 3D object that opens on a click.
+   With `of`, it stands for the whole series it opens. */
+import Model from "./Model.astro";
+import { readingTime, type Post } from "@/lib/posts";
+import { SERIES, SHELVES } from "@/lib/shelves";
+
+interface Props {
+  post: Post;
+  part?: number;
+  of?: number;
+}
+const { post, part, of } = Astro.props;
+const shelf = SHELVES.find((s) => s.id === post.data.shelf)!;
+const series = of && SERIES.find((s) => s.id === post.data.series);
+---
+
+<a class:list={["note", shelf.color, shelf.id]} href={`/writing/${post.id}/`}>
+  {series ? <span class="count" aria-hidden="true">{of} parts</span> : part && <span class="count" aria-hidden="true">{part}</span>}
+  <Model post={post} />
+  <h3>{part && <span class="sr-only">Part {part}: </span>}{series ? series.name : post.data.title}</h3>
+  {series ? <p>Starts with “{post.data.title}”</p> : post.data.deck && <p>{post.data.deck}</p>}
+  <small>{series ? <>Series<span class="sr-only">, {of} parts</span></> : `${readingTime(post.body)} min`}</small>
+</a>
+
+<script>
+  /* let the object open before its note does */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("click", (event) => {
+    const note = (event.target as Element).closest<HTMLAnchorElement>("a.note");
+    if (!note || calm.matches || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (note.classList.contains("open")) {
+      /* a second click by hand waits too; ours is the one the timer sends */
+      if (event.isTrusted) { event.preventDefault(); event.stopPropagation(); }
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    note.classList.add("open");
+    setTimeout(() => {
+      note.click();
+      note.classList.remove("open");
+    }, 620);
+  }, true);
+</script>

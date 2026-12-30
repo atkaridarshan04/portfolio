@@ -1,9 +1,11 @@
 ---
 title: "Keep Docs Next to the Code, Read Them in One Place"
+deck: "Docs as Code in Backstage"
 description: "Every repo starts with the same docs folder, docs change in the same pull request as the code, and the portal collects them. Plus the search problem I had to fix, and what a scorecard can't see."
 date: 2026-12-28
 tags: ["Platform Engineering", "DevOps", "Documentation", "Backstage", "Developer Experience"]
 shelf: platform
+symbol: docs
 series: platform-engineering
 part: 2
 repo: "https://github.com/atkaridarshan-org/backstage"

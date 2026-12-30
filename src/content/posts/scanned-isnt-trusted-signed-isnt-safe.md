@@ -1,9 +1,11 @@
 ---
 title: "Scanned Isn't Trusted, Signed Isn't Safe"
+deck: "A Signed Supply Chain with Sigstore and Kyverno"
 description: "Pin, scan, list, sign, verify: each step answers one question and leaves another open. How one shared pipeline gives the cluster a single identity to check."
 date: 2026-12-28
 tags: ["Platform Engineering", "Supply Chain Security", "Sigstore", "Kyverno", "DevSecOps"]
 shelf: platform
+symbol: shield
 series: platform-engineering
 part: 5
 repo: "https://github.com/atkaridarshan-org/ci-workflows"

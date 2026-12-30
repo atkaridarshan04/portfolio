@@ -5,6 +5,7 @@ description: "An init container ties a database migration to pods instead of dep
 date: 2026-12-28
 tags: ["Kubernetes", "ArgoCD", "GitOps", "DevOps", "Databases"]
 shelf: delivery
+symbol: database
 series: migrations
 part: 1
 ---

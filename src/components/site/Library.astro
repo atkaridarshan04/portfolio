@@ -1,21 +1,20 @@
 ---
-/* Every note on the shelf for its subject. The first shelf is the series to
-   start with, lying open; the other series stand in a case, in reading order. */
-import Book from "./Book.astro";
-import { readingTime, seriesParts, type Post } from "@/lib/posts";
+/* Every note under the sign of its subject. A series stands in its own frame, in reading order. */
+import Note from "./Note.astro";
+import { seriesParts, type Post } from "@/lib/posts";
 import { SERIES, SHELVES } from "@/lib/shelves";
 
 interface Props {
   posts: Post[];
 }
 const { posts } = Astro.props;
-const start = SERIES[0];
-const parts = seriesParts(posts, start.id);
+const start = SERIES[0].id;
 const shelves = SHELVES.map((shelf) => {
   const mine = posts.filter((p) => p.data.shelf === shelf.id);
-  const sets = SERIES.filter((s) => s.id !== start.id).map((s) => ({ ...s, parts: seriesParts(mine, s.id) })).filter((s) => s.parts.length > 0);
+  const sets = SERIES.map((s) => ({ ...s, parts: seriesParts(mine, s.id) })).filter((s) => s.parts.length > 0);
   return { ...shelf, count: mine.length, sets, singles: mine.filter((p) => !p.data.series) };
 }).filter((s) => s.count > 0);
+const size = (shelf: string, n: number) => (shelf === "platform" ? `Deployment, ${n}/${n} pods` : shelf === "mlops" ? `${n} stages` : `${n} parts`);
 ---
 
 <nav class="chips" aria-label="Shelves">
@@ -24,33 +23,15 @@ const shelves = SHELVES.map((shelf) => {
 {shelves.map((shelf) => (
   <section id={shelf.id} class="topic">
     <div class="sign"><h2 class={shelf.color}>{shelf.name}</h2><p>{shelf.text}</p></div>
-    <ul class:list={["shelf", { full: shelf.count > 4 }]} style={`--books:${Math.max(4, shelf.count)}`}>
-      {shelf.id === "platform" && parts.length > 0 && (
-        <li class="lying">
-          <div class={`open-book ${shelf.color}`}>
-            <div>
-              <h3>Start here: the {parts.length}-part series</h3>
-              <p>{start.text}</p>
-              <p><a class="go main" href={`/writing/${parts[0].id}/`}>Read part 1</a></p>
-            </div>
-            <ol class="parts">{parts.map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}<small>{readingTime(p.body)} min</small></a></li>)}</ol>
-          </div>
-        </li>
-      )}
+    {shelf.sets.map((set) => set.text && <p class="set-text">{set.text}</p>)}
+    <div class="panel">
       {shelf.sets.map((set) => (
-        <li class="set" style={`--parts:${set.parts.length}`}>
-          <div class={`case ${shelf.color}`}>
-            <p>{set.name}, in {set.parts.length} parts</p>
-            <div>{set.parts.map((p) => <Book post={p} color={shelf.color} part={p.data.part} />)}</div>
-          </div>
-        </li>
+        <section class={`set ${shelf.id} ${shelf.color}`} style={`--n:${set.parts.length}`} aria-label={`Series: ${set.name}`}>
+          <p class="set-name"><b>{set.id === start ? `Start here: the ${set.parts.length}-part series` : set.name}</b><span>{size(shelf.id, set.parts.length)}</span></p>
+          <ol>{set.parts.map((p) => <li class={`tile ${shelf.id}`}><Note post={p} part={p.data.part} /></li>)}</ol>
+        </section>
       ))}
-      {shelf.singles.map((p) => <li><Book post={p} color={shelf.color} /></li>)}
-      {shelf.count < 4 && (
-        <li class="keepsake" aria-hidden="true">
-          <svg viewBox="0 0 100 150"><path d="M8 138h84v12H8z" fill="#8a5c38" /><path d="M36 48h28l8 90H28z" fill="#ffffff" /><path d="m34.5 65h31l1.9 21H32.6zM30.7 108h38.6l1.8 20H28.9z" fill="var(--red)" /><path d="M30 42h40v7H30z" fill="#12343b" /><path d="M38 22h24v20H38z" fill="var(--yellow)" /><path d="M33 23 50 6l17 17z" fill="#12343b" /></svg>
-        </li>
-      )}
-    </ul>
+      {shelf.singles.length > 0 && <ul class="notes" style={`--n:${shelf.singles.length}`}>{shelf.singles.map((p) => <li class={`tile ${shelf.id}`}><Note post={p} /></li>)}</ul>}
+    </div>
   </section>
 ))}

@@ -1,0 +1,18 @@
+---
+/* Notes side by side. `once` shows a series as one object. */
+import Note from "./Note.astro";
+import { seriesParts, withSeriesOnce, type Post } from "@/lib/posts";
+
+interface Props {
+  posts: Post[];
+  once?: boolean;
+  limit?: number;
+  small?: boolean;
+}
+const { posts, once, limit, small } = Astro.props;
+const shown = (once ? withSeriesOnce(posts) : posts).slice(0, limit);
+---
+
+<ul class:list={["notes", { small }]}>
+  {shown.map((p) => <li class={`tile ${p.data.shelf}`}><Note post={p} of={once && p.data.series ? seriesParts(posts, p.data.series).length : undefined} /></li>)}
+</ul>

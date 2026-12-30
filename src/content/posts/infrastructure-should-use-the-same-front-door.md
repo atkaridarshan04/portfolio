@@ -1,9 +1,11 @@
 ---
 title: "Infrastructure Should Use the Same Front Door"
+deck: "Designing Self-Service AWS with Crossplane"
 description: "A service takes minutes, then its database takes a ticket. A design for asking for infrastructure the way you ask for a service, and the places where a database is not a service."
 date: 2026-12-28
 tags: ["Platform Engineering", "DevOps", "Crossplane", "Kubernetes", "Developer Experience"]
 shelf: platform
+symbol: database
 series: platform-engineering
 part: 6
 ---
