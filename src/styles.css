@@ -240,7 +240,7 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 
 /* ── A note as a 3D object ────────────────────────────────────── */
 .note { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; border-radius: 14px; text-align: center; &:focus-visible { outline-color: #ffffff; outline-offset: 2px; }
-  & h3 { margin-top: 0.9rem; font-size: 1.12rem; line-height: 1.18; } & p { margin-top: 0.4rem; font-size: 0.98rem; line-height: 1.28; opacity: 0.92; } & small { margin-top: auto; padding-top: 0.6rem; font-size: 0.95rem; font-weight: 600; opacity: 0.85; } &:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+  & h3 { margin-top: 0.9rem; font-size: 1.12rem; line-height: 1.18; } & p { margin-top: 0.4rem; font-size: 0.98rem; line-height: 1.28; text-wrap: balance; opacity: 0.92; } &:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
   & .count { position: absolute; z-index: 2; top: 0.1rem; left: calc(50% - var(--s) * 0.72); min-width: 1.9rem; padding: 0 0.55rem; border-radius: 99px; background: #ffffff; box-shadow: 0 2px rgb(0 0 0 / 0.25); color: #12343b; font-weight: 800; line-height: 1.9rem; }
   & .stage { position: relative; display: grid; place-items: center; width: 100%; height: calc(var(--s) * 1.62); perspective: 1100px; }
   /* dozens of 3D faces are heavy on a phone, so only the objects on screen are painted. This also clips, so not while one opens */

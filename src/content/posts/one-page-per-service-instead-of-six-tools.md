@@ -1,6 +1,6 @@
 ---
 title: "One Page per Service Instead of Six Tools"
-deck: "Joining Backstage, Argo CD and Grafana on One Name"
+deck: "Service Pages in Backstage"
 description: "A service page is easy to build and hard to fill. The one name, the one label and the one log format that let Backstage, Argo CD and Grafana find the same service."
 date: 2026-12-28
 tags: ["Platform Engineering", "Observability", "Backstage", "DevOps", "Developer Experience"]

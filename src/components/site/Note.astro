@@ -2,7 +2,7 @@
 /* One note as a 3D object that opens on a click.
    With `of`, it stands for the whole series it opens. */
 import Model from "./Model.astro";
-import { readingTime, type Post } from "@/lib/posts";
+import type { Post } from "@/lib/posts";
 import { SERIES, SHELVES } from "@/lib/shelves";
 
 interface Props {
@@ -19,8 +19,7 @@ const series = of && SERIES.find((s) => s.id === post.data.series);
   {series ? <span class="count" aria-hidden="true">{of} parts</span> : part && <span class="count" aria-hidden="true">{part}</span>}
   <Model post={post} />
   <h3>{part && <span class="sr-only">Part {part}: </span>}{series ? series.name : post.data.title}</h3>
-  {series ? <p>Starts with “{post.data.title}”</p> : post.data.deck && <p>{post.data.deck}</p>}
-  <small>{series ? <>Series<span class="sr-only">, {of} parts</span></> : `${readingTime(post.body)} min`}</small>
+  {series ? <p>Series<span class="sr-only">, {of} parts</span></p> : post.data.deck && <p>{post.data.deck}</p>}
 </a>
 
 <script>

@@ -51,7 +51,7 @@ const isles = [{ id: "about", name: "About me" }, ...AREAS, { id: "notes", name:
           </>}
           {i.id === "notes" && <>
             <h2 tabindex="-1">Field notes</h2>
-            <p>Things that broke, and what really happened.</p>
+            <p>What I built, what broke, and what I learned.</p>
             {withSeriesOnce(posts).slice(0, 4).map((p) => {
               const series = SERIES.find((s) => s.id === p.data.series);
               const more = series ? `Series, ${seriesParts(posts, series.id).length} parts` : p.data.deck;

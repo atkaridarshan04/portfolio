@@ -1,6 +1,6 @@
 ---
 title: "A New Service Should Be a Form, Not Four Tickets"
-deck: "Self-Service Repos with Backstage Templates"
+deck: "Self-Service with Backstage"
 description: "One Backstage form creates the repo, opens the pull requests and registers the service. What the template does by itself, what it only proposes, and the step it leaves to people."
 date: 2026-12-28
 tags: ["Platform Engineering", "DevOps", "Backstage", "Kubernetes", "Developer Experience"]
