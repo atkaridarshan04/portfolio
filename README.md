@@ -29,6 +29,9 @@ description: "One-paragraph summary used for previews and the feed."
 date: 2026-09-30
 updated: 2026-10-02                                   # optional
 tags: ["Kubernetes", "EKS", "SRE"]
+shelf: production                                     # one of SHELVES in src/lib/shelves.ts
+series: migrations                                    # optional, one of SERIES in the same file
+part: 1                                               # its place in the series
 repo: https://github.com/atkaridarshan04/...          # optional
 linkedin: https://www.linkedin.com/feed/update/...    # optional
 draft: true                                           # shown in dev only
@@ -46,4 +49,4 @@ npm run sync:posts            # VAULT_DIR or --vault override the vault path
 npm run sync:posts -- --dry-run
 ```
 
-Every note under `Tech/LinkedIn Posts` tagged `LinkedIn` is a post; any other note becomes one with `Publish: true` in its frontmatter, and `Publish: false` opts out. Optional frontmatter: `Slug`, `Title`, `Description`, `Repo`, `Updated`, `Draft`. The note name is the title, with anything after ` - ` used as the deck; image embeds are copied across, wikilinks become plain text or a link to another published note, and the trailing hashtag line becomes tags. A note that mentions an internal name is skipped and reported, since this repository is public. The names are listed one per line in `internal-names.local`, which git ignores; without that file the sync, the build and the pre-push hook stop. CI has no list and skips the check. A post whose `source:` line has been removed is treated as hand-maintained and left alone, so a note can be expanded here past its vault version.
+Every note under `Tech/LinkedIn Posts` tagged `LinkedIn` is a post; any other note becomes one with `Publish: true` in its frontmatter, and `Publish: false` opts out. Optional frontmatter: `Slug`, `Title`, `Description`, `Repo`, `Updated`, `Draft`, `Shelf`. Without `Shelf`, the folder decides. A note called `Part 2 - Title` in a folder `<Name> Series` becomes part 2 of that series; add a new series to `src/lib/shelves.ts` first. The note name is the title, with anything after ` - ` used as the deck; image embeds are copied across, wikilinks become plain text or a link to another published note, and the trailing hashtag line becomes tags. A note that mentions an internal name is skipped and reported, since this repository is public. The names are listed one per line in `internal-names.local`, which git ignores; without that file the sync, the build and the pre-push hook stop. CI has no list and skips the check. A post whose `source:` line has been removed is treated as hand-maintained and left alone, so a note can be expanded here past its vault version.
