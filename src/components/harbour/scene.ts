@@ -21,10 +21,13 @@ const ROUTE: Record<"wide" | "tall", Spot[]> = {
   tall: [[-9, -15.2], [9, -15.2], [14, -9], [9, -2.8], [-9, -2.8], [-14, -9]],
 };
 
+/* a tall screen gets its own places for the islands */
+export const isTall = (root: HTMLElement) => root.clientWidth / root.clientHeight < 0.9;
+
 export function start(root: HTMLElement, tags: HTMLButtonElement[], show: (id: string | null) => void): Harbour {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const page = new AbortController();
-  const tall = root.clientWidth / root.clientHeight < 0.9;
+  const tall = isTall(root);
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -349,6 +352,8 @@ export function start(root: HTMLElement, tags: HTMLButtonElement[], show: (id: s
       controls.dispose();
       scene.traverse((o) => o instanceof T.Mesh && o.geometry.dispose());
       renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
     },
   };
 }
