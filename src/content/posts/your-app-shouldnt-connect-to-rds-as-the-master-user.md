@@ -101,9 +101,3 @@ To check it, I call the demo app. It opens a new connection on every request, so
 The migrator role wrote that row, and the app role read it back.
 
 This is for services. For people running queries by hand, the answer is a different one: see [Who Ran That Query](/writing/who-ran-that-query/).
-
-## Takeaways
-
-- The app shouldn't be able to change the tables it reads. Split the roles, and set default privileges so the split lasts.
-- Copying a secret, restarting the app and changing the password are three separate jobs. Know which tool does which.
-- Give each secret one owner.

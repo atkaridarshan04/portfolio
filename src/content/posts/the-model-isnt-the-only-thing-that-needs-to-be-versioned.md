@@ -101,8 +101,6 @@ There's no "which encoder goes with model version 7" question any more, because 
 
 One question is left: how does the serving layer find this artifact? It can't just use the registry's name for it, and that's [the next part](/writing/mlflow-knows-where-the-model-is-kserve-doesnt-care/).
 
-## Takeaways
+## When it's more than you need
 
-- What you deploy is everything from raw input to prediction, not just the weights.
-- Put the code in the artifact too. It's the part that changes most often.
-- A rollback only works if everything it has to undo is in the thing you roll back.
+If the model takes numbers straight from the caller and there's no preprocessing, a plain model file is fine. The day you add a fitted encoder or a computed column, there's a second thing to keep in step, and that's the day to pack them together.

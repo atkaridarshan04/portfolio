@@ -60,9 +60,3 @@ Having no spare is what turned a lopsided layout into a dead end. With a fourth 
 > One node group per zone still gives you three nodes for three replicas. The next replacement leaves a pod waiting until the new node joins, and anti-affinity can block it again if two volumes share a zone. The fix is the split plus a spare node.
 
 That's a real trade. A single group is cheap and simple. Per-zone groups mean more groups to size and update, and a fourth `t3.xlarge` that sits mostly idle so that one node can leave safely. Whether that was worth it for three volumes hadn't been decided when I wrote this up; the problem was understood before the budget was.
-
-## Takeaways
-
-- An EBS volume decides where its pod can run. Its zone is chosen once, and every reschedule after that is a search for a node in that zone.
-- Two sensible rules can leave a pod with nowhere to go. Neither was wrong; the nodes underneath them changed.
-- Per-zone node groups answer "which zone will the next node be in". They don't answer "is there a spare node at all". A tight HA set needs both.

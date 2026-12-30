@@ -95,9 +95,3 @@ The slowest step is the one doing the least. Resolve makes two small calls, but 
 **Applying the manifest.** The pipeline ends at the push, and `kubectl apply` is still done by hand. A GitOps tool such as Argo CD watching the repo would close that last gap.
 
 Rollback comes for free: revert the commit and apply. The alias in MLflow will disagree until the next run, but at least it's a mismatch you know about.
-
-## Takeaways
-
-- "Registered" isn't "serving". If different systems hold those two facts, have one run write both.
-- A pipeline that keeps things in step is not the same as one that checks quality.
-- Look at the time per step before deciding what to speed up.

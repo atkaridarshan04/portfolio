@@ -88,8 +88,8 @@ I ran it from `1.0.0` to `3.0.0`. Dev started immediately and opened a pull requ
 > [!warning] The Git credential is the thing that fails first
 > Kargo needs a Secret with write access to the repository. Without it, the first promotion fails with `could not read Username for 'https://github.com'`. Create it before the Stages, not after.
 
-## Takeaways
+## When you don't need this
 
-- `Synced` is about Git and the cluster agreeing. `Healthy` is about the workload. A gate built on the first one promotes broken builds.
-- Make the order a property of the environment, not a step in a pipeline.
-- Keep CI out of the cluster. That makes the image the thing to trust, which is its own problem: see [Trust the Pipeline, Not the Tag](/writing/trust-the-pipeline-not-the-tag/).
+With one environment there's nothing to promote, and ArgoCD on its own is enough. The gate starts to matter with the second environment, when "it worked in dev" becomes something the next step relies on.
+
+It also makes the image the thing everything trusts, because CI no longer touches the cluster. That's its own problem: see [Trust the Pipeline, Not the Tag](/writing/trust-the-pipeline-not-the-tag/).

@@ -47,6 +47,8 @@ password           A1b2-C3d4-E5f6-G7h8
 username           v_github-jsmith_9f3ac1b2
 ```
 
+This is how a team I work with gets database access now. Developers ask for a login when they need one, use it for a few hours, and there's no shared password left to pass around.
+
 When they're done, they walk away. Revocation isn't a task anyone has to remember.
 
 ![Vault UI generating a dynamic PostgreSQL credential during the demo run: a developer role with a one-hour lease.](./who-ran-that-query/vault-dynamic-db-credentials-ui.png)
@@ -101,8 +103,4 @@ vault secrets tune -audit-non-hmac-response-keys=username database/
 
 With connection logging and pgAudit on in Postgres, one search for the username gives you the person, the login being created, the session, and the disconnect.
 
-## Takeaways
-
-- The credential is the identity. A real person behind `username_template` is what lets a database log name someone.
-- Plan for revocation that fails silently. Shared passwords never had that problem, so it needs a check you didn't need before.
-- This tells you who did something. It doesn't stop them from doing it.
+It has a limit. This tells you who did something; it doesn't stop them from doing it. The access tiers do that part, which is why they matter as much as the names.

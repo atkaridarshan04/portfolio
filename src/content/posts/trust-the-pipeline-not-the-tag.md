@@ -101,10 +101,8 @@ Most of the time I lost wasn't in cosign or Kyverno. It was in settings outside 
 
 None of these produce a bad signature. They produce no signature, which the cluster treats the same as an attacker's image.
 
-## Takeaways
+## When it's worth it
 
-- A scan says what's inside. A signature says who built it. You need both.
-- The identity in the policy is the control. Too strict and good images are refused; too loose and the gate is decorative.
-- Check it in the cluster, not in CI. That's the one place it can't be skipped.
+If one person builds and deploys everything, this is mostly ceremony. It earns its place once several people can push to the registry, because from then on a tag alone can't tell you which of them built the image. Keep the scan either way: it answers what's inside, and the signature answers who made it.
 
 This is one repo with one pipeline. [Scanned Isn't Trusted, Signed Isn't Safe](/writing/scanned-isnt-trusted-signed-isnt-safe/) is how the same idea works for a whole organisation.

@@ -60,7 +60,7 @@ The add-on had bundled two things, metrics and logs. I split them, and paid for 
 
 **Metrics moved into the cluster.** I removed the add-on and installed Prometheus and Grafana with kube-prometheus-stack. It scrapes as often as the agent wrote, or more, and nothing in it bills per reading.
 
-**Logs stayed in CloudWatch, on their own path.** The add-on had been shipping container logs too, so removing it meant replacing that. Fluent Bit now does it directly. Logs cost roughly $20 to $30 a month on this cluster, and that's the entire CloudWatch bill now.
+**Logs stayed in CloudWatch, on their own path.** The add-on had been shipping container logs too, so removing it meant replacing that first. Fluent Bit now does it directly. Logs cost roughly $20 to $30 a month on this cluster, and that's the entire CloudWatch bill now.
 
 **Dashboards came from the community where they could.** The node and pod views went in as they are. The per-container one is custom, and it lives in the GitOps repository as a ConfigMap instead of being built by hand in Grafana and lost on the next reinstall.
 
@@ -75,11 +75,7 @@ The cost didn't vanish completely; it changed shape. Prometheus and Grafana each
 > [!warning] Retention is now your problem
 > CloudWatch kept the metrics for you. Prometheus keeps what fits on its disk, for as long as you tell it to. Someone has to own that setting.
 
-## Takeaways
-
-- The number of metrics on a dashboard tells you almost nothing about the bill. You pay for writes, not names.
-- Container Insights stores a pod reading at four levels by design. The console shows one. You pay for four.
-- Move the logs to their own path before you remove the add-on.
+If you want to check your own setup, start with the bill and not the console. The console lists names, and the bill counts writes.
 
 [^1]: [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/) and [Container Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html), AWS documentation. The rate on this bill was $0.21 per million observations.
 [^2]: [Amazon EKS and Kubernetes Container Insights metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-metrics-EKS.html), the dimensions column for `pod_cpu_utilization`.

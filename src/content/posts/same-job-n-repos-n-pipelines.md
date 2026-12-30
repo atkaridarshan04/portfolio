@@ -97,10 +97,3 @@ Two choices in it are deliberate. It opens a pull request instead of pushing, so
 With two or three repos, copying is still fine. The moment more than a few are doing roughly the same thing, "copy it and adjust" stops being free. It's maintenance debt, and you just haven't been billed for it yet.
 
 There's one more reason to do this: when a reusable workflow signs your images, the whole org has one signer. That's part of [Scanned Isn't Trusted, Signed Isn't Safe](/writing/scanned-isnt-trusted-signed-isnt-safe/).
-
-## Takeaways
-
-- Share the steps first. Share the whole shape once you can see that it's the same.
-- A shared pipeline needs releases before it gets its second user.
-- Judge a breaking change by what the callers notice.
-- Roll out one repo at a time, next to the old pipeline.

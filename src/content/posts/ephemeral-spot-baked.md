@@ -18,11 +18,25 @@ files:
   - docs/01-concepts.md
 ---
 
-GitHub-hosted runners are easy to start with. They're also quietly expensive once you're past the free tier, and they have a queue: push during a spike and your job sits waiting for a shared runner that isn't yours.
+GitHub-hosted runners are easy to start with. For private repos they're also quietly expensive once you're past the free usage, and they have a queue: push during a spike and your job sits waiting for a shared runner that isn't yours.
 
 The obvious answer is self-hosted runners. The less obvious part is that doing it naively just trades one problem for another. I built a Terraform and Packer blueprint that avoids both, and it comes down to three decisions.
 
 ![One runner that is always on keeps leftovers from every job and costs money while idle. A fresh Spot runner starts for one job, with its tools already in the image, and deletes itself when the job ends.](./ephemeral-spot-baked/runners-one-fresh-spot-instance-per-job.png)
+
+## Why not the other options
+
+There are three common ways to run GitHub Actions jobs. This is how I compared them:
+
+| Option | Good | The catch |
+|---|---|---|
+| **GitHub-hosted** | Nothing to run yourself | Private repos get a monthly allowance, then you pay per minute |
+| **ARC** | Runners start as pods, and scale well | It needs a Kubernetes cluster that someone looks after |
+| **EC2 Spot** | Cheap, a full machine per job, no cluster | You own the image, the Terraform and the AWS account |
+
+On GitHub's free plan the allowance is $12 a month, which is 2,000 minutes on the standard 2-core Linux runner at $0.006 a minute.[^2] A team with a few busy repos gets through that quickly. GitHub doesn't charge for self-hosted runners, so what's left is the cost of the machine.
+
+[Actions Runner Controller](https://docs.github.com/en/actions/concepts/runners/actions-runner-controller), or ARC, solves the same problem inside Kubernetes. The price is that CI then depends on a cluster being there and healthy. Plain EC2 doesn't have that dependency.
 
 ## What the naive version gets wrong
 
@@ -108,15 +122,19 @@ The upstream project doesn't publish a number, and neither do I. Measure it on a
 
 You pay for Spot instances while jobs run, and very little for the Lambdas and API Gateway. For 50 to 100 jobs a day, the repo's notes put it at low tens of dollars a month. That leaves out a NAT Gateway, which you need if the runners are in private subnets and which is usually the largest item.
 
-Two settings are worth knowing before you copy this:
+Three things are worth knowing before you copy this:
 
 - `runners_maximum_count` (default 8) is also your limit on jobs running at once. Anything over it waits; nothing fails.
 - `enable_organization_runners` must be `false` on a personal account. Otherwise every launch fails while the workflow waits forever.
+- Pin the module's version. An upgrade should be something you choose.
 
-## Takeaways
+## When to pick something else
 
-- Ephemeral is what makes Spot safe. An interruption costs you one job, not an outage.
-- A baked image is what makes ephemeral fast.
-- Pin the module's version, and measure the start time yourself.
+- **Your repos are public.** Standard GitHub-hosted runners are free there, so use them.
+- **You already run Kubernetes well.** ARC fits into what you have, and there are no machine images to build.
+- **You stay inside the free allowance.** Then this is a lot of setup to save nothing.
+
+It makes sense when the repos are private, the jobs are frequent, and an AWS account is already there.
 
 [^1]: From the [upstream module's documentation](https://github.com/github-aws-runners/terraform-aws-github-runner/blob/main/docs/index.md).
+[^2]: [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), checked in December 2026.

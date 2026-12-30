@@ -97,8 +97,6 @@ One small surprise on the serving side: with this runtime, only the newer V2 req
 
 Doing this by hand gets old quickly. [The next part](/writing/from-training-to-serving-in-one-pipeline-run/) puts it in a pipeline.
 
-## Takeaways
+## When you can skip this
 
-- An alias is a pointer that only MLflow can follow. KServe needs the real path.
-- Look it up when you promote. Then MLflow can go down without taking serving with it.
-- Keep the step dumb. Two calls and a write; no decisions.
+If your serving code can use the MLflow client, let it load the alias directly, as the batch job does. You then accept that MLflow has to be up whenever a pod starts. For anything that scales or restarts on its own, I'd rather have the path in Git.

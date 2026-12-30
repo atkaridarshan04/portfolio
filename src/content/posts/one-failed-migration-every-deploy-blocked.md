@@ -94,11 +94,3 @@ Do one environment at a time, starting with dev. Turn automated sync off for the
 ## When one Application is fine
 
 If you have two services and one migration, a single Application is probably fine, and it's easier to understand. It starts to hurt when unrelated teams wait on each other's migrations.
-
-## Takeaways
-
-- An Application is a unit of failure, not just a way to group things.
-- `Healthy` and `OutOfSync` together can mean that nobody's deploys are arriving.
-- After a failed sync, fixing the cause isn't enough. It needs a new commit or a manual sync.
-- Split so that a migration can only block what depends on it.
-- When you split a live environment, make sure the old Application can't take the resources with it.

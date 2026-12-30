@@ -96,10 +96,3 @@ A `Sync` hook in an early wave avoids it, because the Secret can go in the wave 
 This fixes when the migration runs. It also makes it stricter: a failed hook fails the sync of the whole Argo CD Application.
 
 If all your services live in one Application, one bad migration also blocks the services whose own migrations passed, and the ones that have no migration at all. How to contain that is [part 2](/writing/one-failed-migration-every-deploy-blocked/).
-
-## Takeaways
-
-- An init container ties the migration to pods. A hook ties it to deploys.
-- Use a `Sync` hook in an early wave if the Secret is in the same Application.
-- Give the migration its own identity and its own password, and keep both out of the app's pod.
-- Write migrations that are safe to repeat and safe for the version that's still running.

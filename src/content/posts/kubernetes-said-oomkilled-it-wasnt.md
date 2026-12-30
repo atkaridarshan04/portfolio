@@ -83,8 +83,4 @@ That buys a few deploys. These stop it coming back:
 - **Set resource requests.** They're eviction protection, not just scheduling input.
 - **Ship logs off the node.** `kubectl logs --previous` doesn't survive a deleted pod.
 
-## Takeaways
-
-- A status label is a claim, not a conclusion. The fix it was steering us toward wouldn't have touched the disk that was actually full.
-- The grace period is the fastest way to tell kubelet from the kernel's OOM killer.
-- Rolling updates cost disk. Every rollout holds two image versions at once.
+None of these touch memory. Raising the limit, which is what the label was steering us toward, would have left the full disk exactly as it was.
