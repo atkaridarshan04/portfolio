@@ -48,6 +48,17 @@ function initCopyButtons(root: ParentNode) {
   }
 }
 
+/* a button that carries its own text, such as the address on the home page */
+function initCopyValue(root: ParentNode) {
+  for (const button of root.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
+    const label = button.textContent;
+    button.addEventListener("click", async () => {
+      button.textContent = (await copyText(button.dataset.copy ?? "")) ? "Copied" : "Copy failed";
+      window.setTimeout(() => (button.textContent = label), 1600);
+    });
+  }
+}
+
 function initLightbox(root: ParentNode) {
   const dialog = root.querySelector<HTMLDialogElement>("dialog.lightbox");
   if (!dialog || typeof dialog.showModal !== "function") return;
@@ -122,6 +133,7 @@ function init() {
   const page = new AbortController();
   document.addEventListener("astro:before-swap", () => page.abort(), { once: true });
   initCopyButtons(document);
+  initCopyValue(document);
   initLightbox(document);
   initTableOfContents(document, page.signal);
   initProgress(document, page.signal);

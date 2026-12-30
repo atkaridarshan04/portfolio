@@ -1,0 +1,26 @@
+---
+/* The notes island, seen from the water. The page's title goes in the slot. */
+---
+
+<div class="island-top">
+  <svg viewBox="0 0 1600 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <circle cx="1120" cy="150" r="58" fill="var(--sun)"></circle>
+    <path class="stars" d="M90 60h4v4h-4zM310 34h3v3h-3zM520 96h4v4h-4zM700 40h3v3h-3zM860 110h4v4h-4zM1010 50h3v3h-3zM1260 70h4v4h-4zM1390 30h3v3h-3zM1530 90h4v4h-4z" fill="#ffffff"></path>
+    <path d="M0 270 150 222 270 250 430 196 610 262 760 226 930 270ZM980 270l110-34 90 22 130-44 290 56Z" fill="var(--far)"></path>
+    <path d="M0 268h1600v152H0Z" fill="var(--sea)"></path>
+    <path d="M60 306h120M420 330h170M760 300h90M980 346h140M250 362h90M1060 300h70M640 372h110" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.4"></path>
+    <g class="boat"><path d="M806 232h30v20h-30z" fill="var(--yellow)"></path><path d="M838 232h30v20h-30z" fill="var(--blue)"></path><path d="M806 254h62v20h-62z" fill="var(--red)"></path><path d="M790 276h94l-14 26h-66z" fill="var(--hull)"></path></g>
+    <path d="M1238 334 1290 296H1530L1590 334 1540 366H1290Z" fill="#d9b98a"></path>
+    <path d="M1238 334 1290 366H1540L1590 334 1540 382H1290Z" fill="#b8926a"></path>
+    <path d="M1262 326 1308 288H1514L1562 326 1520 346H1300Z" fill="#6fae58"></path>
+    <path d="M1262 326 1300 346H1520L1562 326 1522 354H1298Z" fill="#4c8a45"></path>
+    <path d="m1284 316 22-62 22 62ZM1516 318l20-54 20 54Z" fill="#2f7350"></path>
+    <path d="M1306 254l22 62h-22ZM1536 264l20 54h-20Z" fill="#245c41"></path>
+    <path d="M1336 186h34v138h-34z" fill="var(--red)"></path><path d="M1336 204h34v8h-34zM1336 296h34v8h-34z" fill="#ffffff" opacity="0.55"></path>
+    <path d="M1372 162h42v162h-42z" fill="var(--blue)"></path><path d="M1382 184h22v46h-22z" fill="#ffffff" opacity="0.55"></path>
+    <path d="M1416 200h28v124h-28z" fill="var(--yellow)"></path><path d="M1416 216h28v7h-28zM1416 298h28v7h-28z" fill="#12343b" opacity="0.45"></path>
+    <path d="m1452 190 33-9 34 134-33 9Z" fill="var(--green)"></path><path d="m1457 210 33-9 3 9-33 9Z" fill="#ffffff" opacity="0.55"></path>
+    <path d="M0 398Q200 380 400 396T800 396T1200 398T1600 392V420H0Z" fill="var(--wall)"></path>
+  </svg>
+  <div class="wrap"><slot /></div>
+</div>

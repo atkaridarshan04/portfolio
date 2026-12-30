@@ -1,0 +1,36 @@
+---
+/* The wallpaper, and below the desktop the same hills upside down in a lake. */
+interface Props {
+  lake?: boolean;
+}
+const { lake = false } = Astro.props;
+---
+
+{lake ? (
+  <div class="lake" aria-hidden="true">
+    <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+      <defs><linearGradient id="depth" x2="0" y2="1"><stop stop-color="var(--shallow)" /><stop offset="1" stop-color="var(--depth)" /></linearGradient></defs>
+      <use href="#hills" transform="matrix(1 0 0 -1 0 1000)" />
+      <path class="water" fill="url(#depth)" d="M0 0h1600v1000H0z" />
+      <path class="ripples" d="M1240 110h230M860 158h90M1010 262h260M1330 420h170M760 380h120M1040 516h180M1080 548h110M1020 584h220M1070 622h130M1100 664h70M420 548h130M720 700h160M160 690h110" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+      <path fill="#ffffff" opacity="0.35" d="M0 0h1600v3H0z" />
+    </svg>
+  </div>
+) : (
+  <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="var(--w2)" /><stop offset="0.55" stop-color="var(--w1)" /></linearGradient></defs>
+    <g id="hills">
+      <path fill="url(#dusk)" d="M0 0h1600v1000H0z" />
+      <path class="stars" d="M120 120h4v4h-4zM260 210h3v3h-3zM420 90h4v4h-4zM610 170h3v3h-3zM700 260h4v4h-4zM860 110h4v4h-4zM980 220h3v3h-3zM1090 90h4v4h-4zM1240 180h3v3h-3zM1370 110h4v4h-4zM1480 240h4v4h-4zM1550 140h3v3h-3zM60 300h3v3h-3zM360 330h3v3h-3z" fill="#ffffff" />
+      <circle cx="1130" cy="430" r="190" fill="var(--sun)" opacity="0.16" />
+      <circle cx="1130" cy="430" r="120" fill="var(--sun)" />
+      <path class="clouds" d="M190 236h230a18 18 0 0 0 0-36h-50a34 34 0 0 0-64-14 26 26 0 0 0-46 14h-70a18 18 0 0 0 0 36ZM1310 316h190a16 16 0 0 0 0-32h-44a29 29 0 0 0-54-12 22 22 0 0 0-39 12h-53a16 16 0 0 0 0 32ZM690 150h140a13 13 0 0 0 0-26h-34a23 23 0 0 0-43-8 17 17 0 0 0-29 8h-34a13 13 0 0 0 0 26Z" fill="#ffffff" />
+      <path d="M0 560 190 400 330 510 540 300 760 540 930 420 1130 590 1330 390 1600 580V1000H0Z" fill="var(--w4)" />
+      <path d="M540 300 760 540 640 505 575 545 490 440ZM190 400 330 510 240 492 180 530ZM1330 390 1600 580 1450 540 1370 570Z" fill="var(--w5)" />
+      <path d="M0 700 240 560 470 690 720 570 1010 720 1290 570 1600 720V1000H0Z" fill="var(--w6)" />
+      <path d="M0 820Q300 700 640 800T1230 780T1600 800V1000H0Z" fill="var(--w7)" />
+      <path d="M0 910Q420 820 860 900T1600 880V1000H0Z" fill="var(--w8)" />
+      <path d="m120 930 40-130 40 130ZM210 950l30-100 30 100ZM1390 930l45-150 45 150ZM1310 950l32-105 32 105ZM1500 950l32-110 32 110Z" fill="var(--w9)" />
+    </g>
+  </svg>
+)}

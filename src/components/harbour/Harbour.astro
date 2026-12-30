@@ -1,0 +1,67 @@
+---
+/* The front door: a small 3D harbour. Every island is a real button with a
+   panel already in the page, so it all works before, or without, the 3D. */
+import { Image } from "astro:assets";
+import SiteHeader from "@/components/site/SiteHeader.astro";
+import { AREAS, CERTS, LINKS } from "@/lib/me";
+import { PROJECTS } from "@/lib/projects";
+import type { Post } from "@/lib/posts";
+import portrait from "@/assets/profile.jpg";
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const title = (slug: string) => {
+  const post = posts.find((p) => p.id === slug);
+  if (!post) throw new Error(`no published note ${slug}`);
+  return post.data.title;
+};
+const isles = [{ id: "about", name: "About me" }, ...AREAS, { id: "notes", name: "Field notes" }, { id: "certs", name: "Certificates" }];
+---
+
+<section class="harbour" data-harbour>
+  <SiteHeader home />
+  <div class="harbour-title">
+    <h1>Darshan Atkari</h1>
+    <p>Cloud and DevOps engineer. I get software safely out to sea. Pick an island.</p>
+  </div>
+  <div class="tags">
+    {isles.map((i) => <button type="button" class="tag" data-isle={i.id} aria-expanded="false" aria-controls={`isle-${i.id}`}>{i.name}</button>)}
+  </div>
+  <div class="isles">
+    {isles.map((i) => {
+      const area = AREAS.find((a) => a.id === i.id);
+      return (
+        <article id={`isle-${i.id}`} hidden>
+          <button type="button" class="shut" data-shut aria-label="Close">×</button>
+          {i.id === "about" && <>
+            <div class="me"><Image src={portrait} alt="Darshan Atkari" width={300} /><h2 tabindex="-1">Hi, I'm Darshan</h2></div>
+            <p>I build the layer under modern software: cloud infrastructure, delivery pipelines, monitoring and machine learning systems.</p>
+            <p class="buttons"><a class="go main" href="/desktop/">Sit at my desk</a><a class="go" href={LINKS.resume}>Résumé</a></p>
+          </>}
+          {area && <>
+            <h2 tabindex="-1">{area.name}</h2>
+            <p>{area.text}</p>
+            <h3>Projects</h3>
+            {PROJECTS.filter((p) => p.areas.includes(area.id)).map((p) => { const picture = p.cover ?? p.picture; return <a class="entry pictured" href={`/projects/${p.slug}/`}><img src={picture.src} width={picture.width} height={picture.height} alt="" loading="lazy" decoding="async" /><span>{p.name}</span></a>; })}
+            <h3>Notes</h3>
+            {area.notes.map((n) => <a class="entry" href={`/writing/${n}/`}>{title(n)}</a>)}
+          </>}
+          {i.id === "notes" && <>
+            <h2 tabindex="-1">Field notes</h2>
+            <p>Things that broke, and what really happened.</p>
+            {posts.slice(0, 4).map((p) => <a class="entry" href={`/writing/${p.id}/`}>{p.data.title}{p.data.deck && <small>{p.data.deck}</small>}</a>)}
+            <p class="buttons"><a class="go main" href="/writing/">All {posts.length} notes</a></p>
+          </>}
+          {i.id === "certs" && <>
+            <h2 tabindex="-1">Certificates</h2>
+            {CERTS.map((c) => <a class="entry" href={c.url}>{c.name}<small>{c.by}, {c.year}</small></a>)}
+          </>}
+        </article>
+      );
+    })}
+  </div>
+  <p class="down"><a class="go main" href={LINKS.resume}>Résumé</a><a class="go" href="#projects">See it all as a page</a></p>
+</section>
+<script src="./harbour.ts"></script>

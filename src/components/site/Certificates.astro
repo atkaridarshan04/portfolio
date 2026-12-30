@@ -1,0 +1,9 @@
+---
+import { CERTS } from "@/lib/me";
+---
+
+<ul class="certs">
+  {CERTS.map((c) => (
+    <li><a href={c.url}><span class="medal" aria-hidden="true">{String(c.year).slice(2)}</span><h3>{c.name}</h3><p>{c.by}, {c.year}</p></a></li>
+  ))}
+</ul>

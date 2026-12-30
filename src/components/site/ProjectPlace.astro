@@ -1,0 +1,25 @@
+---
+/* One project in its own little place: what it is on one side, its picture,
+   large enough to read, on the other. */
+import type { Project } from "@/lib/projects";
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const picture = p.cover ?? p.picture;
+---
+
+<li class:list={["place", { daylight: p.daylight }]}>
+  <img class="scene" src={p.scene.src} width={p.scene.width} height={p.scene.height} alt="" loading="lazy" decoding="async" />
+  <div>
+    <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+    <p>{p.summary}</p>
+    <p class="tools">{p.tools.join(", ")}</p>
+    <p class="buttons">
+      <a class="go" href={`/projects/${p.slug}/`}>Architecture</a>
+      <a class="go quiet" href={`/projects/${p.slug}/#${p.slug}-flow`}>{p.flow ? "How it works" : "All the builds"}</a>
+    </p>
+  </div>
+  <a class:list={["door", { dark: p.darkPicture }]} href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={picture.src} width={picture.width} height={picture.height} alt="" loading="lazy" decoding="async" /></a>
+</li>

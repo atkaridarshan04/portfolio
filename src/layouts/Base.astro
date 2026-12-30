@@ -4,7 +4,6 @@
    RSS feed advertised so readers' tools can find it. */
 import { ClientRouter } from "astro:transitions";
 import "@/styles.css";
-import favicon from "@/assets/favicon-256.png";
 
 interface Props {
   title: string;
@@ -14,9 +13,6 @@ interface Props {
   type?: "website" | "article";
   image?: string;
   imageAlt?: string;
-  /* client-side navigation between pages that opt in (the writing pages);
-     the home page stays a full load so its island mounts fresh */
-  transitions?: boolean;
 }
 
 const {
@@ -24,9 +20,8 @@ const {
   description,
   path = "/",
   type = "website",
-  image = "/og-image.jpg",
+  image = "/og.png",
   imageAlt = "Darshan Atkari - cloud, DevOps, SRE and MLOps engineer",
-  transitions = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://atkaridarshan.online/");
@@ -40,11 +35,11 @@ const feed = new URL("/rss.xml", site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0b0e11" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#19b3c8" />
 
-    <link rel="icon" type="image/png" href={favicon.src} />
-    <link rel="apple-touch-icon" href={favicon.src} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -68,7 +63,33 @@ const feed = new URL("/rss.xml", site).href;
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    {transitions && <ClientRouter />}
+    <script is:inline>
+      /* before the first paint, and again after each client-side navigation,
+         which replaces the attributes of <html> */
+      (() => {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        let picked = null;
+        const saved = () => { try { return localStorage.getItem("theme") || picked; } catch { return picked; } };
+        const apply = () => {
+          const theme = saved() || (system.matches ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b1f27" : "#19b3c8");
+          for (const b of document.querySelectorAll("[data-theme-toggle]")) b.setAttribute("aria-pressed", String(theme === "dark"));
+        };
+        apply();
+        system.addEventListener("change", apply);
+        document.addEventListener("astro:after-swap", apply);
+        document.addEventListener("DOMContentLoaded", apply);
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest?.("[data-theme-toggle]")) return;
+          const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          picked = theme;
+          try { localStorage.setItem("theme", theme); } catch { /* storage refused: `picked` still holds it */ }
+          apply();
+        });
+      })();
+    </script>
+    <ClientRouter />
     <slot name="head" />
   </head>
   <body>

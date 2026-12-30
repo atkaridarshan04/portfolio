@@ -1,0 +1,93 @@
+---
+import { Image } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import ProjectTabs from "@/components/site/ProjectTabs.astro";
+import Lightbox from "@/components/site/Lightbox.astro";
+import ThemeToggle from "@/components/site/ThemeToggle.astro";
+import OnCall from "@/components/site/OnCall.astro";
+import Bookshelf from "@/components/site/Bookshelf.astro";
+import Wall from "@/components/site/Wall.astro";
+import Certificates from "@/components/site/Certificates.astro";
+import { EMAIL, LINKS } from "@/lib/me";
+import { PROJECTS } from "@/lib/projects";
+import { getPublishedPosts } from "@/lib/posts";
+import portrait from "@/assets/profile.jpg";
+
+const posts = await getPublishedPosts();
+const apps = [
+  { id: "about", name: "About me", color: "var(--blue)", icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
+  { id: "projects", name: "Projects", color: "#c25a17", icon: '<path d="M3 6h6l2 3h10v10H3Z"/>' },
+  { id: "terminal", name: "Terminal", color: "#4a4060", icon: '<path d="m5 7 5 5-5 5M13 18h6"/>' },
+  { id: "oncall", name: "What broke?", color: "var(--red)", icon: '<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4ZM10 22h4"/>' },
+  { id: "notes", name: "Field notes", color: "#a63d72", icon: '<path d="M5 3h14v18H5ZM9 8h6M9 12h6M9 16h3"/>' },
+  { id: "certs", name: "Certificates", color: "#8a5a00", icon: '<circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/>' },
+  { id: "contact", name: "Contact", color: "#5b3fa8", icon: '<path d="M3 5h18v14H3Zm0 1 9 7 9-7"/>' },
+];
+const start = ["about", "projects", "terminal"];
+/* these are tabs on the second screen, below the windows */
+const below = ["notes", "certs", "oncall", "contact"].map((id) => apps.find((a) => a.id === id)!);
+---
+
+<Base title="My desktop | Darshan Atkari" description="Darshan Atkari's portfolio as a desktop: projects with their architecture, a terminal, a puzzle, notes and certificates." path="/desktop/">
+  <main data-desk data-projects={JSON.stringify(PROJECTS.map((p) => p.slug))} data-resume={LINKS.resume}>
+    <div class="desk">
+    <Wall />
+    <div class="bar"><a href="/"><b>Back to the harbour</b></a><a class="extra" href={LINKS.resume}>Résumé</a><a class="extra" href={LINKS.github}>GitHub</a><a class="extra" href={LINKS.linkedin}>LinkedIn</a><time></time><ThemeToggle /></div>
+
+    {apps.filter((a) => !below.includes(a)).map((app) => (
+      <section class="win" id={app.id} aria-label={app.name} hidden={!start.includes(app.id)}>
+        <div class="win-top"><button type="button" class="win-close" data-close aria-label={`Close ${app.name}`}></button>{app.name}</div>
+        <div class="win-in">
+          {app.id === "about" && <>
+            <Image src={portrait} alt="Darshan Atkari" width={400} />
+            <div>
+              <h1>Hi, I'm Darshan.</h1>
+              <p>I'm a cloud and DevOps engineer. I build the part of software you only notice when it breaks.</p>
+              <p>Look around. Everything here opens.</p>
+              <p class="buttons"><a class="go main" href={LINKS.resume}>Résumé</a><button type="button" class="go" data-open="projects">See my work</button></p>
+            </div>
+          </>}
+          {app.id === "projects" && <>
+            <ul class="files">{PROJECTS.map((p, i) => <li><button type="button" data-project={p.slug} aria-pressed={i === 0 ? "true" : "false"}>{p.name}</button></li>)}</ul>
+            <div class="folder">
+              {PROJECTS.map((p, i) => (
+                <article data-file={p.slug} hidden={i > 0}>
+                  <h2>{p.name}</h2>
+                  <p>{p.summary}</p>
+                  <ProjectTabs project={p} />
+                  <p class="buttons"><a class="go main" href={`/projects/${p.slug}/`}>Full page</a><a class="go" href={p.url}>Code</a></p>
+                </article>
+              ))}
+            </div>
+          </>}
+          {app.id === "terminal" && <><pre></pre><form><label for="cmd">you $</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help" /></form></>}
+        </div>
+      </section>
+    ))}
+    <a class="go below" href="#more">Notes and more</a>
+    </div>
+
+    <section class="room" id="more" aria-label="Notes, certificates, a puzzle and contact" data-tabs>
+      <Wall lake />
+      <div class="tabs" role="tablist" aria-label="Notes and more">
+        {below.map((a, i) => <button type="button" role="tab" id={`${a.id}-tab`} aria-controls={a.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{a.name}</button>)}
+      </div>
+      <div role="tabpanel" id="notes" aria-labelledby="notes-tab"><Bookshelf posts={posts} mode="every" /></div>
+      <div role="tabpanel" id="certs" aria-labelledby="certs-tab" hidden><Certificates /></div>
+      <div role="tabpanel" id="oncall" aria-labelledby="oncall-tab" hidden><OnCall /></div>
+      <div role="tabpanel" id="contact" aria-labelledby="contact-tab" hidden>
+        <h2 class="big">Say hello</h2>
+        <p class="email"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p class="buttons"><button type="button" class="go main" data-copy={EMAIL}>Copy address</button><a class="go" href={LINKS.linkedin}>LinkedIn</a><a class="go" href={LINKS.github}>GitHub</a><a class="go" href={LINKS.resume}>Résumé</a></p>
+      </div>
+    </section>
+    <nav class="dock" aria-label="Apps">
+      {apps.map((a) => <button type="button" data-open={a.id} aria-label={a.name} style={`background:${a.color}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={a.icon} /><span>{a.name}</span></button>)}
+    </nav>
+  </main>
+  <Lightbox />
+  <script src="@/components/desktop/desktop.ts"></script>
+  <script src="@/components/site/arch.ts"></script>
+  <script src="@/components/site/tabs.ts"></script>
+  <script src="@/components/site/post-enhancements.ts"></script>
+</Base>

@@ -2,18 +2,6 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Post = CollectionEntry<"posts">;
 
-/* What the React island on the home page receives: plain data only, since
-   props to a hydrated component have to survive serialisation. */
-export type PostSummary = {
-  slug: string;
-  title: string;
-  deck?: string;
-  description: string;
-  date: string;
-  tags: string[];
-  minutes: number;
-};
-
 /* Newest first. Drafts show up in `astro dev` so they can be proofread in
    place, and are dropped from the production build. */
 export async function getPublishedPosts(): Promise<Post[]> {
@@ -33,18 +21,6 @@ export function formatDate(d: Date): string {
 
 export function tagSlug(tag: string): string {
   return tag.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
-export function summarize(post: Post): PostSummary {
-  return {
-    slug: post.id,
-    title: post.data.title,
-    deck: post.data.deck,
-    description: post.data.description,
-    date: formatDate(post.data.date),
-    tags: post.data.tags,
-    minutes: readingTime(post.body),
-  };
 }
 
 export type TagCount = { tag: string; slug: string; count: number };
