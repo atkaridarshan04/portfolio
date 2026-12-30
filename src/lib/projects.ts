@@ -2,6 +2,7 @@ import type { ImageMetadata } from "astro";
 import type { AreaId } from "@/lib/me";
 import type { SYMBOLS } from "@/lib/symbols";
 import cloudnative from "@/assets/projects/arch/cloudnative.gif";
+import cloudnativeStill from "@/assets/projects/arch/cloudnative-still.webp";
 import mlops from "@/assets/projects/arch/mlops.svg";
 import aws from "@/assets/projects/arch/aws.webp";
 import org from "@/assets/projects/arch/org.svg";
@@ -22,19 +23,20 @@ export type Box = { id: string; at: [col: number, row: number]; name: string; su
 export type Arch = { world: "port" | "city" | "lab" | "castle"; boxes: Box[]; links: [from: string, to: string][] };
 /* `picture` is the diagram from the repository, `about` says what it shows; `flow` is the clickable version,
    `shots` are screenshots from the repository, by path in src/assets/projects.
-   `pictureDark` is the same diagram for dark mode. `scene` is the drawing behind the project there;
+   `pictureDark` is the same diagram for dark mode, `still` the one that does not move. `aka` is the name on GitHub, where it differs. `scene` is the drawing behind the project there;
    `daylight` marks a sky bright enough to need dark text. */
-export type Project = { slug: string; name: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; pictureDark?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: Record<"What it is" | "How it runs" | "What to notice", string>; flow?: Arch; shots?: { file: string; name: string }[] };
+export type Project = { slug: string; name: string; aka?: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; pictureDark?: ImageMetadata; still?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: Record<"What it is" | "How it runs" | "What to notice", string>; flow?: Arch; shots?: { file: string; name: string }[] };
 
 /* The main projects only. A tool is listed only where the repository uses it. The flows follow the
    architecture section of each repository. */
 export const PROJECTS: Project[] = [
   {
     slug: "atkaridarshan-org",
-    name: "atkaridarshan-org",
+    name: "Platform Engineering on AWS",
+    aka: "atkaridarshan-org",
     url: "https://github.com/atkaridarshan-org",
     areas: ["delivery"],
-    summary: "A platform set up like a company's: shared CI, a deployment chart, GitOps delivery to EKS and a developer portal.",
+    summary: "An internal developer platform, set up like a company's: shared CI/CD, GitOps delivery to EKS and a self-service portal.",
     tools: ["Kubernetes", "AWS", "Terraform", "GitHub Actions", "ArgoCD", "Kargo", "Argo Rollouts", "Kyverno", "Helm", "Sigstore", "Trivy", "Backstage", "Grafana"],
     picture: org,
     pictureDark: orgDark,
@@ -75,6 +77,7 @@ export const PROJECTS: Project[] = [
     summary: "A full-stack app taken from Docker to Kubernetes, with GitOps delivery, canary releases and one place for metrics and logs.",
     tools: ["Kubernetes", "ArgoCD", "Kargo", "Helm", "Argo Rollouts", "Prometheus", "Grafana", "Istio", "Kyverno", "Kustomize", "Terraform", "Jenkins", "Vault"],
     picture: cloudnative,
+    still: cloudnativeStill,
     scene: ship,
     shots: [
       { file: "cloudnative/argocd.webp", name: "Argo CD: dev, staging and prod, all healthy" },

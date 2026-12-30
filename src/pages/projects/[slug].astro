@@ -41,7 +41,10 @@ const isOrg = project.slug === "atkaridarshan-org";
   <SiteHeader />
   <main class="wrap project">
     <div class="project-top">
-      <h1>{project.name}</h1>
+      <div>
+        <h1>{project.name}</h1>
+        {project.aka && <p class="aka">{project.aka}</p>}
+      </div>
       <div>
         <p class="lead">{project.summary}</p>
         <p class="buttons">

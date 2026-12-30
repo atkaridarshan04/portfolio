@@ -3,6 +3,7 @@
    project is about, and how it works, step by step. */
 import type { ImageMetadata } from "astro";
 import Arch from "@/components/site/Arch.astro";
+import Picture from "@/components/site/Picture.astro";
 import { Image } from "astro:assets";
 import { AWS_BUILDS, type Project } from "@/lib/projects";
 
@@ -21,7 +22,7 @@ const tabs = [{ id: `${p.slug}-architecture`, name: "Architecture" }, { id: `${p
   <div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} >
     <div class:list={["blueprint", { upright: p.picture.height > p.picture.width }]}>
     {[p.picture, p.pictureDark].map((img, i) => img && (
-      <a href={img.src} data-lightbox class:list={{ "by-day": !i && p.pictureDark, "by-night": i }} aria-label={`Enlarge the architecture of ${p.name}`}><img src={img.src} width={img.width} height={img.height} alt={`Architecture of ${p.name}`} loading="lazy" decoding="async" /></a>
+      <a href={img.src} data-lightbox class:list={{ "by-day": !i && p.pictureDark, "by-night": i }} aria-label={`Enlarge the architecture of ${p.name}`}><Picture img={img} still={p.still} alt={`Architecture of ${p.name}`} /></a>
     ))}
     <dl>{Object.entries(p.about).map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     </div>

@@ -199,14 +199,13 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 /* ── Projects ─────────────────────────────────────────────────── */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .chip { display: inline-block; padding: 0.42rem 0.85rem; border: 0; border-radius: 99px; background: var(--surface); font-weight: 700; line-height: 1.25; & span { color: var(--muted-foreground); } &:hover { background: var(--yellow); color: var(--ink); & span { color: var(--ink); } } &[aria-pressed="true"] { background: var(--pill); color: var(--pill-text); & span { color: inherit; } } }
-.filter-status { margin-top: 1rem; color: var(--muted-foreground); }
 .places { display: grid; gap: 1.6rem; margin-top: 2.2rem; }
 /* the drawing fills the card and shows below the words and the picture */
-.place { position: relative; isolation: isolate; display: grid; gap: 1.8rem; overflow: hidden; padding: clamp(1.4rem, 3.4vw, 3.2rem); padding-bottom: 11.5rem; border-radius: 28px; color: #ffffff;
+.place { position: relative; isolation: isolate; display: grid; gap: 1.8rem; overflow: hidden; padding: clamp(1.4rem, 3.4vw, 3.2rem); padding-bottom: 11.5rem; border-radius: 28px; background: #2b2558; color: #ffffff; /* until the drawing arrives */
   & > .scene { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-  & h3 { font-size: clamp(2rem, 3.6vw, 3.1rem); } & h3 a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; } & h3 + p { margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; } & .tools { margin-top: 0.9rem; font-size: 1rem; }
+  & h3 { font-size: clamp(2rem, 3.6vw, 3.1rem); } & h3 a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; } & h3 + p:not(.aka), & .aka + p { margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; } & .tools { margin-top: 0.9rem; font-size: 1rem; }
   & .go { background: #ffffff; color: var(--ink); } & .go.quiet { background: rgb(0 0 0 / 0.38); color: #ffffff; } & :focus-visible { outline-color: currentColor; }
-  &.daylight { color: var(--ink); } &.daylight .go.quiet { background: var(--ink); }
+  &.daylight { background: #f3b34f; color: var(--ink); } &.daylight .go.quiet { background: var(--ink); }
 }
 .door { display: grid; place-items: center; overflow: hidden; padding: 1rem; border-radius: 16px; background: #ffffff; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.5); & img { width: 100%; height: auto; max-height: 25rem; object-fit: contain; transition: transform 400ms var(--ease-reveal); } &:hover img { transform: scale(1.025); } &.dark { padding: 0; background: #020a14; } }
 [data-theme="dark"] .door.two-tone { background: #0f2229; }
@@ -226,6 +225,10 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 0; border-radius: 22px; background: #0d1117; & img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease-reveal); } &:hover img { transform: scale(1.02); }
   & svg { position: absolute; inset: 0; width: clamp(4rem, 9vw, 6.5rem); margin: auto; filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.45)); transition: transform var(--dur-state) var(--ease-state); } &:hover svg { transform: scale(1.08); } & circle { fill: #ffffff; } & path { fill: #c8402a; } }
 .project { padding-top: clamp(2rem, 5vw, 4rem); & h1 { font-size: clamp(2.7rem, 7vw, 5.6rem); } & section { margin-top: clamp(3rem, 6vw, 5rem); } & section > h2 { margin-bottom: 1.3rem; font-size: clamp(1.8rem, 3.4vw, 2.6rem); } }
+picture { display: contents; }
+.aka { font-family: var(--font-mono); font-size: 1rem; }
+.place .aka { margin-top: 0.4rem; }
+.project-top .aka { margin-top: 0.6rem; color: var(--muted-foreground); }
 .project-top { display: grid; gap: 1.5rem 4rem; align-items: end; }
 @media (min-width: 60rem) { .project-top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 .builds { display: grid; gap: 2.4rem 1.6rem; & h3 { margin-top: 0.9rem; font-size: 1.4rem; } & p { margin-top: 0.3rem; } }
@@ -325,7 +328,7 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 .series { margin-top: 1.8rem; padding: 1.1rem 1.4rem; border-radius: 14px; background: var(--surface); & ol { display: grid; gap: 0.35rem; margin-top: 0.6rem; padding-left: 1.4rem; list-style: decimal; } & a { text-decoration: underline; text-underline-offset: 3px; &:hover { color: var(--primary); } } & [aria-current] { font-weight: 700; } }
 
 /* ── The notes island ─────────────────────────────────────────── */
-.island-top { --sun: #fff0c9; --far: #48b2bf; --hull: #12343b; position: relative; isolation: isolate; min-height: clamp(21rem, 29vw, 27rem); padding-block: clamp(2rem, 4vw, 3.6rem) 9rem; background: linear-gradient(var(--wall) 0 0) bottom / 100% 1rem no-repeat, var(--sky); & > svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: calc(100% + 1px); } & p { max-width: 33rem; margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; } & a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
+.island-top { --sun: #fff0c9; --far: #48b2bf; --hull: #12343b; position: relative; isolation: isolate; min-height: clamp(21rem, 29vw, 27rem); padding-block: clamp(2rem, 4vw, 3.6rem) 9rem; background: linear-gradient(var(--wall) 0 0) bottom / 100% 1rem no-repeat, var(--sky); & > svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: calc(100% + 1px); } & p { max-width: 33rem; margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; } & a:not(.go) { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
 [data-theme="dark"] .island-top { --sun: #f4eed3; --far: #14414e; --hull: #061419; }
 .island-top + .hut { padding-top: 1.5rem; background: var(--wall); }
 .boat { animation: drift 14s ease-in-out infinite alternate; }

@@ -2,6 +2,7 @@
 /* The front door: a small 3D harbour. Every island is a real button with a
    panel already in the page, so it all works before, or without, the 3D. */
 import { Image } from "astro:assets";
+import Picture from "@/components/site/Picture.astro";
 import SiteHeader from "@/components/site/SiteHeader.astro";
 import { AREAS, CERTS, LINKS } from "@/lib/me";
 import { PROJECTS } from "@/lib/projects";
@@ -25,7 +26,7 @@ const isles = [{ id: "about", name: "About me" }, ...AREAS, { id: "notes", name:
   <SiteHeader home />
   <div class="harbour-title">
     <h1>Darshan Atkari</h1>
-    <p>Cloud and DevOps engineer. I get software safely out to sea. Pick an island.</p>
+    <p>Cloud and DevOps engineer. I build Kubernetes platforms and delivery pipelines on AWS. Pick an island.</p>
   </div>
   <div class="tags">
     {isles.map((i) => <button type="button" class="tag" data-isle={i.id} aria-expanded="false" aria-controls={`isle-${i.id}`}>{i.name}</button>)}
@@ -45,7 +46,7 @@ const isles = [{ id: "about", name: "About me" }, ...AREAS, { id: "notes", name:
             <h2 tabindex="-1">{area.name}</h2>
             <p>{area.text}</p>
             <h3>Projects</h3>
-            {PROJECTS.filter((p) => p.areas.includes(area.id)).map((p) => <a class="entry pictured" href={`/projects/${p.slug}/`}><img src={p.picture.src} width={p.picture.width} height={p.picture.height} alt="" loading="lazy" decoding="async" /><span>{p.name}</span></a>)}
+            {PROJECTS.filter((p) => p.areas.includes(area.id)).map((p) => <a class="entry pictured" href={`/projects/${p.slug}/`}><Picture img={p.picture} still={p.still} alt="" /><span>{p.name}</span></a>)}
             <h3>Notes</h3>
             {area.notes.map((n) => <a class="entry" href={`/writing/${n}/`}>{title(n)}</a>)}
           </>}
