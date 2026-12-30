@@ -65,6 +65,14 @@ document.addEventListener("astro:page-load", () => {
     if (slug) project(slug);
   });
 
+  /* ── the row of notes, moved by its arrows ── */
+  const row = $("#notes .notes");
+  const arrows = [...desk.querySelectorAll<HTMLButtonElement>("[data-roll]")];
+  const ends = () => arrows.forEach((b) => (b.disabled = b.dataset.roll === "1" ? row.scrollLeft + row.clientWidth >= row.scrollWidth - 2 : row.scrollLeft <= 2));
+  arrows.forEach((b) => b.addEventListener("click", () => row.scrollBy({ left: Number(b.dataset.roll) * row.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+  row.addEventListener("scroll", ends, { passive: true });
+  new ResizeObserver(ends).observe(row);
+
   /* ── terminal ── */
   const out = $("#terminal pre");
   const say = (text: string, kind = "") => {
@@ -78,14 +86,14 @@ document.addEventListener("astro:page-load", () => {
   const slugs = JSON.parse(desk.dataset.projects ?? "[]") as string[];
   const apps = [...desk.querySelectorAll<HTMLElement>(".dock [data-open]")].map((b) => b.dataset.open ?? "");
   const commands: Record<string, () => void> = {
-    help: () => say(`apps:     ${apps.join("  ")}\nprojects: ls, then open <name>\nfun:      deploy  oncall\nother:    resume  harbour  clear`),
+    help: () => say(`apps:     ${apps.join("  ")}\nprojects: ls, then open <name>\nfun:      deploy\nother:    resume  harbour  clear`),
     ls: () => say(slugs.join("\n")),
     clear: () => out.replaceChildren(),
     resume: () => (say("opening the résumé"), window.open(desk.dataset.resume, "_blank", "noopener")),
     harbour: () => location.assign("/"),
     deploy: () => ["building the image", "scanning it", "signing it", "one pod first", "live in production"].forEach((step, i) => timers.push(window.setTimeout(() => say(i < 4 ? `  ${step}` : `✓ ${step}`, i < 4 ? "" : "ok"), i * 550))),
   };
-  say("Welcome. Try deploy, oncall or ls.");
+  say("Welcome. Try deploy or ls.");
   $("#terminal form").addEventListener("submit", (e) => {
     e.preventDefault();
     const typed = input.value.trim().toLowerCase();

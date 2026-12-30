@@ -4,7 +4,6 @@ import Base from "@/layouts/Base.astro";
 import ProjectTabs from "@/components/site/ProjectTabs.astro";
 import Lightbox from "@/components/site/Lightbox.astro";
 import ThemeToggle from "@/components/site/ThemeToggle.astro";
-import OnCall from "@/components/site/OnCall.astro";
 import NoteGrid from "@/components/site/NoteGrid.astro";
 import Wall from "@/components/site/Wall.astro";
 import Certificates from "@/components/site/Certificates.astro";
@@ -18,17 +17,18 @@ const apps = [
   { id: "about", name: "About me", color: "var(--blue)", icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
   { id: "projects", name: "Projects", color: "#c25a17", icon: '<path d="M3 6h6l2 3h10v10H3Z"/>' },
   { id: "terminal", name: "Terminal", color: "#4a4060", icon: '<path d="m5 7 5 5-5 5M13 18h6"/>' },
-  { id: "oncall", name: "What broke?", color: "var(--red)", icon: '<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4ZM10 22h4"/>' },
   { id: "notes", name: "Field notes", color: "#a63d72", icon: '<path d="M5 3h14v18H5ZM9 8h6M9 12h6M9 16h3"/>' },
   { id: "certs", name: "Certificates", color: "#8a5a00", icon: '<circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/>' },
   { id: "contact", name: "Contact", color: "#5b3fa8", icon: '<path d="M3 5h18v14H3Zm0 1 9 7 9-7"/>' },
 ];
 const start = ["about", "projects", "terminal"];
+/* the project shown first: its wide diagram fits the window */
+const first = "cloudnative-devops-blueprint";
 /* these are tabs on the second screen, below the windows */
-const below = ["notes", "certs", "oncall", "contact"].map((id) => apps.find((a) => a.id === id)!);
+const below = ["notes", "certs", "contact"].map((id) => apps.find((a) => a.id === id)!);
 ---
 
-<Base title="My desktop | Darshan Atkari" description="Darshan Atkari's portfolio as a desktop: projects with their architecture, a terminal, a puzzle, notes and certificates." path="/desktop/">
+<Base title="My desktop | Darshan Atkari" description="Darshan Atkari's portfolio as a desktop: projects with their architecture, a terminal, notes and certificates." path="/desktop/">
   <main data-desk data-projects={JSON.stringify(PROJECTS.map((p) => p.slug))} data-resume={LINKS.resume}>
     <div class="desk">
     <Wall />
@@ -44,14 +44,14 @@ const below = ["notes", "certs", "oncall", "contact"].map((id) => apps.find((a) 
               <h1>Hi, I'm Darshan.</h1>
               <p>I'm a cloud and DevOps engineer. I build the part of software you only notice when it breaks.</p>
               <p>Look around. Everything here opens.</p>
-              <p class="buttons"><a class="go main" href={LINKS.resume}>Résumé</a><button type="button" class="go" data-open="projects">See my work</button></p>
+              <p class="buttons"><a class="go main" href={LINKS.resume}>Résumé</a><button type="button" class="go" data-open="contact">Say hello</button></p>
             </div>
           </>}
           {app.id === "projects" && <>
-            <ul class="files">{PROJECTS.map((p, i) => <li><button type="button" data-project={p.slug} aria-pressed={i === 0 ? "true" : "false"}>{p.name}</button></li>)}</ul>
+            <ul class="files">{PROJECTS.map((p) => <li><button type="button" data-project={p.slug} aria-pressed={p.slug === first ? "true" : "false"}>{p.name}</button></li>)}</ul>
             <div class="folder">
-              {PROJECTS.map((p, i) => (
-                <article data-file={p.slug} hidden={i > 0}>
+              {PROJECTS.map((p) => (
+                <article data-file={p.slug} hidden={p.slug !== first}>
                   <h2>{p.name}</h2>
                   <p>{p.summary}</p>
                   <ProjectTabs project={p} />
@@ -67,14 +67,16 @@ const below = ["notes", "certs", "oncall", "contact"].map((id) => apps.find((a) 
     <a class="go below" href="#more">Notes and more</a>
     </div>
 
-    <section class="room" id="more" aria-label="Notes, certificates, a puzzle and contact" data-tabs>
+    <section class="room" id="more" aria-label="Notes, certificates and contact" data-tabs>
       <Wall lake />
       <div class="tabs" role="tablist" aria-label="Notes and more">
         {below.map((a, i) => <button type="button" role="tab" id={`${a.id}-tab`} aria-controls={a.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{a.name}</button>)}
       </div>
-      <div role="tabpanel" id="notes" aria-labelledby="notes-tab"><NoteGrid posts={posts} once small /><p class="buttons"><a class="go main" href="/writing/">All notes, by subject</a></p></div>
+      <div role="tabpanel" id="notes" aria-labelledby="notes-tab">
+        <NoteGrid posts={posts} once />
+        <p class="buttons"><button type="button" class="go" data-roll="-1" aria-label="Earlier in the row">←</button><button type="button" class="go" data-roll="1" aria-label="Further in the row">→</button><a class="go main" href="/writing/">All notes, by subject</a></p>
+      </div>
       <div role="tabpanel" id="certs" aria-labelledby="certs-tab" hidden><Certificates /></div>
-      <div role="tabpanel" id="oncall" aria-labelledby="oncall-tab" hidden><OnCall /></div>
       <div role="tabpanel" id="contact" aria-labelledby="contact-tab" hidden>
         <h2 class="big">Say hello</h2>
         <p class="email"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>

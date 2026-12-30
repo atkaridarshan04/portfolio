@@ -7,12 +7,11 @@ interface Props {
   posts: Post[];
   once?: boolean;
   limit?: number;
-  small?: boolean;
 }
-const { posts, once, limit, small } = Astro.props;
+const { posts, once, limit } = Astro.props;
 const shown = (once ? withSeriesOnce(posts) : posts).slice(0, limit);
 ---
 
-<ul class:list={["notes", { small }]}>
+<ul class="notes">
   {shown.map((p) => <li class={`tile ${p.data.shelf}`}><Note post={p} of={once && p.data.series ? seriesParts(posts, p.data.series).length : undefined} /></li>)}
 </ul>
