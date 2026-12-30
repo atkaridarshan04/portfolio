@@ -14,7 +14,6 @@ updated: 2026-11-14         # optional, when the long version landed
 tags: ["GitOps", "ArgoCD", "Kargo", "Kubernetes"]
 repo: https://github.com/atkaridarshan04/cloudnative-devops-blueprint   # optional
 files: ["kargo/stages.yaml", "docs/Kargo.md"]                           # optional, repo-relative
-linkedin: https://www.linkedin.com/feed/update/...                      # optional
 draft: false
 ---
 ```

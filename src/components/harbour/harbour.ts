@@ -31,11 +31,19 @@ document.addEventListener("astro:page-load", () => {
   document.addEventListener("astro:before-swap", () => (page.abort(), scene?.stop()), { once: true });
 
   import("./scene")
-    .then(({ start }) => {
+    .then(({ start, isTall }) => {
       if (page.signal.aborted) return;
-      scene = start(root, tags, show);
+      let tall: boolean;
+      const build = () => {
+        scene?.stop();
+        tall = isTall(root);
+        scene = start(root, tags, show);
+        if (open) scene.visit(open);
+      };
+      build();
       root.classList.add("live");
-      if (open) scene.visit(open);
+      /* a phone that is turned needs the other set of places */
+      addEventListener("resize", () => isTall(root) !== tall && build(), { signal: page.signal });
     })
     .catch((error) => console.warn("The 3D harbour could not start", error));
 });

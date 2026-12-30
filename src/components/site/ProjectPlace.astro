@@ -1,6 +1,7 @@
 ---
 /* One project in its own little place: what it is on one side, its picture,
    large enough to read, on the other. */
+import Picture from "@/components/site/Picture.astro";
 import type { Project } from "@/lib/projects";
 
 interface Props {
@@ -13,14 +14,15 @@ const { project: p } = Astro.props;
   <img class="scene" src={p.scene.src} width={p.scene.width} height={p.scene.height} alt="" loading="lazy" decoding="async" />
   <div>
     <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+    {p.aka && <p class="aka">{p.aka}</p>}
     <p>{p.summary}</p>
-    <p class="tools">{p.tools.join(", ")}</p>
+    <p class="tools">{p.tools.slice(0, 6).join(", ")}</p>
     <p class="buttons">
       <a class="go" href={`/projects/${p.slug}/`} aria-label={`View project: ${p.name}`}>View project</a>
       <a class="go quiet" href={p.url} aria-label={`Code of ${p.name}`}>Code</a>
     </p>
   </div>
   <a class:list={["door", { dark: p.darkPicture, "two-tone": p.pictureDark }]} href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
-    {[p.picture, p.pictureDark].map((img, i) => img && <img class:list={{ "by-day": !i && p.pictureDark, "by-night": i }} src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" />)}
+    {[p.picture, p.pictureDark].map((img, i) => img && <Picture img={img} still={p.still} alt="" class={p.pictureDark && (i ? "by-night" : "by-day")} />)}
   </a>
 </li>
