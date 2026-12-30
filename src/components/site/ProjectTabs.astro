@@ -4,14 +4,13 @@
 import type { ImageMetadata } from "astro";
 import Arch from "@/components/site/Arch.astro";
 import Picture from "@/components/site/Picture.astro";
-import { Image } from "astro:assets";
 import { AWS_BUILDS, type Project } from "@/lib/projects";
 
 interface Props {
   project: Project;
 }
 const { project: p } = Astro.props;
-const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/projects/aws/*.webp", { eager: true });
+const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/projects/aws/*.svg", { eager: true });
 const tabs = [{ id: `${p.slug}-architecture`, name: "Architecture" }, { id: `${p.slug}-flow`, name: p.flow ? "How it works" : "All the builds" }];
 ---
 
@@ -30,14 +29,16 @@ const tabs = [{ id: `${p.slug}-architecture`, name: "Architecture" }, { id: `${p
   <div role="tabpanel" id={tabs[1].id} aria-labelledby={`${tabs[1].id}-tab`} hidden>
     {p.flow ? <Arch arch={p.flow} name={p.name} /> : (
       <ul class="builds">
-        {AWS_BUILDS.map((b) => { const img = images[`/src/assets/projects/aws/${b.file}.webp`].default; return (
+        {AWS_BUILDS.map((b) => (
           <li>
-            <a href={img.src} data-lightbox class="build-map" aria-label={`Enlarge the diagram of ${b.name}`}><Image src={img} alt={`Architecture of ${b.name}`} widths={[640, img.width]} sizes="(min-width: 52rem) 38rem, 100vw" /></a>
+            {["light", "dark"].map((theme) => { const img = images[`/src/assets/projects/aws/${b.file}-${theme}.svg`].default; return (
+              <a href={img.src} data-lightbox class:list={["build-map", theme === "dark" ? "by-night" : "by-day"]} aria-label={`Enlarge the diagram of ${b.name}`}><Picture img={img} alt={`Architecture of ${b.name}`} /></a>
+            ); })}
             <h3>{b.name}</h3>
             <p>{b.text}</p>
             <p class="links"><a href={b.url}>Code</a></p>
           </li>
-        ); })}
+        ))}
       </ul>
     )}
   </div>

@@ -207,7 +207,7 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
   & .go { background: #ffffff; color: var(--ink); } & .go.quiet { background: rgb(0 0 0 / 0.38); color: #ffffff; } & :focus-visible { outline-color: currentColor; }
   &.daylight { background: #f3b34f; color: var(--ink); } &.daylight .go.quiet { background: var(--ink); }
 }
-.door { display: grid; place-items: center; overflow: hidden; align-self: start; padding: 0.8rem; border-radius: 16px; background: #ffffff; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.5); & img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; transition: transform 400ms var(--ease-reveal); } &:hover img { transform: scale(1.025); } &.dark { background: #020a14; } }
+.door { display: grid; place-items: center; overflow: hidden; align-self: start; padding: 0.8rem; border-radius: 16px; background: #ffffff; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.5); & img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; transition: transform 400ms var(--ease-reveal); } &:hover img { transform: scale(1.025); } }
 [data-theme="dark"] .door.two-tone { background: #0f2229; }
 /* same shape for every card: the diagram sets the height, the buttons end level with it, and the drawing has room to be whole */
 @media (min-width: 60rem) { .place { grid-template-columns: 21.5rem minmax(0, 1fr); gap: 2.2rem; padding: 2.2rem 2.2rem 10.5rem; & > div { display: flex; flex-direction: column; } & h3 { font-size: 2.15rem; } & .buttons { margin-top: auto; padding-top: 1rem; } } }
@@ -217,6 +217,7 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 .tabs { display: flex; gap: 0.4rem; margin-bottom: 1.2rem; & button { padding: 0.65rem 1.2rem; border-radius: 99px; background: var(--surface); font-weight: 700; &:hover { color: var(--hot); } &[aria-selected="true"] { background: var(--pill); color: var(--pill-text); } } }
 [role="tabpanel"] { container-type: inline-size; }
 .blueprint > a { display: block; width: fit-content; max-width: 100%; overflow: hidden; border-radius: 18px; background: #ffffff; cursor: zoom-in; & img { display: block; max-width: 100%; height: auto; } }
+.blueprint > a.by-night { background: #0f2229; } .build-map.by-night { background: #0d1117; }
 .blueprint dl { display: grid; gap: 1.3rem 2.4rem; margin-top: 1.8rem; font-size: 1.1rem; & dt { font-size: 1.3rem; font-weight: 800; } & dd { max-width: 34rem; margin-top: 0.3rem; } }
 @container (min-width: 60rem) { .blueprint:not(.upright) dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container (min-width: 44rem) { .upright { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3rem; align-items: center; } }
