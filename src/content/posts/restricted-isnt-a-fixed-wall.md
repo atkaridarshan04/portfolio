@@ -5,6 +5,7 @@ description: "The restricted profile no longer demands non-root from a pod in a 
 date: 2026-10-03
 updated: 2026-11-16
 tags: ["Kubernetes", "Container Security", "DevSecOps", "Platform Engineering", "DevOps"]
+shelf: security
 repo: "https://github.com/atkaridarshan04/cloudnative-devops-blueprint/blob/main/docs/concepts/PodSecurityAdmission.md"
 files:
   - "kubernetes/namespace.yml"

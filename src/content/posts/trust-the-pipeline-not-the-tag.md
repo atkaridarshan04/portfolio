@@ -5,6 +5,7 @@ description: "A CVE scan can't tell you who built an image. Keyless cosign signi
 date: 2026-10-03
 updated: 2026-11-14
 tags: ["Sigstore", "Kyverno", "Supply Chain Security", "Kubernetes", "DevOps"]
+shelf: security
 repo: "https://github.com/atkaridarshan04/cloudnative-devops-blueprint/blob/main/docs/GitHubActions.md"
 files:
   - ".github/workflows/ci.yml"

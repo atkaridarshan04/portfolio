@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { SERIES, SHELVES } from "./lib/shelves";
 
 /* One collection: the field notes. Files land in src/content/posts, either
    written by hand or pulled out of the Obsidian vault by scripts/sync-posts.mjs,
@@ -15,6 +16,10 @@ const posts = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    /* the shelf it stands on in the library, and its place in a series */
+    shelf: z.enum(SHELVES.map((s) => s.id)),
+    series: z.enum(SERIES.map((s) => s.id)).optional(),
+    part: z.number().int().positive().optional(),
     /* the repository or doc the note came out of, and the files it cites */
     repo: z.string().url().optional(),
     files: z.array(z.string()).default([]),

@@ -2,18 +2,12 @@
 import Base from "@/layouts/Base.astro";
 import SiteHeader from "@/components/site/SiteHeader.astro";
 import SiteFooter from "@/components/site/SiteFooter.astro";
-import Bookshelf from "@/components/site/Bookshelf.astro";
+import Library from "@/components/site/Library.astro";
 import LibraryTop from "@/components/site/LibraryTop.astro";
 import { countTags, getPublishedPosts } from "@/lib/posts";
 
 const posts = await getPublishedPosts();
 const tags = countTags(posts);
-/* the filter row shows the tags that split the list: on two or more notes,
-   and not on nearly all of them (a tag on three quarters of the notes is
-   a category, not a filter). The rest sit behind "more". */
-const splits = (t: { count: number }) => t.count >= 2 && t.count / posts.length < 0.75;
-const primary = tags.filter(splits);
-const more = tags.filter((t) => !splits(t));
 ---
 
 <Base
@@ -30,20 +24,12 @@ const more = tags.filter((t) => !splits(t));
       <p>Things that broke or needed deciding, why it happened, and what was done about it. Most come from one of my repositories. There is an <a href="/rss.xml">RSS feed</a>.</p>
     </LibraryTop>
     <div class="hut"><div class="wrap">
-    <div data-filter>
-      <div class="chips" role="group" aria-label="Filter notes by tag">
-        <button type="button" class="chip" data-tag="" aria-pressed="true">All</button>
-        {primary.map((t) => <button type="button" class="chip" data-tag={t.slug} aria-pressed="false">{t.tag} <span>{t.count}</span></button>)}
-        {more.length > 0 && <button type="button" class="chip" data-more aria-expanded="false" aria-controls="filter-more">{more.length} more tags</button>}
-      </div>
-      <div id="filter-more" class="chips mt-2" hidden>
-        {more.map((t) => <button type="button" class="chip" data-tag={t.slug} aria-pressed="false">{t.tag} <span>{t.count}</span></button>)}
-      </div>
-    </div>
-    <p class="filter-status" data-filter-status aria-live="polite">{posts.length} notes</p>
-    <Bookshelf posts={posts} mode="library" />
+    <Library posts={posts} />
+    <details class="tools">
+      <summary>Look up a tool</summary>
+      <div class="chips">{tags.map((t) => <a class="chip" href={`/writing/tags/${t.slug}/`}>{t.tag} <span>{t.count}</span></a>)}</div>
+    </details>
     </div></div>
   </main>
   <SiteFooter />
-  <script src="@/components/site/filter.ts"></script>
 </Base>

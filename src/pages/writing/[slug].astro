@@ -5,7 +5,8 @@ import SiteHeader from "@/components/site/SiteHeader.astro";
 import SiteFooter from "@/components/site/SiteFooter.astro";
 import PostBody from "@/components/site/PostBody.astro";
 import Lightbox from "@/components/site/Lightbox.astro";
-import { formatDate, getPublishedPosts, readingTime, tagSlug, type Post } from "@/lib/posts";
+import { formatDate, getPublishedPosts, readingTime, seriesParts, tagSlug, type Post } from "@/lib/posts";
+import { SERIES } from "@/lib/shelves";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -30,10 +31,16 @@ const path = `/writing/${post.id}/`;
 const fullTitle = deck ? `${title} — ${deck}` : title;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
+/* a part of a series shows the whole set, and its neighbours are the parts around it */
+const series = SERIES.find((s) => s.id === post.data.series);
+const parts = seriesParts(all, post.data.series);
+const at = parts.findIndex((p) => p.id === post.id);
+const [before, after] = series ? [parts[at - 1], parts[at + 1]] : [older, newer];
+
 /* related: the notes that share the most tags, ties broken by recency */
 const mine = new Set(tags.map(tagSlug));
 const related = all
-  .filter((p) => p.id !== post.id)
+  .filter((p) => p.id !== post.id && !parts.includes(p))
   .map((p) => ({ p, shared: p.data.tags.filter((t) => mine.has(tagSlug(t))).length }))
   .filter((r) => r.shared > 0)
   .sort((a, b) => b.shared - a.shared || b.p.data.date.valueOf() - a.p.data.date.valueOf())
@@ -99,6 +106,13 @@ const article = {
         </p>
       </div>
 
+      {series && (
+        <nav class="series" aria-label="Series">
+          <p><b>{series.name}</b>, part {at + 1} of {parts.length}</p>
+          <ol>{parts.map((p) => <li>{p.id === post.id ? <span aria-current="page">{p.data.title}</span> : <a href={`/writing/${p.id}/`}>{p.data.title}</a>}</li>)}</ol>
+        </nav>
+      )}
+
       <div class="mt-9"><PostBody><Content /></PostBody></div>
 
       {repoRoot && files.length > 0 && (
@@ -121,8 +135,8 @@ const article = {
       )}
 
       <nav class="mt-10 flex flex-wrap justify-between gap-x-10 gap-y-4" aria-label="Adjacent notes">
-        {older && <p class="links"><a href={`/writing/${older.id}/`}>Older: {older.data.title}</a></p>}
-        {newer && <p class="links"><a href={`/writing/${newer.id}/`}>Newer: {newer.data.title}</a></p>}
+        {before && <p class="links"><a href={`/writing/${before.id}/`}>{series ? "Previous part" : "Older"}: {before.data.title}</a></p>}
+        {after && <p class="links"><a href={`/writing/${after.id}/`}>{series ? "Next part" : "Newer"}: {after.data.title}</a></p>}
       </nav>
     </article>
   </main>

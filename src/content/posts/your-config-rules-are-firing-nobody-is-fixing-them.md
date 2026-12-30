@@ -5,6 +5,7 @@ description: "A NON_COMPLIANT Config rule is a record, not a fix. How an EventBr
 date: 2026-10-28
 updated: 2026-11-15
 tags: ["AWS", "AWS Config", "EventBridge", "Lambda", "Cloud Security", "DevOps"]
+shelf: production
 repo: "https://github.com/atkaridarshan04/aws-cloud-portfolio/tree/main/infra-drift-detection"
 files: ["infra-drift-detection/terraform/config.tf", "infra-drift-detection/terraform/eventbridge.tf", "infra-drift-detection/terraform/lambda.tf", "infra-drift-detection/terraform/iam.tf", "infra-drift-detection/terraform/lambda/remediator.py", "infra-drift-detection/docs/concepts.md"]
 ---

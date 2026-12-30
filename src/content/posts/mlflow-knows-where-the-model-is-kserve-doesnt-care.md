@@ -5,6 +5,9 @@ description: "KServe wants a literal S3 path, not a registry alias. How the blue
 date: 2026-10-26
 updated: 2026-11-14
 tags: ["MLOps", "MLflow", "KServe", "Kubernetes", "Machine Learning"]
+shelf: mlops
+series: model-to-serving
+part: 2
 repo: "https://github.com/atkaridarshan04/mlops-platform-blueprint"
 files:
   - scripts/resolve_model_artifact_uri.py

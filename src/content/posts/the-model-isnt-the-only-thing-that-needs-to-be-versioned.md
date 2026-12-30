@@ -5,6 +5,9 @@ description: "Why a model file, a fitted encoder and API-side feature code drift
 date: 2026-10-26
 updated: 2026-11-14
 tags: ["MLOps", "Machine Learning", "MLflow", "Python", "Kubernetes"]
+shelf: mlops
+series: model-to-serving
+part: 1
 repo: "https://github.com/atkaridarshan04/mlops-platform-blueprint"
 files:
   - pipelines/train.py

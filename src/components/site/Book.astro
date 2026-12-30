@@ -1,0 +1,32 @@
+---
+/* One note as a book. In a set it carries its number, otherwise the symbol of its topic.
+   With `of`, it stands for the whole series it opens. */
+import { readingTime, type Post } from "@/lib/posts";
+import { SERIES } from "@/lib/shelves";
+
+interface Props {
+  post: Post;
+  color: string;
+  part?: number;
+  of?: number;
+}
+const { post, color, part, of } = Astro.props;
+const series = of && SERIES.find((s) => s.id === post.data.series);
+/* the symbol stamped on a cover, by the note's first tag that has one */
+const stamps: [tags: string[], path: string][] = [
+  [["MLOps"], "M6 6l12 5M6 6l5 12M18 11l-7 7M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM11 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"],
+  [["Container Security", "DevSecOps", "Sigstore", "Vault", "Postgres"], "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6ZM8.5 12l2.5 2.5 4.5-5"],
+  [["GitOps", "GitHub Actions"], "M6 8.5v7M8.5 6H14a4 4 0 0 1 4 4v5.5M6 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM6 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM18 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"],
+  [["AWS"], "M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18Z"],
+  [["Kubernetes"], "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM12 1.5v8M12 14.5v8M1.5 12h8M14.5 12h8M4.6 4.6l5.6 5.6M13.8 13.8l5.6 5.6M19.4 4.6l-5.6 5.6M10.2 13.8l-5.6 5.6"],
+];
+const stamp = part ? undefined : stamps.find(([tags]) => tags.some((t) => post.data.tags.includes(t)))?.[1];
+---
+
+<a class:list={["book", color, { many: series }]} href={`/writing/${post.id}/`}>
+  <h3>{part && <span class="sr-only">Part {part}: </span>}{series ? series.name : post.data.title}</h3>
+  {series ? <p>Starts with “{post.data.title}”</p> : post.data.deck && <p>{post.data.deck}</p>}
+  <span>{series ? `Series, ${of} parts` : `${readingTime(post.body)} min`}</span>
+  {stamp && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={stamp} /></svg>}
+  {part && <b class="part" aria-hidden="true">{part}</b>}
+</a>

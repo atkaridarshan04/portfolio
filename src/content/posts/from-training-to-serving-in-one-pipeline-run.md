@@ -5,6 +5,9 @@ description: "Four sequential Argo steps take a training run to a Git commit tha
 date: 2026-10-26
 updated: 2026-11-16
 tags: ["MLOps", "Argo Workflows", "Kubernetes", "MLflow", "GitOps"]
+shelf: mlops
+series: model-to-serving
+part: 3
 repo: "https://github.com/atkaridarshan04/mlops-platform-blueprint"
 files:
   - argo/template.yml

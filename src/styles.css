@@ -226,13 +226,37 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 }
 @media (min-width: 56rem) { .open-book { grid-template-columns: 1fr 1fr; & > :first-child { background: linear-gradient(270deg, rgb(18 52 59 / 0.2), transparent 3.5rem); } & > :last-child { background: linear-gradient(90deg, rgb(18 52 59 / 0.2), transparent 3.5rem); } } }
 
+/* the library: one shelf per subject, under its painted sign */
+.topic { padding-top: clamp(3.4rem, 6vw, 5rem); scroll-margin-top: 3rem; & .shelf { margin-top: 1.8rem; } }
+.sign { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.4rem; & h2 { padding: 0.55rem 1.6rem 0.65rem; border-radius: 8px; background: radial-gradient(circle, rgb(0 0 0 / 0.35) 2.5px, transparent 3px) 0.55rem 50% / 0.5rem 0.5rem no-repeat, radial-gradient(circle, rgb(0 0 0 / 0.35) 2.5px, transparent 3px) calc(100% - 0.55rem) 50% / 0.5rem 0.5rem no-repeat, var(--box); box-shadow: 0 4px 0 color-mix(in srgb, var(--box), #000000 30%), 0 9px 14px -6px rgb(8 28 34 / 0.5); color: #ffffff; font-size: clamp(1.35rem, 2.4vw, 1.8rem); &.yellow { color: var(--ink); } } & p { flex: 1 1 20rem; font-size: 1.15rem; line-height: 1.35; } }
+.topic .shelf li:nth-child(even) > .book { aspect-ratio: 5 / 5.6; --box: color-mix(in srgb, var(--shade), #000000 14%); }
+.topic .book { --shade: var(--red); &.blue { --shade: var(--blue); } &.green { --shade: var(--green); } &.yellow { --shade: var(--yellow); } &.ink { --shade: #2b5560; --box: var(--shade); } }
+/* a series: more covers behind the first */
+.book.many { overflow: visible; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 4px -4px 0 -1px #fffaf0, 5px -5px 0 0 color-mix(in srgb, var(--box), #000000 25%), 9px -9px 0 -1px #fffaf0, 10px -10px 0 0 color-mix(in srgb, var(--box), #000000 40%); & > svg { bottom: 0.3rem; width: 38%; } }
+.book .part { position: absolute; right: 0.7rem; bottom: 0.2rem; font-size: 4.6rem; line-height: 1; opacity: 0.45; }
+/* five on a shelf are narrower, so they stand taller */
+@media (min-width: 72rem) { .shelf.full .book { aspect-ratio: 5 / 7.6; padding-left: 1.6rem; & h3 { font-size: 1.32rem; } } .topic .shelf.full li:nth-child(even) > .book { aspect-ratio: 5 / 7; } }
+.keepsake { justify-content: center; & svg { width: 46%; } }
+@media (max-width: 55.99rem) { .shelf .keepsake { display: none; } }
+/* a series in its case */
+.shelf .set { grid-column: span min(2, var(--parts)); }
+.case { width: 100%; padding: 0 0.6rem; border-radius: 10px 10px 0 0; background: color-mix(in srgb, var(--box), #000000 38%); color: #ffffff; box-shadow: 7px 5px 14px -5px rgb(8 28 34 / 0.5); & > p { padding: 0.55rem 0.5rem 0.6rem; font-weight: 700; } & > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; } }
+.open-book.blue { border-color: var(--blue); & h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.05; } &:hover { transform: none; } }
+.parts { counter-reset: part; display: flex; flex-direction: column; justify-content: center; padding: clamp(0.8rem, 2vw, 1.8rem) clamp(1.1rem, 3vw, 2.4rem); & li { display: block; padding: 0; border: 0; counter-increment: part; &::after { display: none; } } & li + li { border-top: 2px solid #eadfca; } & a { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: baseline; gap: 0.6rem; padding: 0.7rem 0.3rem; font-size: 1.15rem; font-weight: 700; line-height: 1.2; &::before { content: counter(part); color: var(--blue); font-size: 1.6rem; font-weight: 800; } &:hover { color: #c23420; } } & small { font-size: 0.95rem; } }
+.tools { margin-top: clamp(3.4rem, 6vw, 5rem); & summary { width: fit-content; cursor: pointer; font-size: 1.25rem; font-weight: 700; } & .chips { margin-top: 1rem; } }
+@media (min-width: 56rem) { .shelf .set { grid-column: span var(--parts); } .case > div { grid-template-columns: repeat(var(--parts), minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .topic .shelf { grid-template-columns: repeat(var(--books), minmax(0, 1fr)); } }
+
+/* inside a note: the set it belongs to */
+.series { margin-top: 1.8rem; padding: 1.1rem 1.4rem; border-radius: 14px; background: var(--surface); & ol { display: grid; gap: 0.35rem; margin-top: 0.6rem; padding-left: 1.4rem; list-style: decimal; } & a { text-decoration: underline; text-underline-offset: 3px; &:hover { color: var(--primary); } } & [aria-current] { font-weight: 700; } }
+
 /* ── The notes island ─────────────────────────────────────────── */
 .island-top { --sun: #fff0c9; --far: #48b2bf; --hull: #12343b; position: relative; isolation: isolate; min-height: clamp(21rem, 29vw, 27rem); padding-block: clamp(2rem, 4vw, 3.6rem) 9rem; background: linear-gradient(var(--wall) 0 0) bottom / 100% 1rem no-repeat, var(--sky); & > svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: calc(100% + 1px); } & p { max-width: 33rem; margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; } & a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
 [data-theme="dark"] .island-top { --sun: #f4eed3; --far: #14414e; --hull: #061419; }
 .island-top + .hut { padding-top: 1.5rem; }
 .boat { animation: drift 14s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translateX(90px); } }
-@media (max-width: 44rem) { .island-top { min-height: 34rem; & .stars { display: none; } } [data-filter] > .chips:first-child { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.1rem; padding: 0.3rem 1.1rem; & > * { flex: none; } } }
+@media (max-width: 44rem) { .island-top { min-height: 34rem; & .stars { display: none; } } .hut nav.chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.1rem; padding: 0.3rem 1.1rem; & > * { flex: none; } } }
 
 @media (min-width: 56rem) { .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .book { aspect-ratio: 3 / 4; padding: 0.9rem 0.7rem 0.8rem 1.35rem; & p { display: none; } } }
@@ -303,7 +327,7 @@ html:has(.room) { scroll-padding-top: 0; }
   & .go:not(.main) { background: #ffffff; color: var(--ink); } & .oncall { color: var(--foreground); } & :focus-visible { outline-color: #ffffff; } & .shelf { margin-top: 0; }
 }
 .below { position: absolute; z-index: 8999; right: 1.4rem; bottom: 1.5rem; }
-.every .book { & h3 { font-size: 1.12rem; } & p { display: none; } }
+.every .book { & h3 { font-size: 1.12rem; } & p { display: none; } &.many > svg { display: none; } }
 @media (min-width: 70rem) { .shelf.every { grid-template-columns: repeat(7, minmax(0, 1fr)); & li { padding-inline: 0.35rem; } & .book { aspect-ratio: 3 / 4; padding: 1rem 0.8rem 0.9rem 1.4rem; } } }
 /* a short laptop screen: the terminal must not cover the résumé button */
 @media (max-height: 800px) { #terminal.win { height: 185px; } }
@@ -494,6 +518,8 @@ html:has(.room) { scroll-padding-top: 0; }
 .post-body .figure { margin: 1.75em 0 0; }
 .post-body .figure-zoom { display: block; cursor: zoom-in; }
 .post-body .figure-zoom img { transition: filter 300ms var(--ease-reveal); }
+/* a tall picture is read whole, not scrolled past */
+.post-body .figure.tall { max-width: 34rem; margin-inline: auto; }
 .post-body .figure-zoom:hover img { filter: brightness(1.06); }
 
 /* callouts: a panel with a lit edge; the kind sets the colour */

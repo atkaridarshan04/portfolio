@@ -5,6 +5,7 @@ description: "Replacing a shared Postgres password with per-engineer, short-live
 date: 2026-09-30
 updated: 2026-11-14
 tags: ["Vault", "Secrets Management", "DevSecOps", "Security", "DevOps"]
+shelf: security
 linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7510918100138221568/"
 ---
 

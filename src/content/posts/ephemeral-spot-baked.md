@@ -5,6 +5,7 @@ description: "How I run one-job-per-instance GitHub Actions runners on EC2 Spot 
 date: 2026-10-26
 updated: 2026-11-14
 tags: ["GitHub Actions", "AWS", "Terraform", "CI/CD", "DevOps"]
+shelf: delivery
 repo: "https://github.com/atkaridarshan04/aws-github-runners"
 files:
   - terraform/main.tf

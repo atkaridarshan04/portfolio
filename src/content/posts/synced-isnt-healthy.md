@@ -5,6 +5,7 @@ description: "Why ArgoCD's Synced is not a promotion gate, and how a Kargo Wareh
 date: 2026-10-03
 updated: 2026-11-14
 tags: ["GitOps", "ArgoCD", "Kargo", "Kubernetes", "DevOps"]
+shelf: delivery
 repo: "https://github.com/atkaridarshan04/cloudnative-devops-blueprint/blob/main/docs/Kargo.md"
 files: ["kargo/warehouse.yml", "kargo/stage-dev.yml", "kargo/stage-staging.yml", "kargo/stage-prod.yml", "kargo/project-config.yml", "kargo/promotion-task.yml", "argocd/application-dev.yml", "docs/Kargo.md"]
 ---
