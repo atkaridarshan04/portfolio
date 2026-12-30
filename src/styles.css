@@ -181,15 +181,19 @@ main:has(.contact) + .site-footer { background: var(--deep); color: #cfe3e6; & a
 .door { display: grid; place-items: center; overflow: hidden; padding: 1rem; border-radius: 16px; background: #ffffff; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.5); & img { width: 100%; height: auto; max-height: 25rem; object-fit: contain; transition: transform 400ms var(--ease-reveal); } &:hover img { transform: scale(1.025); } &.dark { padding: 0; background: #020a14; } }
 @media (min-width: 60rem) { .place { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.6rem; align-items: center; padding-bottom: clamp(8rem, 12vw, 10.5rem); } }
 .pictured { display: flex; align-items: center; gap: 0.9rem; & img { flex: none; width: 5.6rem; height: 3.6rem; border-radius: 6px; background: #ffffff; object-fit: cover; } }
-.also { margin-top: 1.6rem; max-width: 46rem; }
 
 /* the diagrams are drawn on white, so their frame is white in both modes */
 .tabs { display: flex; gap: 0.4rem; margin-bottom: 1.2rem; & button { padding: 0.65rem 1.2rem; border-radius: 99px; background: var(--surface); font-weight: 700; &:hover { color: var(--hot); } &[aria-selected="true"] { background: var(--pill); color: var(--pill-text); } } }
 [role="tabpanel"] { container-type: inline-size; }
 .blueprint > a { display: block; width: fit-content; max-width: 100%; overflow: hidden; border-radius: 18px; background: #ffffff; cursor: zoom-in; & img { display: block; max-width: 100%; height: auto; } }
-.blueprint > div { display: grid; gap: 0.7rem; max-width: 46rem; margin-top: 1.4rem; font-size: 1.15rem; }
+.blueprint dl { display: grid; gap: 1.3rem 2.4rem; margin-top: 1.8rem; font-size: 1.1rem; & dt { font-size: 1.3rem; font-weight: 800; } & dd { max-width: 34rem; margin-top: 0.3rem; } }
+@container (min-width: 60rem) { .blueprint:not(.upright) dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container (min-width: 44rem) { .upright { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3rem; align-items: center; } }
-.shots .build-map img { object-fit: cover; }
+.shots .build-map img { aspect-ratio: 2; object-fit: cover; object-position: left top; } .shots .build-map.wide { background: #0d1117; & img { object-fit: contain; object-position: center; } }
+.watch { display: grid; gap: 1.4rem 2.6rem; align-items: center; & h2 { font-size: 2.2rem; } & p { margin-top: 0.6rem; max-width: 30rem; } }
+@media (min-width: 60rem) { .watch { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); } }
+.video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 0; border-radius: 22px; background: #0d1117; & img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease-reveal); } &:hover img { transform: scale(1.02); }
+  & svg { position: absolute; inset: 0; width: clamp(4rem, 9vw, 6.5rem); margin: auto; filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.45)); transition: transform var(--dur-state) var(--ease-state); } &:hover svg { transform: scale(1.08); } & circle { fill: #ffffff; } & path { fill: #c8402a; } }
 .project { padding-top: clamp(2rem, 5vw, 4rem); & h1 { font-size: clamp(2.7rem, 7vw, 5.6rem); } & section { margin-top: clamp(3rem, 6vw, 5rem); } & section > h2 { margin-bottom: 1.3rem; font-size: clamp(1.8rem, 3.4vw, 2.6rem); } }
 .project-top { display: grid; gap: 1.5rem 4rem; align-items: end; }
 @media (min-width: 60rem) { .project-top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }

@@ -18,10 +18,11 @@ const GH = "https://github.com/atkaridarshan04";
    `text` is what it does, shown when the box is picked. */
 export type Box = { id: string; at: [col: number, row: number]; name: string; sub: string; color: "red" | "blue" | "green" | "yellow" | "ink"; text: string };
 export type Arch = { boxes: Box[]; links: [from: string, to: string][] };
-/* `picture` is the diagram from the repository, `about` says what it shows; `flow` is the clickable version.
+/* `picture` is the diagram from the repository, `about` says what it shows; `flow` is the clickable version,
+   `shots` are screenshots from the repository, by path in src/assets/projects.
    `cover` stands in for a picture that is too tall for the home page. `scene` is the drawing behind the project there;
    `daylight` marks a sky bright enough to need dark text. */
-export type Project = { slug: string; name: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; cover?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: string[]; flow?: Arch };
+export type Project = { slug: string; name: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; cover?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: Record<"What it is" | "How it runs" | "What to notice", string>; flow?: Arch; shots?: { file: string; name: string }[] };
 
 /* The main projects only. A tool is listed only where the repository uses it. The flows follow the
    architecture section of each repository. */
@@ -37,7 +38,17 @@ export const PROJECTS: Project[] = [
     cover: world,
     darkPicture: true,
     scene: city,
-    about: ["Two lines run through the same steps. Every merge to main is built, scanned and signed, and lands in dev by itself.", "A version tag is a release. It goes to staging first, waits for a pull request to be merged, and then prod gets exactly what staging ran. The cluster refuses service images that CI did not sign."],
+    shots: [
+      { file: "org/backstage.webp", name: "Backstage: every service in one place" },
+      { file: "org/kargo.jpg", name: "Kargo: versions move from dev to prod" },
+      { file: "org/argocd.webp", name: "Argo CD: the cluster stays equal to Git" },
+      { file: "org/grafana.webp", name: "Grafana: traffic, load and logs" },
+    ],
+    about: {
+      "What it is": "The shared platform of a small company, built in the open. One team runs it, another ships a demo bookstore on it, and a new service starts from a form instead of tickets.",
+      "How it runs": "Every merge is built, scanned and signed, and lands in dev by itself. A version tag goes to staging, waits for a pull request to be merged, and then prod gets exactly what staging ran.",
+      "What to notice": "All services share one pipeline and one chart. So a single rule in the cluster can refuse any platform image that pipeline did not sign.",
+    },
     flow: {
       boxes: [
         { id: "backstage", at: [0, 0], name: "Backstage", sub: "Developer portal", color: "yellow", text: "Where a team starts: create a service from a form, and see its runs, pods and owner." },
@@ -63,7 +74,19 @@ export const PROJECTS: Project[] = [
     tools: ["Kubernetes", "ArgoCD", "Kargo", "Helm", "Argo Rollouts", "Prometheus", "Grafana", "Istio", "Kyverno", "Kustomize", "Terraform", "Jenkins", "Vault"],
     picture: cloudnative,
     scene: ship,
-    about: ["A push to GitHub starts a Jenkins job. It checks the dependencies with OWASP, the code with SonarQube and the files with Trivy, then builds the Docker image and pushes it.", "A second Jenkins job writes the new image version to Git. Argo CD sees the change and deploys it to Kubernetes. Prometheus and Grafana watch the result, and an email goes out."],
+    shots: [
+      { file: "cloudnative/argocd.webp", name: "Argo CD: dev, staging and prod, all healthy" },
+      { file: "cloudnative/kargo.webp", name: "Kargo: prod waits for an approval" },
+      { file: "cloudnative/rollouts.webp", name: "Argo Rollouts: a canary with 20% of the traffic" },
+      { file: "cloudnative/kiali.webp", name: "Kiali: how requests move between services" },
+      { file: "cloudnative/grafana.webp", name: "Grafana: network traffic of every pod" },
+      { file: "cloudnative/kyverno.webp", name: "Kyverno: an unsigned image is refused" },
+    ],
+    about: {
+      "What it is": "A bookstore app with a complete delivery setup around it. The repository has a beginner version, this full one, and one that runs on AWS EKS.",
+      "How it runs": "Jenkins checks the code, builds the image and writes its new version to Git. Argo CD sees the change and deploys it, while Prometheus and Grafana watch the result.",
+      "What to notice": "The diagram is the core. The next tab shows what comes on top: step-by-step promotion with Kargo, canary releases, secrets in Vault, and rules on what may enter the cluster.",
+    },
     flow: {
       boxes: [
         { id: "registry", at: [0, 1], name: "Image registry", sub: "New version", color: "ink", text: "A git push ends in a new image. Everything after this point starts from that image." },
@@ -88,7 +111,17 @@ export const PROJECTS: Project[] = [
     tools: ["Kubernetes", "MLflow", "DVC", "KServe", "Argo Workflows", "FastAPI"],
     picture: mlops,
     scene: observatory,
-    about: ["DVC keeps every version of the data in S3. A Kubernetes job trains the model, and MLflow records each run.", "The model's version goes to the registry and its files go to S3. From there it is used for batch predictions, or served live by KServe."],
+    shots: [
+      { file: "mlops/run.webp", name: "MLflow: one training run and its scores" },
+      { file: "mlops/registry.webp", name: "MLflow registry: version 1 is in production" },
+      { file: "mlops/artifacts.webp", name: "S3: the packaged model with its code" },
+      { file: "mlops/workflow.webp", name: "Argo Workflows: from training to Git in four steps" },
+    ],
+    about: {
+      "What it is": "A model that predicts house prices, taken from a first experiment to a running service. The interesting part is not the model but everything around it.",
+      "How it runs": "DVC keeps every version of the data in S3. A Kubernetes job trains the model, MLflow records the run, and KServe serves the model live. Batch predictions use the same one.",
+      "What to notice": "The model is packed together with its own data preparation, so training and serving cannot drift apart. And serving reads from S3, so it keeps running when MLflow is down.",
+    },
     flow: {
       boxes: [
         { id: "dvc", at: [0, 1], name: "DVC and S3", sub: "Versioned data", color: "yellow", text: "Every version of the dataset is kept in S3, so a training run can be repeated." },
@@ -111,7 +144,11 @@ export const PROJECTS: Project[] = [
     picture: aws,
     darkPicture: true,
     scene: clouds,
-    about: ["One repository, grouped by what each build teaches: networking, compute, containers, serverless, data and AI.", "Security, monitoring and automated delivery run through all of it. Each build has its own diagram in the next tab."],
+    about: {
+      "What it is": "Seventeen builds on AWS, from a small URL shortener to live data streams and AI. Eleven are in this repository, and six larger ones have their own.",
+      "How it runs": "Each build stands alone, with its architecture diagram, Terraform code and steps to deploy it. They are grouped by subject and go from simple to advanced.",
+      "What to notice": "They show different answers to real needs: keeping an app up when a server fails, separating customers' data, or undoing a risky setting without waiting for a person.",
+    },
   },
   {
     slug: "devsecops-github-actions",
@@ -123,7 +160,11 @@ export const PROJECTS: Project[] = [
     picture: devsecops,
     scene: castle,
     daylight: true,
-    about: ["Every change passes the same gates in order: a search for leaked secrets, a scan of dependencies, unit tests, and a code quality gate.", "Only then is the image built, scanned once more and pushed to GitHub's registry. The new version is written to Git, and Argo CD deploys it to Kubernetes."],
+    about: {
+      "What it is": "A security-first pipeline around a small React game. The app is simple, so the pipeline is what you look at.",
+      "How it runs": "Each change is searched for leaked secrets and weak dependencies, tested, and checked for quality. Only then is the image built, scanned once more and pushed. Argo CD deploys it from Git.",
+      "What to notice": "The checks are gates, not reports: when one fails, nothing after it runs. The cheap ones come first, so a problem shows up early.",
+    },
     flow: {
       boxes: [
         { id: "push", at: [0, 1], name: "Commit", sub: "Starts the run", color: "ink", text: "Every push to main starts the pipeline." },
@@ -155,13 +196,3 @@ export const AWS_BUILDS = [
   { file: "static-hosting", name: "Secure static hosting", url: `${AWS}/secure-static-hosting`, text: "A private S3 bucket served through CloudFront, with a firewall in front." },
   { file: "url-shortener", name: "Serverless URL shortener", url: `${AWS}/serverless-url-shortener`, text: "API Gateway, Lambda and DynamoDB. The small one to start with." },
 ];
-
-export const ORG_SHOTS = [
-  { file: "backstage", name: "Backstage: every service in one place" },
-  { file: "kargo", name: "Kargo: versions move from dev to prod" },
-  { file: "argocd", name: "Argo CD: the cluster stays equal to Git" },
-  { file: "grafana", name: "Grafana: traffic, load and logs" },
-];
-
-/* tools no project above shows */
-export const ALSO = ["Packer", "Pulumi", "Ansible", "Docker", "OPA", "Jaeger", "Python", "Bash", "Java", "C++", "Linux"];
