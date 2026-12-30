@@ -2,7 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import SiteFooter from "@/components/site/SiteFooter.astro";
 import Harbour from "@/components/harbour/Harbour.astro";
-import Bookshelf from "@/components/site/Bookshelf.astro";
+import NoteGrid from "@/components/site/NoteGrid.astro";
 import ProjectPlace from "@/components/site/ProjectPlace.astro";
 import Certificates from "@/components/site/Certificates.astro";
 import { EMAIL, LINKS } from "@/lib/me";
@@ -43,8 +43,9 @@ const person = {
     <div class="hut">
     <section id="notes" class="wrap">
       <h2 class="big">Field notes</h2>
-      <p class="lead">Things that broke, and what really happened. Take one off the shelf.</p>
-      <Bookshelf posts={posts} />
+      <p class="lead">What I built, what broke, and what I learned.</p>
+      <NoteGrid posts={posts} once limit={8} />
+      <p class="buttons"><a class="go main" href="/writing/">All {posts.length} notes</a></p>
     </section>
 
     <section id="certificates" class="wrap">

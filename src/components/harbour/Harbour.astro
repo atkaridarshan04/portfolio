@@ -5,7 +5,8 @@ import { Image } from "astro:assets";
 import SiteHeader from "@/components/site/SiteHeader.astro";
 import { AREAS, CERTS, LINKS } from "@/lib/me";
 import { PROJECTS } from "@/lib/projects";
-import type { Post } from "@/lib/posts";
+import { seriesParts, withSeriesOnce, type Post } from "@/lib/posts";
+import { SERIES } from "@/lib/shelves";
 import portrait from "@/assets/profile.jpg";
 
 interface Props {
@@ -50,8 +51,12 @@ const isles = [{ id: "about", name: "About me" }, ...AREAS, { id: "notes", name:
           </>}
           {i.id === "notes" && <>
             <h2 tabindex="-1">Field notes</h2>
-            <p>Things that broke, and what really happened.</p>
-            {posts.slice(0, 4).map((p) => <a class="entry" href={`/writing/${p.id}/`}>{p.data.title}{p.data.deck && <small>{p.data.deck}</small>}</a>)}
+            <p>What I built, what broke, and what I learned.</p>
+            {withSeriesOnce(posts).slice(0, 4).map((p) => {
+              const series = SERIES.find((s) => s.id === p.data.series);
+              const more = series ? `Series, ${seriesParts(posts, series.id).length} parts` : p.data.deck;
+              return <a class="entry" href={`/writing/${p.id}/`}>{series ? series.name : p.data.title}{more && <small>{more}</small>}</a>;
+            })}
             <p class="buttons"><a class="go main" href="/writing/">All {posts.length} notes</a></p>
           </>}
           {i.id === "certs" && <>

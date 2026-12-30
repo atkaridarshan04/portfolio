@@ -5,6 +5,11 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://atkaridarshan.online",
   integrations: [sitemap()],
+  /* notes that were removed but are still linked from elsewhere */
+  redirects: {
+    "/writing/restricted-isnt-a-fixed-wall/": "/writing/",
+    "/writing/your-config-rules-are-firing-nobody-is-fixing-them/": "/writing/",
+  },
   markdown: {
     shikiConfig: {
       theme: "github-dark",

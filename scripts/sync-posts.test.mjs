@@ -21,6 +21,8 @@ test("sync keeps private notes out and code intact", (t) => {
   note("Hidden", "Not ready.", "Draft: True\n");
   note("Opted Out", "Private.", "Publish: False\n");
   note("Secret", "Fine body.", "Description: about AcmeCorp\n");
+  fs.mkdirSync(path.join(notes, "Platform Engineering Series"));
+  note("Platform Engineering Series/Part 2 - Keep Docs Close", "Docs.");
   fs.writeFileSync(path.join(notes, "pic.png"), "png");
 
   execFileSync(process.execPath, [path.join(tmp, "scripts/sync-posts.mjs"), "--vault", path.join(tmp, "vault")], {
@@ -29,12 +31,13 @@ test("sync keeps private notes out and code intact", (t) => {
   });
 
   const out = path.join(tmp, "src/content/posts");
-  assert.deepEqual(fs.readdirSync(out).sort(), ["hidden.md", "main", "main.md", "other.md"]);
+  assert.deepEqual(fs.readdirSync(out).sort(), ["hidden.md", "keep-docs-close.md", "main", "main.md", "other.md"]);
   assert.match(fs.readFileSync(path.join(out, "hidden.md"), "utf8"), /^draft: true$/m);
   const main = fs.readFileSync(path.join(out, "main.md"), "utf8");
   assert.ok(main.includes(code), main);
   assert.ok(main.includes("see [Other](/writing/other/), Hidden and Secret. Run `[[ -f x ]]`."), main);
   assert.ok(main.includes("![pic](./main/pic.png)"), main);
-  assert.match(main, /^tags: \["DevOps"\]$/m);
+  assert.match(main, /^tags: \["DevOps"\]\nshelf: "production"$/m);
+  assert.match(fs.readFileSync(path.join(out, "keep-docs-close.md"), "utf8"), /^title: "Keep Docs Close"\n[\s\S]*^shelf: "platform"\nseries: "platform-engineering"\npart: 2$/m);
   assert.ok(fs.existsSync(path.join(out, "main/pic.png")));
 });

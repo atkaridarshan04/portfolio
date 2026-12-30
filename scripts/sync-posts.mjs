@@ -7,6 +7,8 @@
  *   - its frontmatter says `Publish: true`, wherever it lives.
  * `Publish: false` opts a note out, `Slug:` overrides the URL, `Description:`
  * overrides the generated summary, `Repo:` names the source repository.
+ * `Shelf:` picks the shelf in src/lib/shelves.ts, otherwise the folder does.
+ * "Part 2 - Title" in a folder "<Name> Series" is part 2 of that series.
  *
  * For each candidate it rewrites Obsidian syntax into plain Markdown: image
  * embeds are copied under src/content/posts/<slug>/, wikilinks become text or a
@@ -43,6 +45,9 @@ const TAG_NAMES = {
   eventbridge: "EventBridge",
   cloudwatch: "CloudWatch",
 };
+
+/* the shelf of a note without `Shelf:`, by its folder under SOURCE_DIR */
+const FOLDER_SHELVES = { "CI-CD & GitOps": "delivery", MLOps: "mlops", "Platform Engineering Series": "platform" };
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -140,13 +145,17 @@ const byNoteName = new Map();
 let skipped = 0;
 for (const c of candidates) {
   c.name = path.basename(c.file, ".md");
-  Object.assign(c, splitName(c.name));
+  const folder = path.basename(path.dirname(c.file));
+  const part = / Series$/.test(folder) && c.name.match(/^Part (\d+)\s+[-—–]\s+(.*)$/);
+  if (part) Object.assign(c, { series: slugify(folder.replace(/ Series$/, "")), part: Number(part[1]) });
+  c.shelf = c.data.Shelf || FOLDER_SHELVES[folder] || "production";
+  Object.assign(c, splitName(part ? part[2] : c.name));
   if (typeof c.data.Title === "string" && c.data.Title) c.title = c.data.Title;
   c.slug = typeof c.data.Slug === "string" && c.data.Slug ? slugify(c.data.Slug) : slugify(c.title);
   c.body = c.body.replace(/\r\n/g, "\n").replace(/%%[\s\S]*?%%/g, "");
   /* everything that ends up in the post, its frontmatter included */
-  const { Title, Slug, Description, Repo, LinkedInUrl, Tags } = c.data;
-  if (INTERNAL.test(JSON.stringify([c.rel, Title, Slug, Description, Repo, LinkedInUrl, Tags])) || INTERNAL.test(c.body)) {
+  const { Title, Slug, Description, Repo, Tags } = c.data;
+  if (INTERNAL.test(JSON.stringify([c.rel, Title, Slug, Description, Repo, Tags])) || INTERNAL.test(c.body)) {
     console.warn(`! ${c.rel}: mentions an internal name; skipped`);
     skipped += 1;
     continue;
@@ -235,8 +244,10 @@ function convert(c) {
       date: toDate(c.data.Created, c.file),
       updated: toDate(c.data.Updated),
       tags: [...tags.values()],
+      shelf: c.shelf,
+      series: c.series,
+      part: c.part,
       repo,
-      linkedin: (typeof c.data.LinkedInUrl === "string" && c.data.LinkedInUrl) || undefined,
       draft: draft || undefined,
       source: c.rel.split(path.sep).join("/"),
     },

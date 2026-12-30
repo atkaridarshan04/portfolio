@@ -37,3 +37,19 @@ export function countTags(posts: Post[]): TagCount[] {
   }
   return [...counts.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
+
+/* A series counts as one: only its first part stays, at the place of its newest part. */
+export function withSeriesOnce(posts: Post[]): Post[] {
+  const seen = new Set<string>();
+  return posts.flatMap((p) => {
+    if (!p.data.series) return [p];
+    if (seen.has(p.data.series)) return [];
+    seen.add(p.data.series);
+    return seriesParts(posts, p.data.series).slice(0, 1);
+  });
+}
+
+/* The parts of a series, in reading order. */
+export function seriesParts(posts: Post[], series: Post["data"]["series"]): Post[] {
+  return posts.filter((p) => series && p.data.series === series).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0));
+}

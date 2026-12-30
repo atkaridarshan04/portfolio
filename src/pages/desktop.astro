@@ -5,7 +5,7 @@ import ProjectTabs from "@/components/site/ProjectTabs.astro";
 import Lightbox from "@/components/site/Lightbox.astro";
 import ThemeToggle from "@/components/site/ThemeToggle.astro";
 import OnCall from "@/components/site/OnCall.astro";
-import Bookshelf from "@/components/site/Bookshelf.astro";
+import NoteGrid from "@/components/site/NoteGrid.astro";
 import Wall from "@/components/site/Wall.astro";
 import Certificates from "@/components/site/Certificates.astro";
 import { EMAIL, LINKS } from "@/lib/me";
@@ -72,7 +72,7 @@ const below = ["notes", "certs", "oncall", "contact"].map((id) => apps.find((a) 
       <div class="tabs" role="tablist" aria-label="Notes and more">
         {below.map((a, i) => <button type="button" role="tab" id={`${a.id}-tab`} aria-controls={a.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{a.name}</button>)}
       </div>
-      <div role="tabpanel" id="notes" aria-labelledby="notes-tab"><Bookshelf posts={posts} mode="every" /></div>
+      <div role="tabpanel" id="notes" aria-labelledby="notes-tab"><NoteGrid posts={posts} once small /><p class="buttons"><a class="go main" href="/writing/">All notes, by subject</a></p></div>
       <div role="tabpanel" id="certs" aria-labelledby="certs-tab" hidden><Certificates /></div>
       <div role="tabpanel" id="oncall" aria-labelledby="oncall-tab" hidden><OnCall /></div>
       <div role="tabpanel" id="contact" aria-labelledby="contact-tab" hidden>

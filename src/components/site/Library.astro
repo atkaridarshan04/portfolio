@@ -1,0 +1,37 @@
+---
+/* Every note under the sign of its subject. A series stands in its own frame, in reading order. */
+import Note from "./Note.astro";
+import { seriesParts, type Post } from "@/lib/posts";
+import { SERIES, SHELVES } from "@/lib/shelves";
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const start = SERIES[0].id;
+const shelves = SHELVES.map((shelf) => {
+  const mine = posts.filter((p) => p.data.shelf === shelf.id);
+  const sets = SERIES.map((s) => ({ ...s, parts: seriesParts(mine, s.id) })).filter((s) => s.parts.length > 0);
+  return { ...shelf, count: mine.length, sets, singles: mine.filter((p) => !p.data.series) };
+}).filter((s) => s.count > 0);
+const size = (shelf: string, n: number) => (shelf === "platform" ? `Deployment, ${n}/${n} pods` : shelf === "mlops" ? `${n} stages` : `${n} parts`);
+---
+
+<nav class="chips" aria-label="Shelves">
+  {shelves.map((s) => <a class="chip" href={`#${s.id}`}>{s.name} <span>{s.count}</span></a>)}
+</nav>
+{shelves.map((shelf) => (
+  <section id={shelf.id} class="topic">
+    <div class="sign"><h2 class={shelf.color}>{shelf.name}</h2><p>{shelf.text}</p></div>
+    {shelf.sets.map((set) => set.text && <p class="set-text">{set.text}</p>)}
+    <div class="panel">
+      {shelf.sets.map((set) => (
+        <section class={`set ${shelf.id} ${shelf.color}`} style={`--n:${set.parts.length}`} aria-label={`Series: ${set.name}`}>
+          <p class="set-name"><b>{set.id === start ? `Start here: the ${set.parts.length}-part series` : set.name}</b><span>{size(shelf.id, set.parts.length)}</span></p>
+          <ol>{set.parts.map((p) => <li class={`tile ${shelf.id}`}><Note post={p} part={p.data.part} /></li>)}</ol>
+        </section>
+      ))}
+      {shelf.singles.length > 0 && <ul class="notes" style={`--n:${shelf.singles.length}`}>{shelf.singles.map((p) => <li class={`tile ${shelf.id}`}><Note post={p} /></li>)}</ul>}
+    </div>
+  </section>
+))}

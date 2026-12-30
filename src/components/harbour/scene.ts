@@ -182,18 +182,16 @@ export function start(root: HTMLElement, tags: HTMLButtonElement[], show: (id: s
     tree(g, -2.4, 0.9, 0.9);
     tree(g, 2.2, 1.4, 0.7);
   });
-  /* a pile of books as tall as a house */
+  /* the things the notes are drawn as: a server rack, a safe, a parcel and a pod */
   island("notes", 2.7, (g) => {
-    ["#1f5f8b", "#e4472f", "#2e8f7b", "#f3b43f"].forEach((color, i) => {
-      const book = new T.Group();
-      box(book, 2.8 - i * 0.25, 0.12, 2, color, 0, 0, 0);
-      box(book, 2.65 - i * 0.25, 0.36, 1.86, "#fffaf0", 0.05, 0.12, 0);
-      box(book, 2.8 - i * 0.25, 0.12, 2, color, 0, 0.48, 0);
-      box(book, 0.12, 0.6, 2, color, -1.4 + i * 0.125, 0, 0);
-      book.position.y = 1 + i * 0.6;
-      book.rotation.y = [0.2, -0.25, 0.1, -0.4][i];
-      g.add(book);
-    });
+    box(g, 1.2, 2.6, 1.1, "#35505a", -0.95, 1, -0.6);
+    for (const [i, color] of ["#f3b43f", "#f3b43f", "#e4472f", "#f3b43f"].entries()) box(g, 1, 0.42, 0.1, color, -0.95, 1.2 + i * 0.58, 0);
+    box(g, 1.5, 1.4, 1.3, "#2e8f7b", 0.7, 1, -0.5);
+    const wheel = tube(g, 0.38, 0.38, 0.12, "#e9eef0", 0.7, 1.64, 0.2, 14);
+    wheel.rotation.x = Math.PI / 2;
+    box(g, 1.1, 0.8, 0.9, "#e4472f", 0.75, 2.4, -0.5);
+    box(g, 0.24, 0.82, 0.92, "#ffe3b0", 0.75, 2.4, -0.5);
+    box(g, 0.95, 0.95, 0.95, "#1f5f8b", -0.5, 1, 1.05);
     tree(g, 2, -1.2, 0.7);
   });
   /* three medals, one for each certificate */
