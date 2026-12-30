@@ -1,0 +1,18 @@
+---
+import Base from "@/layouts/Base.astro";
+import SiteHeader from "@/components/site/SiteHeader.astro";
+import SiteFooter from "@/components/site/SiteFooter.astro";
+import LibraryTop from "@/components/site/LibraryTop.astro";
+---
+
+<Base title="Page not found | Darshan Atkari" description="There is no page at this address." path="/404.html">
+  <SiteHeader />
+  <main class="lost">
+    <LibraryTop>
+      <h1 class="post-title">Page not found</h1>
+      <p>There is nothing at this address. The link may be old or mistyped.</p>
+      <p class="buttons"><a class="go main" href="/">Home</a><a class="go" href="/#projects">Projects</a><a class="go" href="/writing/">Field notes</a></p>
+    </LibraryTop>
+  </main>
+  <SiteFooter />
+</Base>
