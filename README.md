@@ -1,12 +1,35 @@
 # Darshan Atkari Portfolio
 
-- [Portfolio](https://atkaridarshan.online)
-- [GitHub](https://github.com/atkaridarshan04)
-- [LinkedIn](https://linkedin.com/in/darshan-atkari)
+My portfolio, built as a small 3D harbour: each island opens a part of my work in cloud, DevOps and platform engineering.
 
-## Stack
+[![The home page: a 3D harbour where each island opens a part of the site](docs/images/harbour.jpg)](https://atkaridarshan.online)
 
-Astro renders the site to static HTML. The home page opens on a small 3D harbour (`src/components/harbour/`, three.js, loaded after the page) and continues as a normal page, so everything can be read without it. `/desktop/` shows the same content as a desktop with windows and a terminal (`src/components/desktop/`). Projects are data in `src/lib/projects.ts`: each has its architecture diagram (`src/assets/projects/arch/`) and a clickable flow drawn by `src/components/site/Arch.astro`, shown as two tabs on `/projects/<slug>/`. Light and dark follow the visitor's system until they use the toggle; links and certificates are in `src/lib/me.ts`. The field notes under `/writing` are Markdown pages built from a content collection. The look is defined in `src/styles.css`. Every push to `main` builds and deploys to Cloudflare Pages.
+**[Visit the site](https://atkaridarshan.online)** · [GitHub](https://github.com/atkaridarshan04) · [LinkedIn](https://linkedin.com/in/darshan-atkari)
+
+## What is inside
+
+- **[Harbour](https://atkaridarshan.online)**: the home page. It continues as a normal page below the 3D scene, so everything can be read without it.
+- **[Desktop](https://atkaridarshan.online/desktop/)**: the same content as windows and a terminal.
+- **[Projects](https://atkaridarshan.online/#projects)**: five projects, each with its architecture, and most with a flow to step through.
+- **[Field notes](https://atkaridarshan.online/writing/)**: what I learned building and fixing these systems.
+
+## How it is built
+
+[Astro](https://astro.build) renders everything to static HTML, and [three.js](https://threejs.org) draws the harbour after the page has loaded.
+
+| Path | What it holds |
+|---|---|
+| `src/components/harbour/` | The 3D harbour |
+| `src/components/desktop/` | The desktop and its terminal |
+| `src/components/site/` | The shared parts, such as project cards and flows |
+| `src/lib/projects.ts` | The projects, as data |
+| `src/lib/me.ts` | Links and certificates |
+| `src/content/posts/` | The field notes, in Markdown |
+| `src/styles.css` | The look, in light and dark |
+
+## Run it
+
+Needs Node.js 24, the version CI uses.
 
 ```bash
 npm install
@@ -16,6 +39,12 @@ npm run lint
 npm run typecheck
 npm test
 ```
+
+The build stops without a file called `internal-names.local` (see [Writing in Obsidian](#writing-in-obsidian)). To try the site without one, run `CI=1 npm run build`.
+
+## Deploy
+
+Every pull request is linted, type checked, tested and built. Every push to `main` is also deployed to a Cloudflare Worker that serves `dist/`. Its settings are in `wrangler.jsonc`, and the domain is managed in the Cloudflare dashboard. The job needs two repository secrets: `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN` with the Workers Editor permission.
 
 ## Field notes
 

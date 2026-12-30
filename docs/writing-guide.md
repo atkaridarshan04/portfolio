@@ -12,6 +12,7 @@ description: "One or two sentences for previews and the feed, under 180 characte
 date: 2026-10-03            # first published
 updated: 2026-11-14         # optional, when the long version landed
 tags: ["GitOps", "ArgoCD", "Kargo", "Kubernetes"]
+shelf: delivery             # one of SHELVES in src/lib/shelves.ts
 repo: https://github.com/atkaridarshan04/cloudnative-devops-blueprint   # optional
 files: ["kargo/stages.yaml", "docs/Kargo.md"]                           # optional, repo-relative
 draft: false
@@ -22,7 +23,7 @@ A post synced from the vault carries a `source:` line. Remove it once the post i
 
 ## Shape
 
-Between 1,200 and 2,000 words. The opening paragraph is the hook from the short note. Then H2 sections, four to six of them, in roughly this arc: what was seen or the problem, the mechanism with the precise technical detail, the fix or the design with real code from the repository, what it looks like running, and three to five takeaways. Incident write-ups and design write-ups weight these differently; skip a section rather than pad it.
+Between 650 and 1,200 words. The opening paragraph is the hook from the short note. Then H2 sections, four to six of them, in roughly this arc: what was seen or the problem, the mechanism with the precise technical detail, the fix or the design with real code from the repository, what it looks like running, and three to five takeaways. Incident write-ups and design write-ups weight these differently; skip a section rather than pad it.
 
 Mechanism before advice. First person, direct, specific. No "in this post I will", no emoji, no closing question to the audience. Facts come from the repository or the notes, never from memory; anything unverified gets an HTML comment `<!-- TODO: verify ... -->` so it is found before publishing. No employer or client names, hostnames, account ids or anything that reads as one company's environment: "a nonprod EKS cluster" is enough.
 
