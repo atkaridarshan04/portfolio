@@ -27,7 +27,6 @@ const posts = defineCollection({
     repo: z.string().url().optional(),
     files: z.array(z.string()).default([]),
     /* where the discussion happened, if it was posted */
-    linkedin: z.string().url().optional(),
     /* drafts build in dev and are left out of the production site */
     draft: z.boolean().default(false),
     /* vault-relative path of the note this was synced from */

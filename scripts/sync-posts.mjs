@@ -154,8 +154,8 @@ for (const c of candidates) {
   c.slug = typeof c.data.Slug === "string" && c.data.Slug ? slugify(c.data.Slug) : slugify(c.title);
   c.body = c.body.replace(/\r\n/g, "\n").replace(/%%[\s\S]*?%%/g, "");
   /* everything that ends up in the post, its frontmatter included */
-  const { Title, Slug, Description, Repo, LinkedInUrl, Tags } = c.data;
-  if (INTERNAL.test(JSON.stringify([c.rel, Title, Slug, Description, Repo, LinkedInUrl, Tags])) || INTERNAL.test(c.body)) {
+  const { Title, Slug, Description, Repo, Tags } = c.data;
+  if (INTERNAL.test(JSON.stringify([c.rel, Title, Slug, Description, Repo, Tags])) || INTERNAL.test(c.body)) {
     console.warn(`! ${c.rel}: mentions an internal name; skipped`);
     skipped += 1;
     continue;
@@ -248,7 +248,6 @@ function convert(c) {
       series: c.series,
       part: c.part,
       repo,
-      linkedin: (typeof c.data.LinkedInUrl === "string" && c.data.LinkedInUrl) || undefined,
       draft: draft || undefined,
       source: c.rel.split(path.sep).join("/"),
     },

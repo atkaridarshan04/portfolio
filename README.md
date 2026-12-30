@@ -34,7 +34,6 @@ series: migrations                                    # optional, one of SERIES 
 part: 1                                               # its place in the series
 symbol: disk                                          # optional, drawn on its 3D object; one of SYMBOLS in src/lib/symbols.ts
 repo: https://github.com/atkaridarshan04/...          # optional
-linkedin: https://www.linkedin.com/feed/update/...    # optional
 draft: true                                           # shown in dev only
 ---
 ```

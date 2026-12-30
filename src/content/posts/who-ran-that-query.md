@@ -7,7 +7,6 @@ updated: 2026-12-30
 tags: ["Vault", "Secrets Management", "DevSecOps", "Security", "DevOps"]
 shelf: security
 symbol: eye
-linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7510918100138221568/"
 ---
 
 Most teams manage database access the same way: one shared username and password, handed to every developer, rotated rarely if ever. It works, until you need to answer a simple question, who actually ran that query last Tuesday, and there's no good answer because everyone was using the same login.
