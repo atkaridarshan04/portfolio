@@ -14,9 +14,9 @@ export function readingTime(body: string | undefined): number {
   return Math.max(1, Math.round(words / 220));
 }
 
-/* ISO dates, set in mono, read as log lines; that is the register of the page. */
+/* 30 September 2026. Notes carry a date without a time, which is midnight UTC. */
 export function formatDate(d: Date): string {
-  return d.toISOString().slice(0, 10);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 export function tagSlug(tag: string): string {

@@ -35,7 +35,7 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, ex
 export type Card = {
   title: string;
   deck?: string;
-  /* the small line on the water, e.g. "2026-09-30, 6 min read" */
+  /* the small line on the water, e.g. "30 September 2026, 6 min read" */
   meta?: string;
 };
 
