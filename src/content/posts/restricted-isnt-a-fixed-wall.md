@@ -20,6 +20,8 @@ A container that genuinely needs root sounds incompatible with Kubernetes' stric
 
 That's been the default assumption for a while: `restricted` requires every container to run as non-root, full stop — so the moment one workload needs real root, like an nginx container binding its own listening socket, the usual move is dropping the whole namespace down to `baseline` just for that one pod, or writing a standing exception into the policy. Either way, every other workload sharing that namespace loses restricted's protections along with it, because of one container with a different requirement. That is exactly what my blueprint repo's namespace does, and I went back to check whether it still had to.
 
+![Dropping the namespace to baseline weakens the rules for every pod in it. With hostUsers: false, the one pod that needs root keeps it inside its own user namespace and is an ordinary user on the node.](./restricted-isnt-a-fixed-wall/pod-security-root-inside-normal-user-outside.png)
+
 ## What restricted actually forbids
 
 The Pod Security Standards define three cumulative profiles. The Kubernetes documentation describes `privileged` as the unrestricted one, `baseline` as "minimally restrictive policy which prevents known privilege escalations" that still "allows the default (minimally specified) Pod configuration", and `restricted` as "heavily restricted policy, following current Pod hardening best practices".[^1] The distinction that matters for this post is what each one asks of a plain, unannotated pod.

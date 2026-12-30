@@ -12,7 +12,7 @@ If you're running EKS with CloudWatch Container Insights, one line on the bill i
 
 On one setup, it alone accounted for over $110 a month, roughly 534 million observations, even though the metrics list in the console looked unremarkable. The CloudWatch bill for that cluster had been sitting between roughly $120 and $150 a month, and when I finally broke it down by line item, almost none of it was alarms or logs. It was the CloudWatch Observability EKS add-on — Container Insights — and specifically the metrics side of it.
 
-![The shape of the bill, as drawn for the original note: the observations line dwarfs metrics, logs and everything else. An illustration, not the invoice; the figures in the text are the ones from the bill, and the pod-level dimension list in the drawing predates the corrected one below.](./one-value-four-billed-observations/cloudwatch-observations-ingested-billing.png)
+![One pod CPU reading is billed at the pod, service, namespace and cluster level. Prometheus and Grafana in the cluster have no price per reading, and logs stay in CloudWatch.](./one-value-four-billed-observations/cloudwatch-one-reading-billed-four-times.png)
 
 ## The bill line that didn't add up
 

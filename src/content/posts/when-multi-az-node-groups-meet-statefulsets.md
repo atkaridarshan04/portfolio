@@ -12,7 +12,7 @@ A multi-AZ node group looks like pure upside: spread compute across every Availa
 
 The part that's easy to miss: an EBS volume, the storage behind a PVC, is bound to a single Availability Zone, not the region — it can only attach to a node inside that exact zone. The node group's Auto Scaling group spans every zone you gave it. Compute is regional, the volume isn't, and nothing reconciles that gap for you.
 
-![One Auto Scaling group spanning the zones, an EBS volume that can only attach in the zone it was created in, and the three-node Vault layout before and after the cycle that left the third pod with nowhere to go.](./when-multi-az-node-groups-meet-statefulsets/multi-az-node-group-statefulset-conflict.png)
+![After the node cycle, zone A had two Vault volumes and one node, so the third pod had nowhere to go. One node group per zone, plus a spare node, gives it a place. The drawing puts the spare in zone A; where it should live was still open when I wrote this.](./when-multi-az-node-groups-meet-statefulsets/multi-az-volume-stayed-nodes-moved.png)
 
 ## What we saw after the node cycle
 
