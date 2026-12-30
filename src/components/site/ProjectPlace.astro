@@ -22,7 +22,7 @@ const { project: p } = Astro.props;
       <a class="go quiet" href={p.url} aria-label={`Code of ${p.name}`}>Code</a>
     </p>
   </div>
-  <a class:list={["door", { dark: p.darkPicture, "two-tone": p.pictureDark }]} href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
+  <a class:list={["door", { "two-tone": p.pictureDark }]} href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
     {[p.picture, p.pictureDark].map((img, i) => img && <Picture img={img} still={p.still} alt="" class={p.pictureDark && (i ? "by-night" : "by-day")} />)}
   </a>
 </li>

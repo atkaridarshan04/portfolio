@@ -4,10 +4,12 @@ import type { SYMBOLS } from "@/lib/symbols";
 import cloudnative from "@/assets/projects/arch/cloudnative.gif";
 import cloudnativeStill from "@/assets/projects/arch/cloudnative-still.webp";
 import mlops from "@/assets/projects/arch/mlops.svg";
-import aws from "@/assets/projects/arch/aws.webp";
+import aws from "@/assets/projects/arch/aws.svg";
+import awsDark from "@/assets/projects/arch/aws-dark.svg";
 import org from "@/assets/projects/arch/org.svg";
 import orgDark from "@/assets/projects/arch/org-dark.svg";
 import devsecops from "@/assets/projects/arch/devsecops.svg";
+import devsecopsDark from "@/assets/projects/arch/devsecops-dark.svg";
 import ship from "@/assets/scenes/ship.svg";
 import observatory from "@/assets/scenes/observatory.svg";
 import clouds from "@/assets/scenes/clouds.svg";
@@ -25,7 +27,7 @@ export type Arch = { world: "port" | "city" | "lab" | "castle"; boxes: Box[]; li
    `shots` are screenshots from the repository, by path in src/assets/projects.
    `pictureDark` is the same diagram for dark mode, `still` the one that does not move. `aka` is the name on GitHub, where it differs. `scene` is the drawing behind the project there;
    `daylight` marks a sky bright enough to need dark text. */
-export type Project = { slug: string; name: string; aka?: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; pictureDark?: ImageMetadata; still?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: Record<"What it is" | "How it runs" | "What to notice", string>; flow?: Arch; shots?: { file: string; name: string }[] };
+export type Project = { slug: string; name: string; aka?: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; pictureDark?: ImageMetadata; still?: ImageMetadata; scene: ImageMetadata; daylight?: true; about: Record<"What it is" | "How it runs" | "What to notice", string>; flow?: Arch; shots?: { file: string; name: string }[] };
 
 /* The main projects only. A tool is listed only where the repository uses it. The flows follow the
    architecture section of each repository. */
@@ -147,14 +149,14 @@ export const PROJECTS: Project[] = [
     name: "AWS Cloud Portfolio",
     url: `${GH}/aws-cloud-portfolio`,
     areas: ["cloud"],
-    summary: "Seventeen AWS builds, from serverless to containers to AI. Eleven of them are here with their diagrams.",
+    summary: "Seventeen AWS builds, from serverless to containers to AI. Sixteen of them are here with their diagrams.",
     tools: ["AWS", "Terraform", "Kubernetes", "Lambda", "Bedrock", "GitHub Actions"],
     picture: aws,
-    darkPicture: true,
+    pictureDark: awsDark,
     scene: clouds,
     about: {
       "What it is": "Seventeen builds on AWS, from a small URL shortener to live data streams and AI. Eleven are in this repository, and six larger ones have their own.",
-      "How it runs": "Each build stands alone, with its architecture diagram, Terraform code and steps to deploy it. They are grouped by subject and go from simple to advanced.",
+      "How it runs": "Each build stands alone, with its architecture diagram, Terraform code and steps to deploy it. The diagram shows the parts they share, and the next tab has the diagram of each one.",
       "What to notice": "They show different answers to real needs: keeping an app up when a server fails, separating customers' data, or undoing a risky setting without waiting for a person.",
     },
   },
@@ -166,6 +168,7 @@ export const PROJECTS: Project[] = [
     summary: "A pipeline where leaked secrets, code quality and container vulnerabilities each stop the release.",
     tools: ["GitHub Actions", "Trivy", "Gitleaks", "SonarCloud", "Kubernetes"],
     picture: devsecops,
+    pictureDark: devsecopsDark,
     scene: castle,
     daylight: true,
     about: {
@@ -190,11 +193,16 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/* the diagrams drawn for the AWS builds, by file in assets/projects/aws */
+/* the diagrams drawn for the AWS builds, by file in assets/projects/aws; each has a light and a dark one */
 const AWS = `${GH}/aws-cloud-portfolio/tree/main`;
 export const AWS_BUILDS = [
+  { file: "ec2-platform", name: "EC2 platform", url: `${GH}/terraform-aws-ec2-platform`, text: "A full web stack on servers in two zones that replace themselves, with a database, shared files and 12 alarms." },
+  { file: "ecs-platform", name: "ECS container platform", url: `${GH}/terraform-aws-container-platform`, text: "Fargate containers in two zones, behind HTTPS and a firewall. More start when the load goes up." },
+  { file: "eks-platform", name: "EKS Kubernetes platform", url: `${GH}/terraform-aws-kubernetes-platform`, text: "Nodes in two zones, one way in through Envoy Gateway, and certificates that renew themselves." },
+  { file: "runners", name: "GitHub runners on Spot", url: `${GH}/aws-github-runners`, text: "Every CI job gets a fresh, cheap server that is gone when the job ends." },
+  { file: "rds-credentials", name: "Database passwords on EKS", url: `${GH}/eks-rds-credential-patterns`, text: "One run changes the password everywhere, and it is never stored in Terraform state." },
   { file: "order-pipeline", name: "Event-driven order pipeline", url: `${AWS}/event-driven-order-pipeline`, text: "Orders fan out to separate queues, so one failure does not stop the rest. Failed messages are kept for another try." },
-  { file: "auth-api", name: "Login and multi-tenant API", url: `${AWS}/serverless-auth-api`, text: "Cognito signs people in, and each tenant can only reach its own data." },
+  { file: "auth-api", name: "Login and multi-tenant API", url: `${AWS}/serverless-auth-api`, text: "Cognito signs people in, and the login token decides whose data a request reads." },
   { file: "streaming", name: "Real-time streaming dashboard", url: `${AWS}/realtime-streaming-dashboard`, text: "A live kitchen order screen: Kinesis takes the events in, and a WebSocket pushes them to the browser." },
   { file: "ecs", name: "ECS CI/CD pipeline", url: `${AWS}/ecs-cicd-pipeline`, text: "CodePipeline builds a container and rolls it out on ECS." },
   { file: "three-tier", name: "Three-tier app", url: `${AWS}/3tier-ha-app`, text: "A web app behind a load balancer that adds and removes servers by itself." },
