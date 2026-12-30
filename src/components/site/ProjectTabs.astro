@@ -20,7 +20,9 @@ const tabs = [{ id: `${p.slug}-architecture`, name: "Architecture" }, { id: `${p
   </div>
   <div role="tabpanel" id={tabs[0].id} aria-labelledby={`${tabs[0].id}-tab`} >
     <div class:list={["blueprint", { upright: p.picture.height > p.picture.width }]}>
-    <a href={p.picture.src} data-lightbox aria-label={`Enlarge the architecture of ${p.name}`}><img src={p.picture.src} width={p.picture.width} height={p.picture.height} alt={`Architecture of ${p.name}`} loading="lazy" decoding="async" /></a>
+    {[p.picture, p.pictureDark].map((img, i) => img && (
+      <a href={img.src} data-lightbox class:list={{ "by-day": !i && p.pictureDark, "by-night": i }} aria-label={`Enlarge the architecture of ${p.name}`}><img src={img.src} width={img.width} height={img.height} alt={`Architecture of ${p.name}`} loading="lazy" decoding="async" /></a>
+    ))}
     <dl>{Object.entries(p.about).map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     </div>
   </div>

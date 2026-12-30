@@ -1,11 +1,11 @@
 import type { ImageMetadata } from "astro";
 import type { AreaId } from "@/lib/me";
 import cloudnative from "@/assets/projects/arch/cloudnative.gif";
-import mlops from "@/assets/projects/arch/mlops.webp";
+import mlops from "@/assets/projects/arch/mlops.svg";
 import aws from "@/assets/projects/arch/aws.webp";
 import org from "@/assets/projects/arch/org.svg";
-import world from "@/assets/platform/platform-world.webp";
-import devsecops from "@/assets/projects/arch/devsecops.webp";
+import orgDark from "@/assets/projects/arch/org-dark.svg";
+import devsecops from "@/assets/projects/arch/devsecops.svg";
 import ship from "@/assets/scenes/ship.svg";
 import observatory from "@/assets/scenes/observatory.svg";
 import clouds from "@/assets/scenes/clouds.svg";
@@ -20,9 +20,9 @@ export type Box = { id: string; at: [col: number, row: number]; name: string; su
 export type Arch = { boxes: Box[]; links: [from: string, to: string][] };
 /* `picture` is the diagram from the repository, `about` says what it shows; `flow` is the clickable version,
    `shots` are screenshots from the repository, by path in src/assets/projects.
-   `cover` stands in for a picture that is too tall for the home page. `scene` is the drawing behind the project there;
+   `pictureDark` is the same diagram for dark mode. `scene` is the drawing behind the project there;
    `daylight` marks a sky bright enough to need dark text. */
-export type Project = { slug: string; name: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; cover?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: Record<"What it is" | "How it runs" | "What to notice", string>; flow?: Arch; shots?: { file: string; name: string }[] };
+export type Project = { slug: string; name: string; url: string; areas: AreaId[]; summary: string; tools: string[]; picture: ImageMetadata; pictureDark?: ImageMetadata; darkPicture?: true; scene: ImageMetadata; daylight?: true; about: Record<"What it is" | "How it runs" | "What to notice", string>; flow?: Arch; shots?: { file: string; name: string }[] };
 
 /* The main projects only. A tool is listed only where the repository uses it. The flows follow the
    architecture section of each repository. */
@@ -35,8 +35,7 @@ export const PROJECTS: Project[] = [
     summary: "A platform set up like a company's: shared CI, a deployment chart, GitOps delivery to EKS and a developer portal.",
     tools: ["Kubernetes", "AWS", "Terraform", "GitHub Actions", "ArgoCD", "Kargo", "Argo Rollouts", "Kyverno", "Helm", "Sigstore", "Trivy", "Backstage", "Grafana"],
     picture: org,
-    cover: world,
-    darkPicture: true,
+    pictureDark: orgDark,
     scene: city,
     shots: [
       { file: "org/backstage.webp", name: "Backstage: every service in one place" },

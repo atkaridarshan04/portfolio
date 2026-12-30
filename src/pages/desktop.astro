@@ -22,8 +22,7 @@ const apps = [
   { id: "contact", name: "Contact", color: "#5b3fa8", icon: '<path d="M3 5h18v14H3Zm0 1 9 7 9-7"/>' },
 ];
 const start = ["about", "projects", "terminal"];
-/* the project shown first: its wide diagram fits the window */
-const first = "cloudnative-devops-blueprint";
+const first = PROJECTS[0].slug;
 /* these are tabs on the second screen, below the windows */
 const below = ["notes", "certs", "contact"].map((id) => apps.find((a) => a.id === id)!);
 ---
