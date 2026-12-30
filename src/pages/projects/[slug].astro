@@ -7,8 +7,8 @@ import SiteFooter from "@/components/site/SiteFooter.astro";
 import ProjectTabs from "@/components/site/ProjectTabs.astro";
 import Lightbox from "@/components/site/Lightbox.astro";
 import { getPublishedPosts, tagSlug } from "@/lib/posts";
-import { ORG_SHOTS, PROJECTS, type Project } from "@/lib/projects";
-import world from "@/assets/platform/platform-world.webp";
+import { PROJECTS, type Project } from "@/lib/projects";
+import poster from "@/assets/projects/org/video.webp";
 
 export function getStaticPaths() {
   return PROJECTS.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
@@ -19,12 +19,12 @@ interface Props {
 }
 const { project, next } = Astro.props;
 
-const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/projects/org/*.{webp,jpg}", { eager: true });
-const picture = (file: string) => {
-  const found = Object.entries(images).find(([path]) => path.includes(`/${file}.`));
-  if (!found) throw new Error(`no picture ${file}`);
-  return found[1].default;
-};
+const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/projects/{org,cloudnative,mlops}/*.{webp,jpg}", { eager: true });
+const shots = (project.shots ?? []).map(({ file, name }) => {
+  const img = images[`/src/assets/projects/${file}`]?.default;
+  if (!img) throw new Error(`no picture ${file}`);
+  return { img, name };
+});
 
 /* notes written about this repository first, then the closest by tools */
 const mine = new Set(project.tools.map(tagSlug));
@@ -47,19 +47,30 @@ const isOrg = project.slug === "atkaridarshan-org";
         <p class="buttons">
           <a class="go main" href={project.url}>See the code</a>
           {isOrg && <a class="go" href="https://atkaridarshan-org.github.io/platform-world/">Walk it in 3D</a>}
-          {isOrg && <a class="go" href="https://youtu.be/ASg3DiRJKv8">Watch the video</a>}
         </p>
       </div>
     </div>
 
+    {isOrg && (
+      <section class="watch">
+        <a class="video" href="https://youtu.be/ASg3DiRJKv8" data-video="ASg3DiRJKv8" aria-label="Play the video: from idea to production">
+          <Image src={poster} alt="" widths={[640, 1280]} sizes="(min-width: 60rem) 44rem, 100vw" loading="eager" />
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" /><path d="M32 24v32l26-16Z" /></svg>
+        </a>
+        <div>
+          <h2>Watch it work</h2>
+          <p>One new service, from a form in the portal to running in prod. It takes 12 minutes.</p>
+        </div>
+      </section>
+    )}
+
     <section><ProjectTabs project={project} /></section>
 
-    {isOrg && (
+    {shots.length > 0 && (
       <section>
         <h2>What it looks like</h2>
         <ul class="builds shots">
-          <li><a href={world.src} data-lightbox class="build-map" aria-label="Enlarge the 3D office"><Image src={world} alt="A 3D office at night with five desks around a cluster" /></a><h3>The 3D office: walk through the platform</h3></li>
-          {ORG_SHOTS.map((s) => { const img = picture(s.file); return <li><a href={img.src} data-lightbox class="build-map" aria-label={`Enlarge ${s.name}`}><Image src={img} alt={s.name} /></a><h3>{s.name}</h3></li>; })}
+          {shots.map(({ img, name }) => <li><a href={img.src} data-lightbox class:list={["build-map", { wide: img.width > img.height * 2.2 }]} aria-label={`Enlarge ${name}`}><Image src={img} alt={name} widths={[640, Math.min(img.width, 1280)]} sizes="(min-width: 52rem) 38rem, 100vw" /></a><h3>{name}</h3></li>)}
         </ul>
       </section>
     )}
@@ -79,6 +90,22 @@ const isOrg = project.slug === "atkaridarshan-org";
   </main>
   <Lightbox />
   <SiteFooter />
+  <script>
+    /* the player, and everything it loads from YouTube, arrives only after a click */
+    document.addEventListener("click", (e) => {
+      const link = (e.target as Element).closest<HTMLElement>("[data-video]");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const player = document.createElement("iframe");
+      player.className = "video";
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+      player.title = "Video: from idea to production";
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      link.replaceWith(player);
+      player.focus();
+    });
+  </script>
   <script src="@/components/site/arch.ts"></script>
   <script src="@/components/site/tabs.ts"></script>
   <script src="@/components/site/post-enhancements.ts"></script>

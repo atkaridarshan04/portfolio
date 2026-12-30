@@ -7,7 +7,6 @@ interface Props {
   project: Project;
 }
 const { project: p } = Astro.props;
-const picture = p.cover ?? p.picture;
 ---
 
 <li class:list={["place", { daylight: p.daylight }]}>
@@ -17,9 +16,11 @@ const picture = p.cover ?? p.picture;
     <p>{p.summary}</p>
     <p class="tools">{p.tools.join(", ")}</p>
     <p class="buttons">
-      <a class="go" href={`/projects/${p.slug}/`}>Architecture</a>
-      <a class="go quiet" href={`/projects/${p.slug}/#${p.slug}-flow`}>{p.flow ? "How it works" : "All the builds"}</a>
+      <a class="go" href={`/projects/${p.slug}/`} aria-label={`View project: ${p.name}`}>View project</a>
+      <a class="go quiet" href={p.url} aria-label={`Code of ${p.name}`}>Code</a>
     </p>
   </div>
-  <a class:list={["door", { dark: p.darkPicture }]} href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={picture.src} width={picture.width} height={picture.height} alt="" loading="lazy" decoding="async" /></a>
+  <a class:list={["door", { dark: p.darkPicture, "two-tone": p.pictureDark }]} href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
+    {[p.picture, p.pictureDark].map((img, i) => img && <img class:list={{ "by-day": !i && p.pictureDark, "by-night": i }} src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" />)}
+  </a>
 </li>

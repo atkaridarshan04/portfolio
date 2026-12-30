@@ -6,7 +6,7 @@ import NoteGrid from "@/components/site/NoteGrid.astro";
 import ProjectPlace from "@/components/site/ProjectPlace.astro";
 import Certificates from "@/components/site/Certificates.astro";
 import { EMAIL, LINKS } from "@/lib/me";
-import { ALSO, PROJECTS } from "@/lib/projects";
+import { PROJECTS } from "@/lib/projects";
 import { getPublishedPosts } from "@/lib/posts";
 
 const posts = await getPublishedPosts();
@@ -37,7 +37,6 @@ const person = {
       <h2 class="big">What I've built</h2>
       <p class="lead">Five projects, each with its architecture and a walk through how it works.</p>
       <ul class="places">{PROJECTS.map((p) => <ProjectPlace project={p} />)}</ul>
-      <p class="also">I have also worked with {ALSO.slice(0, -1).join(", ")} and {ALSO.at(-1)}.</p>
     </section>
 
     <div class="hut">
