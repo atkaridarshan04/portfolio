@@ -1,8 +1,12 @@
 ---
 /* The notes island, seen from the water. The page's title goes in the slot. */
+interface Props {
+  short?: boolean;
+}
+const { short } = Astro.props;
 ---
 
-<div class="island-top">
+<div class:list={["island-top", { short }]}>
   <svg viewBox="0 0 1600 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <circle cx="1120" cy="150" r="58" fill="var(--sun)"></circle>
     <path class="stars" d="M90 60h4v4h-4zM310 34h3v3h-3zM520 96h4v4h-4zM700 40h3v3h-3zM860 110h4v4h-4zM1010 50h3v3h-3zM1260 70h4v4h-4zM1390 30h3v3h-3zM1530 90h4v4h-4z" fill="#ffffff"></path>
