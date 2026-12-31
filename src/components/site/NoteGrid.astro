@@ -1,17 +1,17 @@
 ---
-/* Notes side by side. `once` shows a series as one object. */
+/* Notes side by side. `once` shows a series as one object. `only` picks notes by id, in one row. */
 import Note from "./Note.astro";
 import { seriesParts, withSeriesOnce, type Post } from "@/lib/posts";
 
 interface Props {
   posts: Post[];
   once?: boolean;
-  limit?: number;
+  only?: string[];
 }
-const { posts, once, limit } = Astro.props;
-const shown = (once ? withSeriesOnce(posts) : posts).slice(0, limit);
+const { posts, once, only } = Astro.props;
+const shown = only ? only.map((id) => posts.find((p) => p.id === id)!) : once ? withSeriesOnce(posts) : posts;
 ---
 
-<ul class="notes">
+<ul class:list={["notes", { five: only }]}>
   {shown.map((p) => <li class={`tile ${p.data.shelf}`}><Note post={p} of={once && p.data.series ? seriesParts(posts, p.data.series).length : undefined} /></li>)}
 </ul>

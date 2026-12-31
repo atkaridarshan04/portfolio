@@ -279,6 +279,8 @@ picture { display: contents; }
 .note.hero { --s: 118px; --up: 1.5rem; display: block; height: calc(var(--up) + var(--s) * 1.62); margin-bottom: 1.8rem; padding-inline: 0; border-radius: 22px; background: var(--floor), var(--back) 50% 0 / 12.5rem var(--line) repeat-x, var(--sky); & .belt > .top, & .faulty b { animation: none !important; } }
 @media (max-width: 40rem) { .tile { --s: 88px; } }
 @media (min-width: 56rem) { .notes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .notes.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 63.99rem) { .notes.five { --out: clamp(1.1rem, 4vw, 2.5rem); display: flex; overflow-x: auto; margin-inline: calc(var(--out) * -1); padding: 0 var(--out) 1.2rem; scroll-padding-inline: var(--out); scroll-snap-type: x proximity; scrollbar-width: thin; & > li { flex: 0 0 min(16rem, 68vw); scroll-snap-align: start; } } }
 
 /* ── A note as a 3D object ────────────────────────────────────── */
 .note { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; border-radius: 14px; text-align: center; &:focus-visible { outline-color: #ffffff; outline-offset: 2px; }

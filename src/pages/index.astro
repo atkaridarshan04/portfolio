@@ -10,6 +10,14 @@ import { PROJECTS } from "@/lib/projects";
 import { getPublishedPosts } from "@/lib/posts";
 
 const posts = await getPublishedPosts();
+/* one note per subject, in the order of the notes page. A series is named by its first part */
+const five = [
+  "kubernetes-said-oomkilled-it-wasnt",
+  "a-new-service-should-be-a-form-not-four-tickets",
+  "ephemeral-spot-baked",
+  "trust-the-pipeline-not-the-tag",
+  "the-model-isnt-the-only-thing-that-needs-to-be-versioned",
+];
 
 const person = {
   "@context": "https://schema.org",
@@ -43,7 +51,7 @@ const person = {
     <section id="notes" class="wrap">
       <h2 class="big">Field notes</h2>
       <p class="lead">What I built, what broke, and what I learned.</p>
-      <NoteGrid posts={posts} once limit={8} />
+      <NoteGrid posts={posts} once only={five} />
       <p class="buttons"><a class="go main" href="/writing/">All {posts.length} notes</a></p>
     </section>
 

@@ -15,10 +15,10 @@ const series = of && SERIES.find((s) => s.id === post.data.series);
 ---
 
 <a class:list={["note", shelf.color, shelf.id]} href={`/writing/${post.id}/`}>
-  {series && <span class="count" aria-hidden="true">{of} parts</span>}
+  {series && <span class="count">{of} parts</span>}
   <Model post={post} />
   <h3>{series ? series.name : post.data.title}</h3>
-  {series ? <p>Series<span class="sr-only">, {of} parts</span></p> : post.data.deck && <p>{post.data.deck}</p>}
+  <p>{series ? series.deck : post.data.deck}</p>
 </a>
 
 <script>

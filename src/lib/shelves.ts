@@ -8,9 +8,9 @@ export const SHELVES = [
 ] as const;
 
 export const SERIES = [
-  { id: "platform-engineering", name: "Platform engineering", text: "How a developer gets a service, its docs, a release and a database without raising a ticket. Based on the platform I built in atkaridarshan-org." },
-  { id: "migrations", name: "Migrations with Argo CD", text: "" },
-  { id: "model-to-serving", name: "From model to serving", text: "" },
+  { id: "platform-engineering", name: "Platform engineering", deck: "A Service, Its Docs and a Database Without a Ticket", text: "How a developer gets a service, its docs, a release and a database without raising a ticket. Based on the platform I built in atkaridarshan-org." },
+  { id: "migrations", name: "Migrations with Argo CD", deck: "Running Them Once per Deploy, Without Blocking the Rest", text: "" },
+  { id: "model-to-serving", name: "From model to serving", deck: "Getting the Right Model Version into Production", text: "" },
 ] as const;
 
 /* Notes shown as a card with their picture on the notes page, and how far down the picture its crop sits, in percent. */
