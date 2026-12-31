@@ -1,37 +1,81 @@
 ---
-/* Every note under the sign of its subject. A series stands in its own frame, in reading order. */
-import Note from "./Note.astro";
-import { seriesParts, type Post } from "@/lib/posts";
-import { SERIES, SHELVES } from "@/lib/shelves";
+/* Every note under its subject. A few are cards with their picture, the rest are rows beside the picture of the one
+   pointed at, and a series is numbered in reading order. */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Model from "./Model.astro";
+import { readingTime, seriesParts, type Post } from "@/lib/posts";
+import { COVERS, SERIES, SHELVES } from "@/lib/shelves";
+import { SYMBOLS } from "@/lib/symbols";
 
 interface Props {
   posts: Post[];
 }
 const { posts } = Astro.props;
-const start = SERIES[0].id;
+const pictures = import.meta.glob<{ default: ImageMetadata }>("/src/content/posts/*/*.png", { eager: true });
+/* a note's picture is the first one in its text */
+const picture = (post: Post) => pictures[`/src/content/posts/${post.body?.match(/!\[[^\]]*\]\(\.\/([^)]+\.png)\)/)?.[1]}`]?.default;
 const shelves = SHELVES.map((shelf) => {
   const mine = posts.filter((p) => p.data.shelf === shelf.id);
   const sets = SERIES.map((s) => ({ ...s, parts: seriesParts(mine, s.id) })).filter((s) => s.parts.length > 0);
-  return { ...shelf, count: mine.length, sets, singles: mine.filter((p) => !p.data.series) };
-}).filter((s) => s.count > 0);
-const size = (shelf: string, n: number) => (shelf === "platform" ? `Deployment, ${n}/${n} pods` : shelf === "mlops" ? `${n} stages` : `${n} parts`);
+  const singles = mine.filter((p) => !p.data.series);
+  return { ...shelf, mine, sets, cards: singles.filter((p) => p.id in COVERS), rows: singles.filter((p) => !(p.id in COVERS)) };
+}).filter((s) => s.mine.length > 0);
 ---
 
-<nav class="chips" aria-label="Shelves">
-  {shelves.map((s) => <a class="chip" href={`#${s.id}`}>{s.name} <span>{s.count}</span></a>)}
+<nav class="chips" aria-label="Subjects">
+  {shelves.map((s) => <a class="chip" href={`#${s.id}`}>{s.name} <span>{s.mine.length}</span></a>)}
 </nav>
 {shelves.map((shelf) => (
-  <section id={shelf.id} class="topic">
-    <div class="sign"><h2 class={shelf.color}>{shelf.name}</h2><p>{shelf.text}</p></div>
-    {shelf.sets.map((set) => set.text && <p class="set-text">{set.text}</p>)}
-    <div class="panel">
-      {shelf.sets.map((set) => (
-        <section class={`set ${shelf.id} ${shelf.color}`} style={`--n:${set.parts.length}`} aria-label={`Series: ${set.name}`}>
-          <p class="set-name"><b>{set.id === start ? `Start here: the ${set.parts.length}-part series` : set.name}</b><span>{size(shelf.id, set.parts.length)}</span></p>
-          <ol>{set.parts.map((p) => <li class={`tile ${shelf.id}`}><Note post={p} part={p.data.part} /></li>)}</ol>
-        </section>
-      ))}
-      {shelf.singles.length > 0 && <ul class="notes" style={`--n:${shelf.singles.length}`}>{shelf.singles.map((p) => <li class={`tile ${shelf.id}`}><Note post={p} /></li>)}</ul>}
+  <section id={shelf.id} class:list={["topic", { split: shelf.cards.length === 0 }]}>
+    <div class="topic-head">
+      <span class:list={["mini note", shelf.id, shelf.color]}><Model post={shelf.mine[0]} /></span>
+      <div><h2>{shelf.name}</h2><p>{shelf.text}</p></div>
+      {shelf.cards.length === 0 && (
+        <div class="shots" aria-hidden="true">
+          {[...shelf.sets.flatMap((s) => s.parts), ...shelf.rows].map((p, i) => picture(p) && <Image src={picture(p)!} alt="" width={640} decoding="sync" data-note={p.id} class:list={{ on: i === 0 }} />)}
+        </div>
+      )}
+    </div>
+    {shelf.cards.length > 0 && (
+      <ul class="covers">
+        {shelf.cards.map((p) => (
+          <li><a href={`/writing/${p.id}/`}>
+            <Image src={picture(p)!} alt="" width={880} loading="eager" style={`object-position:50% ${COVERS[p.id]}%`} />
+            <div><h3>{p.data.title}</h3><p>{p.data.deck}</p><p class="mins">{readingTime(p.body)} min read</p></div>
+          </a></li>
+        ))}
+      </ul>
+    )}
+    <div class="log">
+      {[...shelf.sets, { id: "", name: "", text: "", parts: shelf.rows }].filter((set) => set.parts.length > 0).map((set) => {
+        const List = set.id ? "ol" : "ul";
+        return (<>
+          <p class="log-name"><b>{set.id ? `${set.parts.length}-part series` : `${set.parts.length} single notes`}{set.id && set.name !== shelf.name && `: ${set.name}`}</b> {set.text}</p>
+          <List>
+            {set.parts.map((p) => (
+              <li><a href={`/writing/${p.id}/`} data-note={p.id}>
+                <span class:list={["mark", shelf.color]} aria-hidden="true">{set.id ? p.data.part : <svg viewBox="0 0 24 24"><path d={SYMBOLS[p.data.symbol ?? "docs"]} /></svg>}</span>
+                <div><h3>{p.data.title}</h3><p>{p.data.deck}</p></div>
+                <span class="mins">{readingTime(p.body)} min read</span>
+              </a></li>
+            ))}
+          </List>
+        </>);
+      })}
     </div>
   </section>
 ))}
+
+<script>
+  /* the note pointed at, or reached with the keyboard, shows its picture beside the list */
+  for (const type of ["pointerover", "focusin"]) {
+    document.addEventListener(type, (event) => {
+      const row = (event.target as Element).closest<HTMLElement>(".log a");
+      const shot = row?.closest(".topic")?.querySelector(`.shots [data-note="${row.dataset.note}"]`);
+      if (!shot) return;
+      shot.parentElement!.querySelector(".on")?.classList.remove("on");
+      shot.classList.add("on");
+    });
+  }
+</script>

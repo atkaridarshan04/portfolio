@@ -7,19 +7,18 @@ import { SERIES, SHELVES } from "@/lib/shelves";
 
 interface Props {
   post: Post;
-  part?: number;
   of?: number;
 }
-const { post, part, of } = Astro.props;
+const { post, of } = Astro.props;
 const shelf = SHELVES.find((s) => s.id === post.data.shelf)!;
 const series = of && SERIES.find((s) => s.id === post.data.series);
 ---
 
 <a class:list={["note", shelf.color, shelf.id]} href={`/writing/${post.id}/`}>
-  {series ? <span class="count" aria-hidden="true">{of} parts</span> : part && <span class="count" aria-hidden="true">{part}</span>}
+  {series && <span class="count">{of} parts</span>}
   <Model post={post} />
-  <h3>{part && <span class="sr-only">Part {part}: </span>}{series ? series.name : post.data.title}</h3>
-  {series ? <p>Series<span class="sr-only">, {of} parts</span></p> : post.data.deck && <p>{post.data.deck}</p>}
+  <h3>{series ? series.name : post.data.title}</h3>
+  <p>{series ? series.deck : post.data.deck}</p>
 </a>
 
 <script>
