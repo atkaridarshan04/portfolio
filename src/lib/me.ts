@@ -14,7 +14,7 @@ export const CERTS = [
 
 /* the five working islands of the harbour; notes are listed by slug */
 export const AREAS = [
-  { id: "cloud", name: "Cloud", text: "AWS from serverless to Kubernetes, written as Terraform so it can be rebuilt.", notes: ["your-app-shouldnt-connect-to-rds-as-the-master-user", "one-value-four-billed-observations"] },
+  { id: "cloud", name: "Cloud", text: "From serverless to Kubernetes, written as Terraform so it can be rebuilt.", notes: ["your-app-shouldnt-connect-to-rds-as-the-master-user", "one-value-four-billed-observations"] },
   { id: "delivery", name: "Delivery", text: "CI/CD and GitOps that move a change to production, one checked step at a time.", notes: ["synced-isnt-healthy", "ephemeral-spot-baked"] },
   { id: "reliability", name: "Reliability", text: "Metrics, logs and traces that lead to the cause, not just to an alert.", notes: ["kubernetes-said-oomkilled-it-wasnt", "when-multi-az-node-groups-meet-statefulsets"] },
   { id: "security", name: "Security", text: "Scans that stop a release, and passwords that no person has to know.", notes: ["who-ran-that-query", "trust-the-pipeline-not-the-tag"] },

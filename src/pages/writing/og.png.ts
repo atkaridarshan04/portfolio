@@ -6,7 +6,7 @@ export async function GET() {
   return png(
     await renderCard({
       title: "Field notes",
-      deck: "Things that broke or needed deciding on Kubernetes, AWS, GitOps and MLOps systems.",
+      deck: "Things that broke or needed deciding on Kubernetes, cloud, GitOps and MLOps systems.",
       meta: `${posts.length} notes`,
     }),
   );

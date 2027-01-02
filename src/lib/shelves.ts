@@ -1,6 +1,6 @@
 /* How the library is ordered: every note stands on one shelf, and a series is a set read in order. */
 export const SHELVES = [
-  { id: "production", name: "Kubernetes and AWS in production", text: "Things that broke, cost too much or said the wrong thing.", color: "yellow" },
+  { id: "production", name: "Kubernetes and cloud in production", text: "Things that broke, cost too much or said the wrong thing.", color: "yellow" },
   { id: "platform", name: "Platform engineering", text: "Developers ask for what they need, the platform prepares it, and people only review.", color: "blue" },
   { id: "delivery", name: "Delivery and GitOps", text: "Getting a change from a commit to a cluster, and what blocks it on the way.", color: "red" },
   { id: "security", name: "Security and access", text: "Who built it, who may run it, and who holds the password.", color: "green" },
